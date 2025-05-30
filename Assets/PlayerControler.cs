@@ -1,52 +1,107 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
+using System.Collections;
 
-[RequireComponent(typeof(Rigidbody2D))]
 public class PlayerControler : MonoBehaviour
 {
-    [SerializeField] float movespeed = 5.0f;
-    [SerializeField] float jumpForce = 10f;
-    [SerializeField] private Transform groundCheck;
-    [SerializeField] private float groundCheckRedius = 0.2f;
-    [SerializeField] private LayerMask groundLayer;
-
-    private Rigidbody2D rb;
-    private Vector2 moveInput;
+    [SerializeField] float Pspeed = 10.0f;
+    [SerializeField] float Dspeed = 1.5f;
+    [SerializeField] float Pjump = 5.0f;
+    [SerializeField] float airSpeed = 0.5f;
+    [SerializeField] float _rolling = 2f;
+    float rollDuration = 0.2f;
+    float rollCooldown = 0.5f;
     public bool isGround;
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
+    private bool isRolling = false;
+    private float lastRollTime = -Mathf.Infinity;
+    Rigidbody rb;
+    PlayerInput playerinput;
+    
 
-    private void Awake()
+    private void Start()
     {
-        rb = GetComponent<Rigidbody2D>();
-    }
-    public void OneMove(InputAction.CallbackContext context)
-    {
-        moveInput = context.ReadValue<Vector2>();
+        playerinput = GetComponent<PlayerInput>();
+        rb = GetComponent<Rigidbody>();
     }
 
-    public void OnJump(InputAction.CallbackContext context)
+    private void Update()
     {
-        if(context.performed && isGround)
+        if (isRolling) return;
+
+        Vector2 move = playerinput.actions["Move"].ReadValue<Vector2>();
+        bool isDashing = isGround && playerinput.actions["Sprint"].IsPressed();
+        float currentSpeed = Pspeed; 
+
+        if (isDashing)
         {
-            rb.linearVelocity = new Vector2(rb.linearVelocity.x, jumpForce);
+            currentSpeed *= Dspeed;
+        }
+        else if (!isGround)
+        {
+            currentSpeed *= airSpeed;
+        }
+        
+
+        Vector3 velocity = rb.linearVelocity;
+        velocity.x = move.x * currentSpeed;
+        rb.linearVelocity = new Vector3(velocity.x, rb.linearVelocity.y, 0);
+
+        // ジャンプ処理
+        if(isGround && playerinput.actions["Jump"].WasPressedThisFrame())
+        {
+            rb.AddForce(Vector3.up * Pjump, ForceMode.Impulse);
+            isGround = false;
+        }
+
+        // ローリング
+        if (isGround && playerinput.actions["Roll"].WasPressedThisFrame() && Time.time - lastRollTime > rollCooldown)
+        {
+            float direction = Mathf.Sign(transform.localScale.x);
+            StartCoroutine(PerformRoll(direction));
+            lastRollTime = Time.time;
+        }
+
+        if (move.x > 0)
+        {
+            transform.localScale = new Vector3(1, transform.localScale.y, transform.localScale.z);
+        }
+        else if (move.x < 0)
+        {
+            transform.localScale = new Vector3(-1, transform.localScale.y, transform.localScale.z); // 左向き
         }
     }
 
-    private void FixedUpdate()
+    private IEnumerator PerformRoll(float direction)
     {
-        rb.linearVelocity = new Vector2(moveInput.x * movespeed, rb.linearVelocityY);
+        isRolling = true;
 
-        isGround = Physics2D.OverlapCircle(groundCheck.position, groundCheckRedius, groundLayer);
-    }
+        Vector3 startPos = transform.position;
+        float rollDistance = transform.localScale.x * _rolling; // プレイヤー2人分の距離（スケール×2）
+        Vector3 targetPos = startPos + new Vector3(direction * Mathf.Abs(rollDistance), 0, 0);
 
-    private void OnDrawGizmosSelected()
-    {
-        if(groundCheck != null)
+        float elapsed = 0f;
+
+        while (elapsed < rollDuration)
         {
-            Gizmos.color = Color.red;
-            Gizmos.DrawWireSphere(groundCheck.position, groundCheckRedius);
+            float t = elapsed / rollDuration;
+            Vector3 newPos = Vector3.Lerp(startPos, targetPos, t);
+            rb.MovePosition(new Vector3(newPos.x, rb.position.y, rb.position.z)); // YとZは固定
+            elapsed += Time.deltaTime;
+            yield return null;
         }
 
+        rb.MovePosition(new Vector3(targetPos.x, rb.position.y, rb.position.z));
+        isRolling = false;
     }
+
+    private void OnCollisionEnter(Collision collision)
+    {
+        if (collision.gameObject.CompareTag("Ground"))
+        {
+            isGround = true;
+        }
+    }
+
+
 
 }
