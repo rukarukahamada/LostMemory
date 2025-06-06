@@ -311,7 +311,7 @@ GameObject:
   - component: {fileID: 512643446912540022}
   - component: {fileID: 5511302057197057631}
   m_Layer: 8
-  m_Name: Enemy
+  m_Name: Enemy_sllime
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
