@@ -4,6 +4,7 @@ using System.Collections;
 
 public class PlayerControler : MonoBehaviour
 {
+    [SerializeField] public int hp;
     [SerializeField] float Pspeed = 10.0f;
     [SerializeField] float Dspeed = 1.5f;
     [SerializeField] float Pjump = 5.0f;
@@ -26,48 +27,55 @@ public class PlayerControler : MonoBehaviour
 
     private void Update()
     {
-        if (isRolling) return;
-
-        Vector2 move = playerinput.actions["Move"].ReadValue<Vector2>();
-        bool isDashing = isGround && playerinput.actions["Sprint"].IsPressed();
-        float currentSpeed = Pspeed; 
-
-        if (isDashing)
+        if (hp > 0)
         {
-            currentSpeed *= Dspeed;
+            if (isRolling) return;
+
+            Vector2 move = playerinput.actions["Move"].ReadValue<Vector2>();
+            bool isDashing = isGround && playerinput.actions["Sprint"].IsPressed();
+            float currentSpeed = Pspeed;
+
+            if (isDashing)
+            {
+                currentSpeed *= Dspeed;
+            }
+            else if (!isGround)
+            {
+                currentSpeed *= airSpeed;
+            }
+
+
+            Vector3 velocity = rb.linearVelocity;
+            velocity.x = move.x * currentSpeed;
+            rb.linearVelocity = new Vector3(velocity.x, rb.linearVelocity.y, 0);
+
+            // ジャンプ処理
+            if (isGround && playerinput.actions["Jump"].WasPressedThisFrame())
+            {
+                rb.AddForce(Vector3.up * Pjump, ForceMode.Impulse);
+                isGround = false;
+            }
+
+            // ローリング
+            if (isGround && playerinput.actions["Roll"].WasPressedThisFrame() && Time.time - lastRollTime > rollCooldown)
+            {
+                float direction = Mathf.Sign(transform.localScale.x);
+                StartCoroutine(PerformRoll(direction));
+                lastRollTime = Time.time;
+            }
+
+            if (move.x > 0)
+            {
+                transform.localScale = new Vector3(1, transform.localScale.y, transform.localScale.z);
+            }
+            else if (move.x < 0)
+            {
+                transform.localScale = new Vector3(-1, transform.localScale.y, transform.localScale.z); // 左向き
+            }
         }
-        else if (!isGround)
+        else
         {
-            currentSpeed *= airSpeed;
-        }
-        
-
-        Vector3 velocity = rb.linearVelocity;
-        velocity.x = move.x * currentSpeed;
-        rb.linearVelocity = new Vector3(velocity.x, rb.linearVelocity.y, 0);
-
-        // ジャンプ処理
-        if(isGround && playerinput.actions["Jump"].WasPressedThisFrame())
-        {
-            rb.AddForce(Vector3.up * Pjump, ForceMode.Impulse);
-            isGround = false;
-        }
-
-        // ローリング
-        if (isGround && playerinput.actions["Roll"].WasPressedThisFrame() && Time.time - lastRollTime > rollCooldown)
-        {
-            float direction = Mathf.Sign(transform.localScale.x);
-            StartCoroutine(PerformRoll(direction));
-            lastRollTime = Time.time;
-        }
-
-        if (move.x > 0)
-        {
-            transform.localScale = new Vector3(1, transform.localScale.y, transform.localScale.z);
-        }
-        else if (move.x < 0)
-        {
-            transform.localScale = new Vector3(-1, transform.localScale.y, transform.localScale.z); // 左向き
+            Debug.Log("GameOver");
         }
     }
 
