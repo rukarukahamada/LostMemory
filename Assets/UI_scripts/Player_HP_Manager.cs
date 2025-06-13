@@ -26,6 +26,10 @@ public class Player_HP_Manager : MonoBehaviour
     {
         Main_Player_HP.main_player_HP_slider.value = MAXHP;
         player_HP.player_HP_slider.value = MAXHP;
+        player_HP.Player_HP_transform.anchorMin = new Vector2(0f, 0.5f);
+        player_HP.Player_HP_transform.anchorMax = new Vector2(0f, 0.5f);
+        player_HP.Player_HP_transform.pivot = new Vector2(0f, -5f);
+        player_HP.Player_HP_transform.anchoredPosition = new Vector2(240, 0);
     }
 
     // Update is called once per frame
@@ -39,8 +43,13 @@ public class Player_HP_Manager : MonoBehaviour
             StartCoroutine(WaitAndExecute());
         }
         
-
+        if(Input.GetKeyDown(KeyCode.F))
+        {
+            HPwidth();
+        }
     }
+
+
     IEnumerator WaitAndExecute()
     {
 
@@ -54,7 +63,16 @@ public class Player_HP_Manager : MonoBehaviour
             player_HP.player_HP_slider.value -= 0.05f;
         }
     }
+    public void HPwidth() //HPバーを伸ばす
+    {
+        //灰色のゲージの方
+        Vector2 size = player_HP.Player_HP_transform.sizeDelta;
+        size.x = MAXHP;
+        player_HP.Player_HP_transform.sizeDelta = size;
 
-
-
+        //赤色のゲージの方
+        Vector2 size_Main = Main_Player_HP.Main_P_HP_transform.sizeDelta;
+        size_Main.x = MAXHP;
+        Main_Player_HP.Main_P_HP_transform.sizeDelta = size_Main;
+    }
 }
