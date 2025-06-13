@@ -4,6 +4,8 @@ using System.Collections;
 public class Player_HP_Manager : MonoBehaviour
 {
     public float MAXHP = 500f;//プレイヤーの初期HP
+    private float MAXHPchange;//最大HPが変更されたかの確認用
+    public float HPspeed = 0.05f;//HPの減少スピード
     public float HP;
     public Main_Player_HP Main_Player_HP;
     public Player_HP player_HP;
@@ -18,6 +20,7 @@ public class Player_HP_Manager : MonoBehaviour
         
         Player = GameObject.Find("Main_Player_HP");
         HP = MAXHP;
+        MAXHPchange = MAXHP;
     }
 
 
@@ -42,8 +45,21 @@ public class Player_HP_Manager : MonoBehaviour
         {
             StartCoroutine(WaitAndExecute());
         }
-        
-        if(Input.GetKeyDown(KeyCode.F))
+
+        if (MAXHP != MAXHPchange)
+        {
+            float hp = MAXHP - MAXHPchange;
+            HPspeed = MAXHP / 10000;
+            MAXHPchange = MAXHP;
+            Main_Player_HP.main_player_HP_slider.maxValue = MAXHP;
+            player_HP.player_HP_slider.maxValue = MAXHP;
+        }
+        if (HP > MAXHP)
+        {
+            HP = MAXHP;
+        }
+
+        if (Input.GetKeyDown(KeyCode.F))
         {
             HPwidth();
         }
@@ -75,4 +91,5 @@ public class Player_HP_Manager : MonoBehaviour
         size_Main.x = MAXHP;
         Main_Player_HP.Main_P_HP_transform.sizeDelta = size_Main;
     }
+    //public void 
 }
