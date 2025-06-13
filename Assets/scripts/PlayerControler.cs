@@ -30,7 +30,7 @@ public class PlayerControler : MonoBehaviour
     {
         if (hp > 0)
         {
-            if (isRolling) return;
+            //if (isRolling) return;
 
             Vector2 move = playerinput.actions["Move"].ReadValue<Vector2>();
             bool isDashing = isGround && playerinput.actions["Sprint"].IsPressed();
