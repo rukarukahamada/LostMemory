@@ -3,24 +3,31 @@ using System.Collections;
 
 public class Player_HP_Manager : MonoBehaviour
 {
-    public float MAXHP = 500f;//プレイヤーの初期HP
+    public int MAXHP = 500;//プレイヤーの初期HP
     private float MAXHPchange;//最大HPが変更されたかの確認用
     public float HPspeed = 0.05f;//HPの減少スピード
     public float HP;
     public Main_Player_HP Main_Player_HP;
     public Player_HP player_HP;
     [SerializeField]
-    private GameObject Player;
+    private GameObject Playerbar;
+    [SerializeField]
+    GameObject Player;
     private PlayerControler PlayerControler;
+
+    PlayerControler plsc;
     //private 敵のスクリプト
 
     private void Awake()
     {
         PlayerControler = GetComponent<PlayerControler>();
         
-        Player = GameObject.Find("Main_Player_HP");
+        Playerbar = GameObject.Find("Main_Player_HP");
         HP = MAXHP;
         MAXHPchange = MAXHP;
+
+        plsc=Player.GetComponent<PlayerControler>();
+        plsc.hp = MAXHP;
     }
 
 
@@ -38,10 +45,10 @@ public class Player_HP_Manager : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        Main_Player_HP.main_player_HP_slider.value = HP;
+        Main_Player_HP.main_player_HP_slider.value = plsc.hp;
 
 
-        if(player_HP.player_HP_slider.value>HP)
+        if(player_HP.player_HP_slider.value>plsc.hp)
         {
             StartCoroutine(WaitAndExecute());
         }
@@ -73,7 +80,7 @@ public class Player_HP_Manager : MonoBehaviour
         yield return new WaitForSeconds(1f); // 1秒待つ
         
         // ここに1秒後に実行したい処理を書く
-        if (player_HP.player_HP_slider.value > HP)
+        if (player_HP.player_HP_slider.value >plsc.hp)
         {
 
             player_HP.player_HP_slider.value -= 0.05f;
