@@ -10,22 +10,26 @@ public class Enemy : MonoBehaviour
     [SerializeField,Header("HP")] float hp;
     [SerializeField,Header("攻撃力")]public int damage;
     [SerializeField,Header("攻撃判定範囲")] float distance;
+    [SerializeField, Header("攻撃予告時間")] float atk_delay;
     [SerializeField,Header("攻撃できない時間")] float attackCT;
     [SerializeField, Header("攻撃エリアが消える時間")] public float areaTimer;
     [SerializeField, Header("徘徊するか")] bool wandering;
     [SerializeField, Header("徘徊する距離")] int wanArea;
 
-    //索敵等
+    //索敵系
     bool serch, hunt;
     float loseSerchTime = 0;
 
-    //攻撃等
+    //攻撃系
+    [HideInInspector] public bool attack = false;
     [HideInInspector] public GameObject targetObj;
     float rortTimer;
     float ct;
     GameObject attackArea;
+    GameObject mark;
+    float atk_timer;
 
-    //徘徊等
+    //徘徊系
     Vector3 setPos;
     float wanTime;
     int wanMode;
@@ -35,9 +39,15 @@ public class Enemy : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
+        //攻撃系
         ct = attackCT;
         attackArea = transform.Find("AttackArea").gameObject;
         attackArea.SetActive(false);
+        mark = transform.Find("Attention").gameObject;
+        mark.SetActive(false);
+        atk_timer = atk_delay;
+        
+        //徘徊系
         setPos = transform.position;
         wanMode = 1;
     }
@@ -61,8 +71,8 @@ public class Enemy : MonoBehaviour
             {
                 var tarPos = targetObj.transform.position; //プレイヤーの位置を記憶、更新
                 tarPos.y = transform.position.y; //自身の高さを固定 
-                ct += Time.deltaTime; //攻撃してからの時間を記憶
                 wanTime = 0;
+                ct += Time.deltaTime; //攻撃してからの時間を記憶
 
                 if (Vector3.Dot((tarPos - transform.position).normalized, transform.forward) < 0) //プレイヤーが後ろに回った時
                 {
@@ -73,13 +83,10 @@ public class Enemy : MonoBehaviour
                         rortTimer = 0;
                     }
                 }
-                else if (Vector3.Distance(tarPos, transform.position) < distance / 2)  //プレイヤーが攻撃範囲に侵入した時
+                else if (Vector3.Distance(tarPos, transform.position) < distance / 2 && ct > attackCT)  //プレイヤーが攻撃範囲に侵入て前回の攻撃からしばらく経過
                 {
-                    if (ct > attackCT)
-                    { 
-                        ct = 0;
-                        attackArea.SetActive (true);
-                    }
+                    mark.SetActive(true); //マーク「！」を出す
+                    attack = true;
                 }
                 else //プレイヤーの位置に移動
                 {
@@ -92,21 +99,20 @@ public class Enemy : MonoBehaviour
                 if (wandering) //徘徊モードがON
                 {
                     wanTime += Time.deltaTime;
-                    if (wanTime > 2)
+                    if (wanTime > 2) //目的地に到着から動くまで
                     {
-                        switch (wanMode)
+                        switch (wanMode) //徘徊手順 1 2 1 0 1 ...
                         {
-                            case 0:
+                            case 0: //初期地より左側
                                 wanPos.x = setPos.x - wanArea;
                                 transform.position = Vector3.MoveTowards(transform.position, wanPos, moveSpee / 3 * Time.deltaTime);
                                 if (transform.position.x - wanPos.x < 0.5f && transform.position.x - wanPos.x > -0.5f)
                                 {
                                     wanMode = 1;
-                                    wanTime = 0;
                                     wandir = true;
                                 }
                                 break;
-                            case 1:
+                            case 1: //初期地点
                                 wanPos.x = setPos.x;
                                 transform.position = Vector3.MoveTowards(transform.position, wanPos, moveSpee / 3 * Time.deltaTime);
                                 if (transform.position.x - wanPos.x < 0.5f && transform.position.x - wanPos.x > -0.5f)
@@ -114,31 +120,42 @@ public class Enemy : MonoBehaviour
                                     if (wandir)
                                     {
                                         wanMode = 2;
-                                        wanTime = 0;
+                                        wanTime = 0; //目的地に到着
                                     }
                                     else
                                     {
                                         wanMode = 0;
-                                        wanTime = 0;
+                                        wanTime = 0; //目的地に到着
                                     }
                                 }
                                 break;
-                            case 2:
+                            case 2: //初期地より右側
                                 wanPos.x = setPos.x + wanArea;
                                 transform.position = Vector3.MoveTowards(transform.position, wanPos, moveSpee / 3 * Time.deltaTime);
                                 if (transform.position.x - wanPos.x < 0.5f && transform.position.x - wanPos.x > -0.5f)
                                 {
                                     wanMode = 1;
-                                    wanTime = 0;
+                                    wanTime = 0; //目的地に到着
                                     wandir = false;
                                 }
                                 break;
                         }
                     }
-                    if (Vector3.Dot((wanPos - transform.position).normalized, transform.forward) < 0) //プレイヤーが後ろに回った時
+                    if (Vector3.Dot((wanPos - transform.position).normalized, transform.forward) < 0) //次の目的地を向く
                     {
                             transform.Rotate(new Vector3(0, 180, 0)); //振り向き処理
                     }
+                }
+            }
+            if (attack) //攻撃モード移行
+            {
+                atk_timer -= Time.deltaTime;
+                if (atk_timer <= 0) //攻撃実行
+                {
+                    ct = 0;
+                    mark.SetActive(false);
+                    atk_timer = atk_delay;
+                    attackArea.SetActive(true); //攻撃判定の有るエリアを出現
                 }
             }
         }

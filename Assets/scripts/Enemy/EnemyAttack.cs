@@ -20,6 +20,7 @@ public class EnemyAttack : MonoBehaviour
         {
             timer = 0;
             gameObject.SetActive(false);
+            emsc.attack = false;
         }
     }
 
@@ -27,10 +28,12 @@ public class EnemyAttack : MonoBehaviour
     {
         if (collision.gameObject.tag == "Player")
         {
+            emsc.attack = false;
             plsc = collision.GetComponent<PlayerControler>();
             plsc.hp -= emsc.damage;
             timer = 0;
             gameObject.SetActive(false);
+            Debug.Log("hit");
         }
     }
 }
