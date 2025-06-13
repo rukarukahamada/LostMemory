@@ -309,9 +309,8 @@ GameObject:
   - component: {fileID: 8469561609689750521}
   - component: {fileID: 2363032159792731675}
   - component: {fileID: 512643446912540022}
-  - component: {fileID: 5511302057197057631}
   m_Layer: 8
-  m_Name: Enemy
+  m_Name: Enemy_Sli
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -347,7 +346,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: edb37994a8719d8499cd9a4e5e8941ad, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  angle: 360
+  angle: 180
   maxDi: 5
   lockOn: 5
   rortetTime: 1
@@ -357,6 +356,7 @@ MonoBehaviour:
   distance: 1.3
   attackCT: 2
   areaTimer: 0.5
+  wandering: 0
   targetObj: {fileID: 0}
 --- !u!33 &5587902389428653076
 MeshFilter:
@@ -459,24 +459,3 @@ Rigidbody:
   m_Interpolate: 0
   m_Constraints: 112
   m_CollisionDetection: 0
---- !u!135 &5511302057197057631
-SphereCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7543916969166819642}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 1
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Radius: 5
-  m_Center: {x: 0, y: 0, z: 0}
