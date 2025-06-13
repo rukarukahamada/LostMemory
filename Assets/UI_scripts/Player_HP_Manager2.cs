@@ -1,7 +1,7 @@
 using UnityEngine;
 using System.Collections;
 
-public class Player_HP_Manager : MonoBehaviour
+public class Player_HP_Manager2 : MonoBehaviour
 {
     public float MAXHP = 500f;//プレイヤーの初期HP
     private float MAXHPchange;//最大HPが変更されたかの確認用
@@ -29,8 +29,16 @@ public class Player_HP_Manager : MonoBehaviour
     {
         //念のためずらしてMAXHPに合わせる
         Main_Player_HP.main_player_HP_slider.value = MAXHP;
+<<<<<<< HEAD
         Player_HP.player_HP_slider.value = MAXHP;
 
+=======
+        player_HP.player_HP_slider.value = MAXHP;
+        player_HP.Player_HP_transform.anchorMin = new Vector2(0f, 0.5f);
+        player_HP.Player_HP_transform.anchorMax = new Vector2(0f, 0.5f);
+        player_HP.Player_HP_transform.pivot = new Vector2(0f, -5f);
+        player_HP.Player_HP_transform.anchoredPosition = new Vector2(240, 0);
+>>>>>>> 2b0cab86f25937cf8a4b1ec575e9b7e9e00cb13b
     }
 
     // Update is called once per frame
@@ -58,8 +66,10 @@ public class Player_HP_Manager : MonoBehaviour
 
 
         
-
+        
     }
+
+
     IEnumerator WaitAndExecute()
     {
 
@@ -73,8 +83,8 @@ public class Player_HP_Manager : MonoBehaviour
             Player_HP.player_HP_slider.value -= HPspeed;
         }
     }
+<<<<<<< HEAD
     
-
-
-
+=======
+    
 }
