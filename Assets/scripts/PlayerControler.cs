@@ -17,6 +17,7 @@ public class PlayerControler : MonoBehaviour
     private float lastRollTime = -Mathf.Infinity;
     Rigidbody rb;
     PlayerInput playerinput;
+
     
 
     private void Start()
@@ -29,7 +30,7 @@ public class PlayerControler : MonoBehaviour
     {
         if (hp > 0)
         {
-            if (isRolling) return;
+            //if (isRolling) return;
 
             Vector2 move = playerinput.actions["Move"].ReadValue<Vector2>();
             bool isDashing = isGround && playerinput.actions["Sprint"].IsPressed();
