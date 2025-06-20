@@ -11,6 +11,7 @@ GameObject:
   - component: {fileID: 4409160716147543248}
   - component: {fileID: 8851980877482098006}
   - component: {fileID: 7976474203092517452}
+  - component: {fileID: 165307207360557925}
   m_Layer: 5
   m_Name: Blackin
   m_TagString: Untagged
@@ -36,7 +37,7 @@ RectTransform:
   m_AnchorMin: {x: 0, y: 0.5}
   m_AnchorMax: {x: 1, y: 0.5}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 250}
+  m_SizeDelta: {x: 0, y: 280}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &8851980877482098006
 CanvasRenderer:
@@ -59,7 +60,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_Material: {fileID: 0}
-  m_Color: {r: 0, g: 0, b: 0, a: 1}
+  m_Color: {r: 0, g: 0, b: 0, a: 0}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -76,6 +77,23 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
+--- !u!114 &165307207360557925
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5681005551135693691}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 08c8ac23c4458fc4cb388a3d1b7330b6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  gameover_Sentence: {fileID: 3370793273400799950}
+  playercontroler: {fileID: 0}
+  image: {fileID: 7976474203092517452}
+  fadespeed: 2
+  fade_delay: 2
 --- !u!1 &8497742398820805654
 GameObject:
   m_ObjectHideFlags: 0
@@ -87,6 +105,7 @@ GameObject:
   - component: {fileID: 3294608865704303959}
   - component: {fileID: 5701130697972560896}
   - component: {fileID: 2126760209971536166}
+  - component: {fileID: 3370793273400799950}
   m_Layer: 5
   m_Name: Gameover
   m_TagString: Untagged
@@ -150,8 +169,8 @@ MonoBehaviour:
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4278190243
-  m_fontColor: {r: 0.6377357, g: 0, b: 0, a: 1}
+    rgba: 163
+  m_fontColor: {r: 0.6377357, g: 0, b: 0, a: 0}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -212,3 +231,18 @@ MonoBehaviour:
   m_hasFontAssetChanged: 0
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
+--- !u!114 &3370793273400799950
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8497742398820805654}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cc042a520967b2b40a58e12e478ee57f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  text: {fileID: 2126760209971536166}
+  fadespeed: 2
+  fade_delay: 0

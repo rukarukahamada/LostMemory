@@ -39,7 +39,7 @@ public class Player_HP_Manager : MonoBehaviour
         player_HP.Player_HP_transform.anchorMin = new Vector2(0f, 0.5f);
         player_HP.Player_HP_transform.anchorMax = new Vector2(0f, 0.5f);
         player_HP.Player_HP_transform.pivot = new Vector2(0f, -5f);
-        player_HP.Player_HP_transform.anchoredPosition = new Vector2(240, 0);
+        player_HP.Player_HP_transform.anchoredPosition = new Vector2(200, 260);
     }
 
     // Update is called once per frame
