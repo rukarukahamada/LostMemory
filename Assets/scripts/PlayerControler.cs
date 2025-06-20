@@ -15,10 +15,12 @@ public class PlayerControler : MonoBehaviour
     public bool isGround;
     private bool isRolling = false;
     private float lastRollTime = -Mathf.Infinity;
-    Rigidbody rb;
+    public Rigidbody rb;//
     PlayerInput playerinput;
 
-    
+    [SerializeField] private Player_SP_Manager playersp;//
+    public float movementThreshold = 0.01f; // これ以下の速度は「止まっている」と見なす//
+
 
     private void Start()
     {
@@ -28,17 +30,21 @@ public class PlayerControler : MonoBehaviour
 
     private void Update()
     {
+
+        bool isMoving = rb.linearVelocity.magnitude > movementThreshold;//
+
         if (hp > 0)
         {
             //if (isRolling) return;
 
             Vector2 move = playerinput.actions["Move"].ReadValue<Vector2>();
-            bool isDashing = isGround && playerinput.actions["Sprint"].IsPressed();
+            bool isDashing = isGround && playerinput.actions["Sprint"].IsPressed() && isMoving == true&&playersp.SP>=0;//
             float currentSpeed = Pspeed;
 
             if (isDashing)
             {
                 currentSpeed *= Dspeed;
+                playersp.SP -= 0.04f;//
             }
             else if (!isGround)
             {
@@ -51,18 +57,21 @@ public class PlayerControler : MonoBehaviour
             rb.linearVelocity = new Vector3(velocity.x, rb.linearVelocity.y, 0);
 
             // ジャンプ処理
-            if (isGround && playerinput.actions["Jump"].WasPressedThisFrame())
+            if (isGround && playerinput.actions["Jump"].WasPressedThisFrame()&& playersp.SP >= 0)
             {
                 rb.AddForce(Vector3.up * Pjump, ForceMode.Impulse);
                 isGround = false;
+                playersp.SP -= 25;//
+                
             }
 
             // ローリング
-            if (isGround && playerinput.actions["Roll"].WasPressedThisFrame() && Time.time - lastRollTime > rollCooldown)
+            if (isGround && playerinput.actions["Roll"].WasPressedThisFrame() && Time.time - lastRollTime > rollCooldown&& playersp.SP >= 0)
             {
                 float direction = Mathf.Sign(transform.localScale.x);
                 StartCoroutine(PerformRoll(direction));
                 lastRollTime = Time.time;
+                playersp.SP -= 50;//
             }
 
             if (move.x > 0)
