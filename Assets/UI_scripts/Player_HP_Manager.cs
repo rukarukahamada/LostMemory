@@ -22,7 +22,7 @@ public class Player_HP_Manager : MonoBehaviour
     {
         PlayerControler = GetComponent<PlayerControler>();
         
-        Playerbar = GameObject.Find("Main_Player_HP");
+        
         HP = MAXHP;
         MAXHPchange = MAXHP;
 

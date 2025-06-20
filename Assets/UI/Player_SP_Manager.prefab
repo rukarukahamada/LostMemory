@@ -46,6 +46,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   MAXSP: 500
   SP: 0
-  player_SP: {fileID: 0}
+  player_SP: {fileID: 3185946999510259958, guid: 65c75bc8ad2addf4fb33ab65b21aec2b, type: 3}
   main_Player_SP: {fileID: 0}
-  playerControlerSP: {fileID: 0}
+  playerControler: {fileID: 1407234936007702399, guid: cc682a45d66abdc4fa379bc661fbb9e8, type: 3}
