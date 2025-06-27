@@ -1874,12 +1874,20 @@ PrefabInstance:
       value: 100
       objectReference: {fileID: 0}
     - target: {fileID: 6774416634033761314, guid: d7963911ae6beab438c174e30a20db8d, type: 3}
+      propertyPath: areaTimer
+      value: 0.1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6774416634033761314, guid: d7963911ae6beab438c174e30a20db8d, type: 3}
       propertyPath: atk_delay
       value: 0.4
       objectReference: {fileID: 0}
     - target: {fileID: 6774416634033761314, guid: d7963911ae6beab438c174e30a20db8d, type: 3}
       propertyPath: rortetTime
       value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7899144796087132558, guid: d7963911ae6beab438c174e30a20db8d, type: 3}
+      propertyPath: m_Layer
+      value: 11
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
