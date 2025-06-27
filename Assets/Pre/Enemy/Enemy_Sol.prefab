@@ -62,7 +62,7 @@ MonoBehaviour:
   distance: 1.3
   atk_delay: 0.3
   attackCT: 2
-  areaTimer: 0.5
+  areaTimer: 0.1
   wandering: 1
   wanArea: 5
   attack: 0
@@ -425,7 +425,7 @@ GameObject:
   - component: {fileID: 412602905766883886}
   - component: {fileID: 5207271097332793539}
   - component: {fileID: 1062230221439097145}
-  m_Layer: 0
+  m_Layer: 11
   m_Name: AttackArea
   m_TagString: Untagged
   m_Icon: {fileID: 0}

@@ -10,10 +10,12 @@ public class PlayerControler : MonoBehaviour
     [SerializeField] float Pjump = 5.0f;
     [SerializeField] float airSpeed = 0.5f;
     [SerializeField] float _rolling = 2f;
-    float rollDuration = 0.2f;
+    float rollDuration = 0.5f;
     float rollCooldown = 0.5f;
     public bool isGround;
     private bool isRolling = false;
+    private int normalLayer;
+    private int invincibleLayer;
     private float lastRollTime = -Mathf.Infinity;
     public Rigidbody rb;//
     PlayerInput playerinput;
@@ -26,7 +28,21 @@ public class PlayerControler : MonoBehaviour
     {
         playerinput = GetComponent<PlayerInput>();
         rb = GetComponent<Rigidbody>();
+        normalLayer = LayerMask.NameToLayer("Player");
+        invincibleLayer = LayerMask.NameToLayer("Invincible");
     }
+
+    public void StartInvincibility()
+    {
+        StartCoroutine(InvincibilityCoroutine());
+    }
+    private IEnumerator InvincibilityCoroutine()
+    {
+        gameObject.layer = invincibleLayer;
+        yield return new WaitForSeconds(rollDuration);
+        gameObject.layer = normalLayer;
+    }
+    
 
     private void Update()
     {
@@ -68,6 +84,7 @@ public class PlayerControler : MonoBehaviour
             // ƒ[ƒŠƒ“ƒO
             if (isGround && playerinput.actions["Roll"].WasPressedThisFrame() && Time.time - lastRollTime > rollCooldown&& playersp.SP >= 0)
             {
+                StartInvincibility();
                 float direction = Mathf.Sign(transform.localScale.x);
                 StartCoroutine(PerformRoll(direction));
                 lastRollTime = Time.time;

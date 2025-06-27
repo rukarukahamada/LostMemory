@@ -595,7 +595,7 @@ MonoBehaviour:
   distance: 1.3
   atk_delay: 0.5
   attackCT: 2
-  areaTimer: 0.5
+  areaTimer: 0.1
   wandering: 0
   wanArea: 5
   attack: 0
