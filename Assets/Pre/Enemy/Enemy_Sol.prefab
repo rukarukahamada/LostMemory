@@ -459,6 +459,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 74af83ccbebeabf4c86508f7f7f03015, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  emsc: {fileID: 6774416634033761314}
 --- !u!33 &412602905766883886
 MeshFilter:
   m_ObjectHideFlags: 0
