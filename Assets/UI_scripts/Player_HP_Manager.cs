@@ -10,8 +10,6 @@ public class Player_HP_Manager : MonoBehaviour
     public Main_Player_HP Main_Player_HP;
     public Player_HP player_HP;
     [SerializeField]
-    private GameObject Playerbar;
-    [SerializeField]
     GameObject Player;
     private PlayerControler PlayerControler;
 
