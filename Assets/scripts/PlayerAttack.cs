@@ -8,6 +8,8 @@ public class PlayerAttack : MonoBehaviour
     [SerializeField, Header("UŒ‚Œã‚Ì–³–h”õŠÔ")] float act_freeze;
     [SerializeField, Header("’ÇŒ‚‚Ìó•tŠÔ")] float atk_wait;
 
+    [HideInInspector] public int enemyHP;
+
     [SerializeField] Rigidbody rb;
     [SerializeField] PlayerInput pinp;
     [SerializeField] PlayerControler playerControler;
@@ -84,5 +86,10 @@ public class PlayerAttack : MonoBehaviour
                 endAtt = false;
             }
         }
+    }
+
+    public void Damage()
+    {
+
     }
 }
