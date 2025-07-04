@@ -4,12 +4,14 @@ using UnityEngine;
 public class PlayerEffect : MonoBehaviour
 {
     [SerializeField] Collider coll;
-    [SerializeField] PlayerAttack pacs;
+    PlayerAttack playeratt;
+    [SerializeField] Enemy_HP_Manager enemyHP;
+    int attack;
 
-    // Update is called once per frame
-    void Update()
+    private void Start()
     {
-        
+        playeratt = transform.parent.gameObject.GetComponent<PlayerAttack>();
+        attack = playeratt.atc_damage;
     }
 
     private void OnEnable()
@@ -21,7 +23,10 @@ public class PlayerEffect : MonoBehaviour
     {
         if (other.gameObject.CompareTag("Enemy"))
         {
-            Debug.Log("aaa");
+            coll.enabled=false;
+            enemyHP = other.GetComponent<Enemy_HP_Manager>();
+            enemyHP.HP -= attack;
+            enemyHP = null;
         }
     }
 }

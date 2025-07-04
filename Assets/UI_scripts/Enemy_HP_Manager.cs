@@ -66,6 +66,11 @@ public class Enemy_HP_Manager : MonoBehaviour
         {
             HPwidth();
         }
+
+        if (HP <= 0)
+        {
+            Destroy(gameObject);
+        }
     }
 
     IEnumerator WaitAndExecute()
