@@ -10,39 +10,62 @@ public class PlayerControlerSP : MonoBehaviour
     [SerializeField] float Pjump = 5.0f;
     [SerializeField] float airSpeed = 0.5f;
     [SerializeField] float _rolling = 2f;
-    float rollDuration = 0.2f;
+    float rollDuration = 0.5f;
     float rollCooldown = 0.5f;
     public bool isGround;
     private bool isRolling = false;
+    private int normalLayer;
+    private int invincibleLayer;
     private float lastRollTime = -Mathf.Infinity;
-    Rigidbody rb;
+    public Rigidbody rb;//
     PlayerInput playerinput;
-    public Player_SP_Manager player_SP_Manager;//
-    
 
-    
+    [SerializeField] private Player_SP_Manager_704 playersp;//
+    public float movementThreshold = 0.01f; // これ以下の速度は「止まっている」と見なす//
+    public bool SPchange = false;/////
+
 
     private void Start()
     {
         playerinput = GetComponent<PlayerInput>();
         rb = GetComponent<Rigidbody>();
-        player_SP_Manager = GetComponent<Player_SP_Manager>();//
+        normalLayer = LayerMask.NameToLayer("Player");
+        invincibleLayer = LayerMask.NameToLayer("Invincible");
     }
+
+    public void StartInvincibility()
+    {
+        StartCoroutine(InvincibilityCoroutine());
+    }
+    private IEnumerator InvincibilityCoroutine()
+    {
+        gameObject.layer = invincibleLayer;
+        yield return new WaitForSeconds(rollDuration);
+        gameObject.layer = normalLayer;
+    }
+
 
     private void Update()
     {
+
+        bool isMoving = rb.linearVelocity.magnitude > movementThreshold;//
+
         
+
+
         if (hp > 0)
         {
-            if (isRolling) return;
+            //if (isRolling) return;
 
             Vector2 move = playerinput.actions["Move"].ReadValue<Vector2>();
-            bool isDashing = isGround && playerinput.actions["Sprint"].IsPressed();
+            bool isDashing = isGround && playerinput.actions["Sprint"].IsPressed() && isMoving == true && playersp.SP >= 0;//
             float currentSpeed = Pspeed;
 
             if (isDashing)
             {
                 currentSpeed *= Dspeed;
+                playersp.SP -= 0.04f;//
+                SPchange = true;//////
             }
             else if (!isGround)
             {
@@ -55,20 +78,24 @@ public class PlayerControlerSP : MonoBehaviour
             rb.linearVelocity = new Vector3(velocity.x, rb.linearVelocity.y, 0);
 
             // ジャンプ処理
-            if (isGround && playerinput.actions["Jump"].WasPressedThisFrame() && player_SP_Manager.SP > 0)
+            if (isGround && playerinput.actions["Jump"].WasPressedThisFrame() && playersp.SP >= 0)
             {
                 rb.AddForce(Vector3.up * Pjump, ForceMode.Impulse);
                 isGround = false;
-                player_SP_Manager.SP -= 25f;//
+                playersp.SP -= 25;//
+                SPchange=true;//////
+
             }
 
             // ローリング
-            if (isGround && playerinput.actions["Roll"].WasPressedThisFrame() && Time.time - lastRollTime > rollCooldown)
+            if (isGround && playerinput.actions["Roll"].WasPressedThisFrame() && Time.time - lastRollTime > rollCooldown && playersp.SP >= 0)
             {
+                StartInvincibility();
                 float direction = Mathf.Sign(transform.localScale.x);
                 StartCoroutine(PerformRoll(direction));
                 lastRollTime = Time.time;
-                player_SP_Manager.SP -= 50f;
+                playersp.SP -= 50;//
+                SPchange = true;/////
             }
 
             if (move.x > 0)
