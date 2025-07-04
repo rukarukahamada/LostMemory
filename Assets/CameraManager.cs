@@ -1,0 +1,33 @@
+using NUnit.Framework.Internal;
+using UnityEngine;
+using UnityEngine.InputSystem;
+using UnityEngine.Windows;
+
+public class CameraManager : MonoBehaviour
+{
+    [Header("休憩所を入れる")]
+    public Transform target;
+    public float minSize;
+    public float maxSize;
+    [SerializeField]
+    public Vector3 offset = new Vector3(0, 1, -10); //ズームイン時のカメラ位置　 
+    public Vector3 cancelset = new Vector3(0, 1, -10); //ズームアウト時のカメラ位置
+
+    // Start is called once before the first execution of Update after the MonoBehaviour is created
+    void Start()
+    {
+        minSize = 3f; //カメラの最小サイズ
+        maxSize = 5f; //カメラの最大サイズ
+    }
+    public void RestAreaZoom() //ズームイン
+    {
+        Debug.Log("実行");
+        transform.position = target.position + offset;
+        Camera.main.orthographicSize = minSize;
+    }
+    public void RestAreaZoomOut() //ズームアウト
+    {
+        transform.position = cancelset;
+        Camera.main.orthographicSize = maxSize;
+    }
+}

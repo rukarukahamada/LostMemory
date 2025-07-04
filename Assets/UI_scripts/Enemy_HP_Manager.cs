@@ -8,20 +8,24 @@ public class Enemy_HP_Manager : MonoBehaviour
     public float HP;
     public Main_Enemy_HP Main_Enemy_HP;
     public Enemy_HP enemy_HP;
-    [SerializeField] GameObject Enemy;
-    private Enemy enemy;
-    Enemy ensc;
+    private float previousHP;
+    
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     private void Awake()
     {
         HP = MAXHP;
         MAXHPchange = MAXHP;
 
-        ensc = GetComponent<Enemy>();
-        ensc.hp = MAXHP;
+        
     }
     void Start()
     {
+        if(HP <= 0 || HP > MAXHP)
+        {
+            HP = MAXHP;
+        }
+        previousHP = HP;
+        UpdateHPBar();
         Main_Enemy_HP.main_Enemy_HP_Slider.value = MAXHP;
         enemy_HP.enemy_HP_slider.value = MAXHP;
         enemy_HP.Enemy_HP_transform.anchorMin = new Vector2(0f, 0.5f);
@@ -33,6 +37,12 @@ public class Enemy_HP_Manager : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
+        if (HP != previousHP)
+        {
+            HP = Mathf.Clamp(HP, 0, MAXHP);
+            UpdateHPBar();
+            previousHP = HP;
+        }
         if(enemy_HP.enemy_HP_slider.value > Main_Enemy_HP.main_Enemy_HP_Slider.value)
         {
             StartCoroutine(WaitAndExecute());
@@ -55,6 +65,11 @@ public class Enemy_HP_Manager : MonoBehaviour
         if (Input.GetKeyDown(KeyCode.F))
         {
             HPwidth();
+        }
+
+        if (HP <= 0)
+        {
+            Destroy(gameObject);
         }
     }
 
@@ -82,5 +97,13 @@ public class Enemy_HP_Manager : MonoBehaviour
         Vector2 size_Main = Main_Enemy_HP.Main_E_HP_transform.sizeDelta;
         size_Main.x = MAXHP;
         Main_Enemy_HP.Main_E_HP_transform.sizeDelta = size_Main;
+    }
+    void UpdateHPBar()
+    {
+        if(Main_Enemy_HP.main_Enemy_HP_Slider != null)
+        {
+            Main_Enemy_HP.main_Enemy_HP_Slider.maxValue = MAXHP;
+            Main_Enemy_HP.main_Enemy_HP_Slider.value = HP;
+        }
     }
 }
