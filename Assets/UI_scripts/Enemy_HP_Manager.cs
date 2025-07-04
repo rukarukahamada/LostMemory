@@ -9,21 +9,78 @@ public class Enemy_HP_Manager : MonoBehaviour
     public Main_Enemy_HP Main_Enemy_HP;
     public Enemy_HP enemy_HP;
     [SerializeField] GameObject Enemy;
+    private Enemy enemy;
+    Enemy ensc;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     private void Awake()
     {
         HP = MAXHP;
         MAXHPchange = MAXHP;
+
+        ensc = GetComponent<Enemy>();
+        ensc.hp = MAXHP;
     }
     void Start()
     {
         Main_Enemy_HP.main_Enemy_HP_Slider.value = MAXHP;
         enemy_HP.enemy_HP_slider.value = MAXHP;
+        enemy_HP.Enemy_HP_transform.anchorMin = new Vector2(0f, 0.5f);
+        enemy_HP.Enemy_HP_transform.anchorMax = new Vector2(0f, 0.5f);
+        enemy_HP.Enemy_HP_transform.pivot = new Vector2(0f, -5f);
+        enemy_HP.Enemy_HP_transform.anchoredPosition = new Vector2(200, 260);
     }
 
     // Update is called once per frame
     void Update()
     {
-        
+        if(enemy_HP.enemy_HP_slider.value > Main_Enemy_HP.main_Enemy_HP_Slider.value)
+        {
+            StartCoroutine(WaitAndExecute());
+        }
+
+        if(MAXHP != MAXHPchange)
+        {
+            float hp = MAXHP - MAXHPchange;
+            HPspeed = MAXHP / 10000;
+            MAXHPchange = MAXHP;
+            Main_Enemy_HP.main_Enemy_HP_Slider.maxValue = MAXHP;
+            enemy_HP.enemy_HP_slider.maxValue = MAXHP;
+        }
+
+        if (HP > MAXHP)
+        {
+            HP = MAXHP;
+        }
+
+        if (Input.GetKeyDown(KeyCode.F))
+        {
+            HPwidth();
+        }
+    }
+
+    IEnumerator WaitAndExecute()
+    {
+
+
+        yield return new WaitForSeconds(1f); // 1•b‘Ò‚Â
+
+        // ‚±‚±‚É1•bŒã‚ÉÀs‚µ‚½‚¢ˆ—‚ğ‘‚­
+        if (enemy_HP.enemy_HP_slider.value > Main_Enemy_HP.main_Enemy_HP_Slider.value)
+        {
+
+            enemy_HP.enemy_HP_slider.value -= 0.05f;
+        }
+    }
+    public void HPwidth() //HPƒo[‚ğL‚Î‚·
+    {
+        //ŠDF‚ÌƒQ[ƒW‚Ì•û
+        Vector2 size = enemy_HP.Enemy_HP_transform.sizeDelta;
+        size.x = MAXHP;
+        enemy_HP.Enemy_HP_transform.sizeDelta = size;
+
+        //ÔF‚ÌƒQ[ƒW‚Ì•û
+        Vector2 size_Main = Main_Enemy_HP.Main_E_HP_transform.sizeDelta;
+        size_Main.x = MAXHP;
+        Main_Enemy_HP.Main_E_HP_transform.sizeDelta = size_Main;
     }
 }

@@ -7,7 +7,7 @@ public class Enemy : MonoBehaviour
     [SerializeField,Header("‹ŠE‚©‚çŠO‚ê‚½‚Ì’ÇÕŠÔ")] float lockOn = 5f;
     [SerializeField,Header("U‚èŒü‚«ŠÔ")] float rortetTime;
     [SerializeField,Header("ˆÚ“®‘¬“x")] float moveSpee;
-    [SerializeField,Header("HP")] float hp;
+    [SerializeField,Header("HP")] public float hp;
     [SerializeField,Header("UŒ‚—Í")]public int damage;
     [SerializeField,Header("UŒ‚”»’è”ÍˆÍ")] float distance;
     [SerializeField, Header("UŒ‚—\ŠÔ")] float atk_delay;
