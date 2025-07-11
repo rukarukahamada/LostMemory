@@ -1,7 +1,5 @@
 using UnityEngine;
 using System.Collections;
-using Cysharp.Threading.Tasks;
-using System.Threading.Tasks;
 
 public class Player_HP_Manager : MonoBehaviour
 {
@@ -11,7 +9,8 @@ public class Player_HP_Manager : MonoBehaviour
     public float HP;
     public Main_Player_HP Main_Player_HP;
     public Player_HP player_HP;
-    
+    [SerializeField]
+    private GameObject Playerbar;
     [SerializeField]
     GameObject Player;
     private PlayerControler PlayerControler;
@@ -51,7 +50,7 @@ public class Player_HP_Manager : MonoBehaviour
 
         if(player_HP.player_HP_slider.value>plsc.hp)
         {
-            Exe();
+            StartCoroutine(WaitAndExecute());
         }
 
         if (MAXHP != MAXHPchange)
@@ -73,19 +72,6 @@ public class Player_HP_Manager : MonoBehaviour
         }
     }
 
-    public async Task Exe()
-    {
-        await WaitAndExe();
-    }
-    public async UniTask WaitAndExe()
-    {
-        await UniTask.Yield(PlayerLoopTiming.Update);
-        if (player_HP.player_HP_slider.value > HP)
-        {
-
-            player_HP.player_HP_slider.value -= 0.05f;
-        }
-    }
 
     IEnumerator WaitAndExecute()
     {
