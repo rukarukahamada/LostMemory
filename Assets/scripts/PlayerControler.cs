@@ -10,7 +10,10 @@ public class PlayerControler : MonoBehaviour
     [SerializeField] float Pjump = 5.0f;
     [SerializeField] float airSpeed = 0.5f;
     [SerializeField] float _rolling = 2f;
-    float rollDuration = 0.5f;
+    [SerializeField] float stopRollSpeed = 5f;
+    [SerializeField] float walkRollSpeed = 7f;
+    [SerializeField] float dashRollSpeed = 10f;
+    float duration;
     float rollCooldown = 0.5f;
     public bool isGround;
     private bool isRolling = false;
@@ -33,14 +36,14 @@ public class PlayerControler : MonoBehaviour
         invincibleLayer = LayerMask.NameToLayer("Invincible");
     }
 
-    public void StartInvincibility()
+    public void StartInvincibility(float duration)
     {
-        StartCoroutine(InvincibilityCoroutine());
+        StartCoroutine(InvincibilityCoroutine(duration));
     }
-    private IEnumerator InvincibilityCoroutine()
+    private IEnumerator InvincibilityCoroutine(float duration)
     {
         gameObject.layer = invincibleLayer;
-        yield return new WaitForSeconds(rollDuration);
+        yield return new WaitForSeconds(duration);
         gameObject.layer = normalLayer;
     }
 
@@ -56,26 +59,40 @@ public class PlayerControler : MonoBehaviour
         if (hp > 0)
         {
             //if (isRolling) return;
-
-            Vector2 move = playerinput.actions["Move"].ReadValue<Vector2>();
-            bool isDashing = isGround && playerinput.actions["Sprint"].IsPressed() && isMoving == true && playersp.SP >= 0;//
-            float currentSpeed = Pspeed;
-
-            if (isDashing)
+            if (!isRolling)
             {
-                currentSpeed *= Dspeed;
-                playersp.SP -= 0.04f;//
-                SPchange = true;//////
-            }
-            else if (!isGround)
-            {
-                currentSpeed *= airSpeed;
-            }
+                Vector2 move = playerinput.actions["Move"].ReadValue<Vector2>();
+                bool isDashing = isGround && playerinput.actions["Sprint"].IsPressed() && isMoving == true && playersp.SP >= 0;//
+                float currentSpeed = Pspeed;
+
+                if (isDashing)
+                {
+                    currentSpeed *= Dspeed;
+                    playersp.SP -= 0.04f;//
+                    SPchange = true;//////
+                }
+                else if (!isGround)
+                {
+                    currentSpeed *= airSpeed;
+                }
 
 
-            Vector3 velocity = rb.linearVelocity;
-            velocity.x = move.x * currentSpeed;
-            rb.linearVelocity = new Vector3(velocity.x, rb.linearVelocity.y, 0);
+                Vector3 velocity = rb.linearVelocity;
+                velocity.x = move.x * currentSpeed;
+                rb.linearVelocity = new Vector3(velocity.x, rb.linearVelocity.y, 0);
+
+                if (move.x > 0)
+                {
+                    transform.localScale = new Vector3(1, transform.localScale.y, transform.localScale.z);
+                }
+                else if (move.x < 0)
+                {
+                    transform.localScale = new Vector3(-1, transform.localScale.y, transform.localScale.z); // 左向き
+                }
+            }
+            
+
+            
 
             // ジャンプ処理
             if (isGround && playerinput.actions["Jump"].WasPressedThisFrame() && playersp.SP >= 0)
@@ -90,7 +107,7 @@ public class PlayerControler : MonoBehaviour
             // ローリング
             if (isGround && playerinput.actions["Roll"].WasPressedThisFrame() && Time.time - lastRollTime > rollCooldown && playersp.SP >= 0)
             {
-                StartInvincibility();
+                StartInvincibility(duration);
                 float direction = Mathf.Sign(transform.localScale.x);
                 StartCoroutine(PerformRoll(direction));
                 lastRollTime = Time.time;
@@ -98,14 +115,7 @@ public class PlayerControler : MonoBehaviour
                 SPchange = true;/////
             }
 
-            if (move.x > 0)
-            {
-                transform.localScale = new Vector3(1, transform.localScale.y, transform.localScale.z);
-            }
-            else if (move.x < 0)
-            {
-                transform.localScale = new Vector3(-1, transform.localScale.y, transform.localScale.z); // 左向き
-            }
+            
         }
         else
         {
@@ -118,14 +128,41 @@ public class PlayerControler : MonoBehaviour
         isRolling = true;
 
         Vector3 startPos = transform.position;
-        float rollDistance = transform.localScale.x * _rolling; // プレイヤー2人分の距離（スケール×2）
-        Vector3 targetPos = startPos + new Vector3(direction * Mathf.Abs(rollDistance), 0, 0);
+        float rollDist = Mathf.Abs(_rolling); // プレイヤー2人分の距離（スケール×2）
+        Vector3 targetPos = startPos + new Vector3(direction * rollDist, 0, 0);
+
+        // 現在の速度を取得
+        float currentMoveSpeed = Mathf.Abs(rb.linearVelocity.x);
+
+        // 移動速度が遅すぎると異常に長くなるのを防ぐ
+        float effectiveSpeed;
+
+        if(currentMoveSpeed < movementThreshold)
+        {
+            effectiveSpeed = stopRollSpeed;
+        }
+
+        else if (playerinput.actions["Sprint"].IsPressed())
+        {
+            effectiveSpeed = dashRollSpeed;
+        }
+        else
+        {
+            // 歩き中
+            effectiveSpeed = walkRollSpeed;
+        }
+      
+
+        // 距離 ÷ 速度 で動作時間を決定
+        float duration = rollDist / effectiveSpeed;
+
+        StartInvincibility(duration);
 
         float elapsed = 0f;
 
-        while (elapsed < rollDuration)
+        while (elapsed < duration)
         {
-            float t = elapsed / rollDuration;
+            float t = elapsed / duration;
             Vector3 newPos = Vector3.Lerp(startPos, targetPos, t);
             rb.MovePosition(new Vector3(newPos.x, rb.position.y, rb.position.z)); // YとZは固定
             elapsed += Time.deltaTime;

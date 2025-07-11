@@ -31,4 +31,10 @@ public class Gameover_sentence : MonoBehaviour
         color.a = Transparency;
         text.color = color;
     }
+    public void GameoverSet()
+    {
+        Color color = text.color;
+        color.a = 0;
+        text.color = color;
+    }
 }

@@ -1,6 +1,7 @@
 using System.Collections;
 using UnityEngine;
 using UnityEngine.UI;
+using static UnityEngine.GraphicsBuffer;
 
 public class Gameover_Manager : MonoBehaviour
 {
@@ -8,6 +9,12 @@ public class Gameover_Manager : MonoBehaviour
     public Gameover_sentence gameover_Sentence;
     [Header("PlayerControler‚ğ“ü‚ê‚é")]
     public PlayerControler playercontroler;
+    [Header("restArea‚ğ“ü‚ê‚é")]
+    public restArea restArea;
+    [Header("CameraManager‚ğ“ü‚ê‚é")]
+    public CameraManager cameraManager;
+    [Header("PlayerHPManager‚ğ“ü‚ê‚é")]
+    public Player_HP_Manager player_HP_Manager;
     [Header("ƒtƒF[ƒhƒCƒ“‚·‚éŠÔ")]
     public float fadespeed = 2.0f;
     [Header("ƒtƒF[ƒhƒCƒ“‚·‚é‚Ü‚Å‚Ì’x‰„")]
@@ -15,11 +22,14 @@ public class Gameover_Manager : MonoBehaviour
     [Header("”wŒi‚Ì“§‰ß“x 0`1.0")]
     public float Transparency;
 
+    public Vector3 offset;
+
     private bool gameover = false; //ŒJ‚è•Ô‚µ‚ğ~‚ß‚é
     public Image image;            //•”wŒi
 
     private void Start()
     {
+        offset = new Vector3(-3, 0, 0);
         gameover_Sentence.fadespeed = fadespeed;
         gameover_Sentence.fade_delay = fade_delay;
         gameover_Sentence.Transparency = Transparency;
@@ -51,5 +61,17 @@ public class Gameover_Manager : MonoBehaviour
         }
         color.a = Transparency;
         image.color = color;
+        Invoke("GameoverBack", 5f);
+    }
+    private void GameoverBack()
+    {
+        Color color = image.color;
+        color.a = 0;
+        image.color = color;
+        gameover = false;
+        gameover_Sentence.GameoverSet();
+        restArea.target.transform.position = offset + cameraManager.target.transform.position;
+        playercontroler.hp = player_HP_Manager.MAXHP;
+        player_HP_Manager.player_HP.player_HP_slider.value = player_HP_Manager.MAXHP;
     }
 }

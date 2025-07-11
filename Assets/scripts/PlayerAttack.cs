@@ -25,7 +25,11 @@ public class PlayerAttack : MonoBehaviour
     float rtime;
     bool ror;
 
-    [SerializeField] Player_SP_Manager playerSP;
+    Player_SP_Manager playerSP;
+
+    bool falling;
+    [SerializeField] Vector3 localG;
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -41,7 +45,7 @@ public class PlayerAttack : MonoBehaviour
 
         invincibleLayer = LayerMask.NameToLayer("Invincible");
         playerlayer = LayerMask.NameToLayer("Player");
-        setror = ror = false;
+        setror = ror = falling = false;
     }
 
     // Update is called once per frame
@@ -53,80 +57,103 @@ public class PlayerAttack : MonoBehaviour
         {
             setror= true;
         }
+        if (!falling)
+        {
 
-        if ((isAttack && !firstAtt && !endAtt) && setror && playerSP.SP >= 100)  //‰ñ”ðs“®ŒãAˆê’èŽžŠÔ“à‚ÉUŒ‚
-        {
-            ror = true;
-        }
-        else if (isAttack && !firstAtt && !endAtt && !ror) //•’Ê‚ÉUŒ‚
-        {
-            NormalAttack();
-        }
-
-        if (firstAtt) //‘æˆê’iŠKUŒ‚‚ÌI—¹
-        {
-            timer += Time.deltaTime;
-            if (timer > act_freeze)
+            if (!playerControler.isGround && isAttack && !falling)
             {
-                playerControler.enabled = true;
-                secondAtt = true;
-                if (timer > atk_wait)
+                falling = true;
+                rb.useGravity = false;
+                rb.constraints = RigidbodyConstraints.FreezePositionX;
+            }
+            if ((isAttack && !firstAtt && !endAtt) && setror && playerSP.SP >= 100)  //‰ñ”ðs“®ŒãAˆê’èŽžŠÔ“à‚ÉUŒ‚
+            {
+                ror = true;
+            }
+            else if (isAttack && !firstAtt && !endAtt && !ror) //•’Ê‚ÉUŒ‚
+            {
+                NormalAttack();
+            }
+
+            if (firstAtt) //‘æˆê’iŠKUŒ‚‚ÌI—¹
+            {
+                timer += Time.deltaTime;
+                if (timer > act_freeze)
                 {
-                    effect[0].SetActive(false);
-                    effect[2].SetActive(false);
-                    firstAtt = false;
-                    secondAtt = false;
+                    playerControler.enabled = true;
+                    secondAtt = true;
+                    if (timer > atk_wait)
+                    {
+                        effect[0].SetActive(false);
+                        effect[2].SetActive(false);
+                        firstAtt = false;
+                        secondAtt = false;
+                    }
                 }
             }
-        }
 
-        if ((secondAtt && isAttack) && !endAtt) //‘æ“ñ’iŠK‚ÌUŒ‚
-        {
-            timer = 0;
-            timer = 0;
-            secondAtt = false;
-            endAtt = true;
-            playerControler.enabled = false;
-            effect[0].SetActive(false);
-            effect[2].SetActive(false);
-            effect[1].SetActive(true);
-            endAtt = true;
-        }
-
-        if (endAtt) //‘æ“ñ’iŠKUŒ‚‚ÌI—¹
-        {
-            timer += Time.deltaTime;
-            if (timer > atk_wait)
+            if ((secondAtt && isAttack) && !endAtt) //‘æ“ñ’iŠK‚ÌUŒ‚
             {
                 timer = 0;
                 timer = 0;
-                playerControler.enabled = true;
-                effect[1].SetActive(false);
-                firstAtt = false;
                 secondAtt = false;
-                endAtt = false;
+                endAtt = true;
+                playerControler.enabled = false;
+                effect[0].SetActive(false);
+                effect[2].SetActive(false);
+                effect[1].SetActive(true);
+                endAtt = true;
             }
-        }
 
-        if (setror) //
-        {
-            rtime += Time.deltaTime;
-            if (rtime > ror_wait) 
+            if (endAtt) //‘æ“ñ’iŠKUŒ‚‚ÌI—¹
             {
-                setror = false;
-                rtime = 0;
+                timer += Time.deltaTime;
+                if (timer > atk_wait)
+                {
+                    timer = 0;
+                    timer = 0;
+                    playerControler.enabled = true;
+                    effect[1].SetActive(false);
+                    firstAtt = false;
+                    secondAtt = false;
+                    endAtt = false;
+                }
+            }
+
+            if (setror) //
+            {
+                rtime += Time.deltaTime;
+                if (rtime > ror_wait)
+                {
+                    setror = false;
+                    rtime = 0;
+                }
+            }
+
+            if (ror && gameObject.layer == playerlayer)
+            {
+                playerSP.SP -= 100;
+                timer = 0;
+                firstAtt = true;
+                playerControler.enabled = false;
+                effect[2].SetActive(true);
+                ror = false;
             }
         }
 
-        if (ror && gameObject.layer == playerlayer) 
+        if (falling)
         {
-            playerSP.SP -= 100;
-            timer = 0;
-            firstAtt = true;
-            playerControler.enabled = false;
-            effect[2].SetActive(true);
-            ror = false;
+            rb.AddForce(localG, ForceMode.Acceleration);
+
+            if (playerControler.isGround)
+            {
+                rb.useGravity = true;
+                rb.constraints = RigidbodyConstraints.None;
+                rb.constraints = RigidbodyConstraints.FreezeRotation;
+                falling = false;
+            }
         }
+
     }
 
     /// <summary>
@@ -140,4 +167,6 @@ public class PlayerAttack : MonoBehaviour
         effect[0].SetActive(true);
         rb.AddForce(Vector3.right * transform.localScale.x * 3, ForceMode.Impulse);
     }
+
+
 }
