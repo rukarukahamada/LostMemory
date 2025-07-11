@@ -1,0 +1,182 @@
+using System.Threading.Tasks;
+using Cysharp.Threading.Tasks;
+using UnityEngine;
+using UnityEngine.InputSystem;
+using UnityEngine.UI;
+using UnityEngine.Windows;
+
+public class menu_Manager : MonoBehaviour
+{
+    [SerializeField]
+    private GameObject menuScreen;
+    [SerializeField]
+    private GameObject menuSelect;
+    [SerializeField]
+    private GameObject gearMenu;
+    [SerializeField] 
+    private GameObject gear;
+    [SerializeField]
+    private GameObject inventoryMenu;
+    [SerializeField] 
+    private GameObject inventory;
+    [SerializeField]
+    private GameObject returnMenu;
+    [SerializeField] 
+    private GameObject Return;
+    [SerializeField]
+    private GameObject optionMenu;
+    [SerializeField]
+    private GameObject option;
+
+    int menuCount = 0;
+    [SerializeField]
+    bool isMenuActive = false;
+    bool isSelectActive = false;
+
+    PlayerInput playerInput;
+
+    InputAction menuAction;
+    InputAction decisionAction;
+    InputAction backAction;
+    InputAction rightAction;
+    InputAction leftAction;
+
+    public InputActionMap playerActionMap;
+    public InputActionMap restActionMap;
+
+
+    // Start is called once before the first execution of Update after the MonoBehaviour is created
+    void Start()
+    {
+        menuScreen.SetActive(false);
+        playerInput = GetComponent<PlayerInput>();
+        menuAction = playerInput.currentActionMap.FindAction("Menu");
+        decisionAction = playerInput.currentActionMap.FindAction("Decision");
+        backAction = playerInput.currentActionMap.FindAction("Back");
+        rightAction = playerInput.currentActionMap.FindAction("Right");
+        leftAction = playerInput.currentActionMap.FindAction("Left");
+
+
+
+    }
+
+    // Update is called once per frame
+    void Update()
+    {
+        if (menuAction.WasPressedThisFrame())
+        {
+            isMenuActive = !isMenuActive;
+            menuScreen.SetActive(isMenuActive);
+            gearMenu.SetActive(false);
+            inventoryMenu.SetActive(false);
+            returnMenu.SetActive(false);
+            optionMenu.SetActive(false);
+
+            Debug.Log("MENU: " + isMenuActive);
+            if (!isMenuActive)
+            {
+                menuCount = 0;
+            }
+        }
+
+        if (!isMenuActive) return;
+
+        if(backAction.WasPressedThisFrame()&&isSelectActive==false)
+        {
+            menuScreen.SetActive(false);
+            isMenuActive = !isMenuActive;
+        }
+
+        if (rightAction.WasPressedThisFrame())
+        {
+            menuCount++;
+            if (menuCount > 3)
+            {
+                menuCount = 3;
+            }
+        }
+        else if (leftAction.WasPressedThisFrame())
+        {
+            menuCount--;
+            if (menuCount < 0)
+            {
+                menuCount = 0;
+            }
+        }
+        switch (menuCount)
+        {
+            case 0:
+                menuSelect.transform.localPosition = gear.transform.localPosition;
+                if (decisionAction.WasPressedThisFrame())
+                {
+                    gearMenu.SetActive(true);
+                    inventoryMenu.SetActive(false);
+                    returnMenu.SetActive(false);
+                    optionMenu.SetActive(false);
+                    isSelectActive = true;
+                }
+                if (backAction.WasPressedThisFrame())
+                {
+                    gearMenu.SetActive(false);
+                    isSelectActive=false;
+                }
+                break;
+            case 1:
+                menuSelect.transform.localPosition = inventory.transform.localPosition;
+                if (decisionAction.WasPressedThisFrame())
+                {
+                    inventoryMenu.SetActive(true);
+                    gearMenu.SetActive(false);
+                    returnMenu.SetActive(false);
+                    optionMenu.SetActive(false);
+                    isSelectActive = true;
+
+                }
+                if (backAction.WasPressedThisFrame())
+                {
+                    inventoryMenu.SetActive(false);
+                    isSelectActive = false;
+                }
+                break;
+            case 2:
+                menuSelect.transform.localPosition = Return.transform.localPosition;
+                if (decisionAction.WasPressedThisFrame())
+                {
+                    returnMenu.SetActive(true);
+                    gearMenu.SetActive(false);
+                    inventoryMenu.SetActive(false);
+                    optionMenu.SetActive(false);
+                    isSelectActive = true;
+                }
+                if (backAction.WasPressedThisFrame())
+                {
+                    returnMenu .SetActive(false);
+                    isSelectActive = false;
+                }
+                break;
+            case 3:
+                menuSelect.transform.localPosition = option.transform.localPosition;
+                if (decisionAction.WasPressedThisFrame())
+                {
+                    optionMenu.SetActive(true);
+                    gearMenu.SetActive(false);
+                    returnMenu.SetActive(false);
+                    inventoryMenu.SetActive(false);
+                    isSelectActive = true;
+                }
+                if (backAction.WasPressedThisFrame())
+                {
+                    optionMenu.SetActive(false);
+                    isSelectActive = false;
+                }
+                break;
+            default:
+                break;
+        }
+        
+
+    }
+    
+
+}
+
