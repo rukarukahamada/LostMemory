@@ -41,8 +41,7 @@ public class menu_Manager : MonoBehaviour
     InputAction rightAction;
     InputAction leftAction;
 
-    public InputActionMap playerActionMap;
-    public InputActionMap restActionMap;
+    
 
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -71,6 +70,10 @@ public class menu_Manager : MonoBehaviour
             inventoryMenu.SetActive(false);
             returnMenu.SetActive(false);
             optionMenu.SetActive(false);
+
+            //Playerのアクションマップを無効　
+            //playerInput.actions.FindActionMap("Player").Disable(); //*失敗。ネームをUIに変えると無効化できる。
+
 
             Debug.Log("MENU: " + isMenuActive);
             if (!isMenuActive)
