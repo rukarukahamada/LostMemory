@@ -547,6 +547,7 @@ GameObject:
   - component: {fileID: 8469561609689750521}
   - component: {fileID: 2363032159792731675}
   - component: {fileID: 512643446912540022}
+  - component: {fileID: 7197471191141325685}
   m_Layer: 8
   m_Name: Enemy_Sli
   m_TagString: Enemy
@@ -702,3 +703,21 @@ Rigidbody:
   m_Interpolate: 0
   m_Constraints: 112
   m_CollisionDetection: 0
+--- !u!114 &7197471191141325685
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7543916969166819642}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0c3066050290e0640aa342e27218be76, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  MAXHP: 500
+  HPspeed: 0.05
+  HP: 0
+  Main_Enemy_HP: {fileID: 0}
+  enemy_HP: {fileID: 0}
+  Enemy_HP_Canvas: {fileID: 0}
