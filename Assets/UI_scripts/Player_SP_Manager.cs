@@ -8,9 +8,12 @@ using System.Threading.Tasks;
 
 public class Player_SP_Manager : MonoBehaviour
 {
-   
+
     public float MAXSP = 500f;
     public float SP;
+
+    //private float SPchange;
+
 
     [SerializeField]
     public Player_SP player_SP;
@@ -21,12 +24,13 @@ public class Player_SP_Manager : MonoBehaviour
 
     public float _SP_CoolTime = 3f;
     private float nextTime = 0f;
-    
+    public float SP_Regene = 1.3f;///
+
 
     private void Awake()
     {
-        
-        
+
+
         SP = MAXSP;
 
     }
@@ -42,21 +46,22 @@ public class Player_SP_Manager : MonoBehaviour
     void Update()
     {
         //
-        bool isMoving = playerControler.rb.linearVelocity.magnitude > playerControler.movementThreshold;
+
 
         main_Player_SP.main_player_SP_slider.value = SP;
 
         if (player_SP.player_SP_slider.value > SP)
         {
-            StartCoroutine(WaitAndExecute());
+            Exe();///
         }
         if (SP > MAXSP)
         {
             SP = MAXSP;
         }
-        if (!isMoving)
+        if (playerControler.SPchange == false)///
         {
-            // 動いてなければSP回復を開始
+
+
             if (cts == null)
             {
                 _ = SPDown();  // 非同期メソッドを開始（戻り値を無視）
@@ -64,28 +69,45 @@ public class Player_SP_Manager : MonoBehaviour
         }
         else
         {
-            // 動いているならSP回復をキャンセル
+
+
             cts?.Cancel();
             cts = null;
+            playerControler.SPchange = false;///
         }
 
 
     }
 
     //かえる予定
-    IEnumerator WaitAndExecute()
+    //IEnumerator WaitAndExecute()
+    //{
+
+
+    //    yield return new WaitForSeconds(1f); // 1秒待つ
+
+    //    // ここに1秒後に実行したい処理を書く
+    //    if (player_SP.player_SP_slider.value > SP)
+    //    {
+
+    //        player_SP.player_SP_slider.value -= 0.05f;
+    //    }
+    //}
+
+    public async UniTask WaitAndExe()///
     {
-
-
-        yield return new WaitForSeconds(1f); // 1秒待つ
-
-        // ここに1秒後に実行したい処理を書く
+        await UniTask.Yield(PlayerLoopTiming.Update);
         if (player_SP.player_SP_slider.value > SP)
         {
 
             player_SP.player_SP_slider.value -= 0.05f;
         }
     }
+    public async Task Exe()///
+    {
+        await WaitAndExe();
+    }
+
 
 
     //CancellationTokenSource cts;
@@ -152,7 +174,7 @@ public class Player_SP_Manager : MonoBehaviour
         cts?.Cancel();
         cts?.Dispose();
         cts = new CancellationTokenSource();
-        
+
 
         var linked = CancellationTokenSource.CreateLinkedTokenSource(cts.Token, this.GetCancellationTokenOnDestroy());
         var linkToken = linked.Token;
@@ -164,12 +186,13 @@ public class Player_SP_Manager : MonoBehaviour
             while (SP <= MAXSP)
             {
                 // 毎ループで現在の移動状態を取得
-                bool isMoving = playerControler.rb.linearVelocity.magnitude > playerControler.movementThreshold;
+                //bool isMoving = playerControler.rb.linearVelocity.magnitude > playerControler.movementThreshold;///
 
-                if (!isMoving)
-                {
-                    SP += 0.05f;
-                }
+                //if (playerControler.SPchange==false)///
+                //{
+                SP += SP_Regene;///
+                player_SP.player_SP_slider.value += SP_Regene;///
+                //}
 
                 // SPがMAXSPを超えないように制限（念のため）
                 if (SP > MAXSP)
@@ -180,7 +203,7 @@ public class Player_SP_Manager : MonoBehaviour
                 await UniTask.Delay(100, cancellationToken: linkToken);
             }
         }
-        catch (OperationCanceledException) 
+        catch (OperationCanceledException)
         {
             Debug.Log("クールタイムリセット");
         }
@@ -192,5 +215,5 @@ public class Player_SP_Manager : MonoBehaviour
 
     }
 
-    
+
 }

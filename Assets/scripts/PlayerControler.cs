@@ -22,6 +22,7 @@ public class PlayerControler : MonoBehaviour
 
     [SerializeField] private Player_SP_Manager playersp;//
     public float movementThreshold = 0.01f; // これ以下の速度は「止まっている」と見なす//
+    public bool SPchange = false;/////
 
 
     private void Start()
@@ -42,25 +43,29 @@ public class PlayerControler : MonoBehaviour
         yield return new WaitForSeconds(rollDuration);
         gameObject.layer = normalLayer;
     }
-    
+
 
     private void Update()
     {
 
         bool isMoving = rb.linearVelocity.magnitude > movementThreshold;//
 
+
+
+
         if (hp > 0)
         {
             //if (isRolling) return;
 
             Vector2 move = playerinput.actions["Move"].ReadValue<Vector2>();
-            bool isDashing = isGround && playerinput.actions["Sprint"].IsPressed() && isMoving == true&&playersp.SP>=0;//
+            bool isDashing = isGround && playerinput.actions["Sprint"].IsPressed() && isMoving == true && playersp.SP >= 0;//
             float currentSpeed = Pspeed;
 
             if (isDashing)
             {
                 currentSpeed *= Dspeed;
                 playersp.SP -= 0.04f;//
+                SPchange = true;//////
             }
             else if (!isGround)
             {
@@ -73,22 +78,24 @@ public class PlayerControler : MonoBehaviour
             rb.linearVelocity = new Vector3(velocity.x, rb.linearVelocity.y, 0);
 
             // ジャンプ処理
-            if (isGround && playerinput.actions["Jump"].WasPressedThisFrame()&& playersp.SP >= 0)
+            if (isGround && playerinput.actions["Jump"].WasPressedThisFrame() && playersp.SP >= 0)
             {
                 rb.AddForce(Vector3.up * Pjump, ForceMode.Impulse);
                 isGround = false;
                 playersp.SP -= 25;//
-                
+                SPchange = true;//////
+
             }
 
             // ローリング
-            if (isGround && playerinput.actions["Roll"].WasPressedThisFrame() && Time.time - lastRollTime > rollCooldown&& playersp.SP >= 0)
+            if (isGround && playerinput.actions["Roll"].WasPressedThisFrame() && Time.time - lastRollTime > rollCooldown && playersp.SP >= 0)
             {
                 StartInvincibility();
                 float direction = Mathf.Sign(transform.localScale.x);
                 StartCoroutine(PerformRoll(direction));
                 lastRollTime = Time.time;
                 playersp.SP -= 50;//
+                SPchange = true;/////
             }
 
             if (move.x > 0)

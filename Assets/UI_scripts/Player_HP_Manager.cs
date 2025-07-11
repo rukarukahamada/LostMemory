@@ -1,5 +1,7 @@
 using UnityEngine;
 using System.Collections;
+using Cysharp.Threading.Tasks;
+using System.Threading.Tasks;
 
 public class Player_HP_Manager : MonoBehaviour
 {
@@ -9,8 +11,7 @@ public class Player_HP_Manager : MonoBehaviour
     public float HP;
     public Main_Player_HP Main_Player_HP;
     public Player_HP player_HP;
-    [SerializeField]
-    private GameObject Playerbar;
+
     [SerializeField]
     GameObject Player;
     private PlayerControler PlayerControler;
@@ -21,12 +22,12 @@ public class Player_HP_Manager : MonoBehaviour
     private void Awake()
     {
         PlayerControler = GetComponent<PlayerControler>();
-        
-        
+
+
         HP = MAXHP;
         MAXHPchange = MAXHP;
 
-        plsc=Player.GetComponent<PlayerControler>();
+        plsc = Player.GetComponent<PlayerControler>();
         plsc.hp = MAXHP;
     }
 
@@ -48,9 +49,9 @@ public class Player_HP_Manager : MonoBehaviour
         Main_Player_HP.main_player_HP_slider.value = plsc.hp;
 
 
-        if(player_HP.player_HP_slider.value>plsc.hp)
+        if (player_HP.player_HP_slider.value > plsc.hp)
         {
-            StartCoroutine(WaitAndExecute());
+            Exe();///
         }
 
         if (MAXHP != MAXHPchange)
@@ -72,15 +73,28 @@ public class Player_HP_Manager : MonoBehaviour
         }
     }
 
+    public async Task Exe()
+    {
+        await WaitAndExe();
+    }
+    public async UniTask WaitAndExe()
+    {
+        await UniTask.Yield(PlayerLoopTiming.Update);
+        if (player_HP.player_HP_slider.value > HP)
+        {
+
+            player_HP.player_HP_slider.value -= 0.05f;
+        }
+    }
 
     IEnumerator WaitAndExecute()
     {
 
 
         yield return new WaitForSeconds(1f); // 1•b‘Ò‚Â
-        
+
         // ‚±‚±‚É1•bŒã‚ÉŽÀs‚µ‚½‚¢ˆ—‚ð‘‚­
-        if (player_HP.player_HP_slider.value >plsc.hp)
+        if (player_HP.player_HP_slider.value > plsc.hp)
         {
 
             player_HP.player_HP_slider.value -= 0.05f;
