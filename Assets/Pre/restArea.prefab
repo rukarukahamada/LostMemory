@@ -117,7 +117,7 @@ GameObject:
   - component: {fileID: 7035180147141760642}
   m_Layer: 9
   m_Name: restArea
-  m_TagString: Untagged
+  m_TagString: RestArea
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -210,9 +210,11 @@ MonoBehaviour:
   range: 4
   fadespeed: 0.25
   FadeImage: {fileID: 0}
+  WindowImage: {fileID: 1801908753473831463, guid: d030be02331d94b4288aed1ddcd62ada, type: 3}
   check: {fileID: 1446962259597617985}
   text: {fileID: 0}
   RestCheack: 0
+  LastArea: {fileID: 0}
 --- !u!114 &7035180147141760642
 MonoBehaviour:
   m_ObjectHideFlags: 0
