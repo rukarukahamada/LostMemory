@@ -10,6 +10,9 @@ public class PlayerEffect : MonoBehaviour
 
     [SerializeField] float angle;
     [SerializeField] float maxDi;
+
+    [SerializeField, Header("‘O•û‚É“–‚½‚è”»’è")] bool front;
+    [SerializeField, Header("ã•ûŒü‚É“–‚½‚è”»’è")] bool top;
     private void Start()
     {
         playeratt = transform.parent.gameObject.GetComponent<PlayerAttack>();
@@ -34,13 +37,22 @@ public class PlayerEffect : MonoBehaviour
             var targetDis = targetDir.magnitude;
             var cosHalf = Mathf.Cos(angle * Mathf.Deg2Rad);
 
-            var playerDir = transform.right * playeratt.transform.localScale.x;
-            var innerProduct = Vector2.Dot(playerDir, targetDir.normalized);
+            float innerProduct1 = 0f;
+            float innerProduct2 = 0f;
 
-            var playerDir2 = transform.up;
-            var innerProduct2 = Vector2.Dot(playerDir2, targetDir.normalized);
+            if (front)
+            {
+                var playerDir = transform.right * playeratt.transform.localScale.x;
+                innerProduct1 = Vector2.Dot(playerDir, targetDir.normalized);
+            }
 
-            if ((innerProduct > cosHalf && targetDis < maxDi) || (innerProduct2 > cosHalf && targetDis < maxDi))
+            if (top)
+            {
+                var playerDir2 = transform.up;
+                innerProduct2 = Vector2.Dot(playerDir2, targetDir.normalized);
+            }
+
+            if ((innerProduct1 > cosHalf && targetDis < maxDi) || (innerProduct2 > cosHalf && targetDis < maxDi))
             {
                 Debug.Log("hit");
                 if (enemyHP == null) { return; }
