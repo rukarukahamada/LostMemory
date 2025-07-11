@@ -9,6 +9,8 @@ public class Enemy_HP_Manager : MonoBehaviour
     public Main_Enemy_HP Main_Enemy_HP;
     public Enemy_HP enemy_HP;
     private float previousHP;
+    public GameObject Main_enemy_HP;
+    public GameObject Enemy_HP;
     
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     private void Awake()
@@ -28,10 +30,9 @@ public class Enemy_HP_Manager : MonoBehaviour
         UpdateHPBar();
         Main_Enemy_HP.main_Enemy_HP_Slider.value = MAXHP;
         enemy_HP.enemy_HP_slider.value = MAXHP;
-        enemy_HP.Enemy_HP_transform.anchorMin = new Vector2(0f, 0.5f);
-        enemy_HP.Enemy_HP_transform.anchorMax = new Vector2(0f, 0.5f);
-        enemy_HP.Enemy_HP_transform.pivot = new Vector2(0f, -5f);
-        enemy_HP.Enemy_HP_transform.anchoredPosition = new Vector2(200, 260);
+        
+        
+        
     }
 
     // Update is called once per frame
@@ -70,6 +71,9 @@ public class Enemy_HP_Manager : MonoBehaviour
         if (HP <= 0)
         {
             Destroy(gameObject);
+            Destroy(Main_enemy_HP);
+            Destroy(Enemy_HP);
+            
         }
     }
 

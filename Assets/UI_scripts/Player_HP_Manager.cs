@@ -80,7 +80,7 @@ public class Player_HP_Manager : MonoBehaviour
     public async UniTask WaitAndExe()
     {
         await UniTask.Yield(PlayerLoopTiming.Update);
-        if (player_HP.player_HP_slider.value > HP)
+        if (player_HP.player_HP_slider.value > plsc.hp)
         {
 
             player_HP.player_HP_slider.value -= 0.05f;

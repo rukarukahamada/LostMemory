@@ -7,6 +7,7 @@ public class PlayerAttack : MonoBehaviour
     [SerializeField, Header("–¢Š„“–")] float atc_delay;
     [SerializeField, Header("UŒ‚Œã‚Ì–³–h”õŠÔ")] float act_freeze;
     [SerializeField, Header("’ÇŒ‚‚Ìó•tŠÔ")] float atk_wait;
+    [SerializeField, Header("‰ñ”ğØ‚è‚Ìó•tŠÔ")] float ror_wait;
 
     [SerializeField] Rigidbody rb;
     [SerializeField] PlayerInput pinp;
@@ -18,76 +19,154 @@ public class PlayerAttack : MonoBehaviour
     bool endAtt;
     float timer;
 
+    int invincibleLayer;
+    int playerlayer;
+    bool setror;
+    float rtime;
+    bool ror;
+
+    Player_SP_Manager playerSP;
+
+    bool falling;
+    [SerializeField] Vector3 localG;
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
+        var sp = GameObject.Find("Player_SP_Manager");
+        if (sp != null)
+            playerSP = sp.GetComponent<Player_SP_Manager>();
+
         foreach (var effect in effect)
             effect.SetActive(false);
         firstAtt = false;
         secondAtt = false;
         timer = 0;
+
+        invincibleLayer = LayerMask.NameToLayer("Invincible");
+        playerlayer = LayerMask.NameToLayer("Player");
+        setror = ror = falling = false;
     }
 
     // Update is called once per frame
     void Update()
     {
-        bool isAttack = pinp.actions["Attack"].WasPressedThisFrame();
+        bool isAttack = pinp.actions["Attack"].WasPressedThisFrame(); //UŒ‚ƒL[“ü—Í‚ÌŒŸ’m
 
-        if ((isAttack && !firstAtt) && !endAtt)
+        if (gameObject.layer == invincibleLayer) //‰ñ”ğs“®‚ğs‚Á‚½‚©‚ÌŠm”F
         {
-            timer = 0;
-            firstAtt = true;
-            playerControler.enabled = false;
-            effect[0].SetActive(true);
-            rb.AddForce(Vector3.right * transform.localScale.x * 3, ForceMode.Impulse);
+            setror= true;
         }
-
-        if (firstAtt)
+        if (!falling)
         {
-            timer += Time.deltaTime;
-            if (timer > act_freeze)
+
+            if (!playerControler.isGround && isAttack && !falling)
             {
-                playerControler.enabled = true;
-                secondAtt = true;
-                if (timer > atk_wait)
+                falling = true;
+                rb.useGravity = false;
+                rb.constraints = RigidbodyConstraints.FreezePositionX;
+            }
+            if ((isAttack && !firstAtt && !endAtt) && setror && playerSP.SP >= 100)  //‰ñ”ğs“®ŒãAˆê’èŠÔ“à‚ÉUŒ‚
+            {
+                ror = true;
+            }
+            else if (isAttack && !firstAtt && !endAtt && !ror) //•’Ê‚ÉUŒ‚
+            {
+                NormalAttack();
+            }
+
+            if (firstAtt) //‘æˆê’iŠKUŒ‚‚ÌI—¹
+            {
+                timer += Time.deltaTime;
+                if (timer > act_freeze)
                 {
-                    effect[0].SetActive(false);
-                    firstAtt = false;
-                    secondAtt = false;
+                    playerControler.enabled = true;
+                    secondAtt = true;
+                    if (timer > atk_wait)
+                    {
+                        effect[0].SetActive(false);
+                        effect[2].SetActive(false);
+                        firstAtt = false;
+                        secondAtt = false;
+                    }
                 }
             }
-        }
 
-        if ((secondAtt && isAttack) && !endAtt)
-        {
-            timer = 0;
-            timer = 0;
-            secondAtt = false;
-            endAtt = true;
-            playerControler.enabled = false;
-            effect[0].SetActive(false);
-            effect[1].SetActive(true);
-            endAtt = true;
-        }
-
-        if (endAtt)
-        {
-            timer += Time.deltaTime;
-            if (timer > atk_wait)
+            if ((secondAtt && isAttack) && !endAtt) //‘æ“ñ’iŠK‚ÌUŒ‚
             {
                 timer = 0;
                 timer = 0;
-                playerControler.enabled = true;
-                effect[1].SetActive(false);
-                firstAtt = false;
                 secondAtt = false;
-                endAtt = false;
+                endAtt = true;
+                playerControler.enabled = false;
+                effect[0].SetActive(false);
+                effect[2].SetActive(false);
+                effect[1].SetActive(true);
+                endAtt = true;
+            }
+
+            if (endAtt) //‘æ“ñ’iŠKUŒ‚‚ÌI—¹
+            {
+                timer += Time.deltaTime;
+                if (timer > atk_wait)
+                {
+                    timer = 0;
+                    timer = 0;
+                    playerControler.enabled = true;
+                    effect[1].SetActive(false);
+                    firstAtt = false;
+                    secondAtt = false;
+                    endAtt = false;
+                }
+            }
+
+            if (setror) //
+            {
+                rtime += Time.deltaTime;
+                if (rtime > ror_wait)
+                {
+                    setror = false;
+                    rtime = 0;
+                }
+            }
+
+            if (ror && gameObject.layer == playerlayer)
+            {
+                playerSP.SP -= 100;
+                timer = 0;
+                firstAtt = true;
+                playerControler.enabled = false;
+                effect[2].SetActive(true);
+                ror = false;
             }
         }
+
+        if (falling)
+        {
+            rb.AddForce(localG, ForceMode.Acceleration);
+
+            if (playerControler.isGround)
+            {
+                rb.useGravity = true;
+                rb.constraints = RigidbodyConstraints.None;
+                rb.constraints = RigidbodyConstraints.FreezeRotation;
+                falling = false;
+            }
+        }
+
     }
 
-    public void Damage()
+    /// <summary>
+    /// ’ÊíUŒ‚‚Ìˆê”­–Ú
+    /// </summary>
+    void NormalAttack()
     {
-
+        timer = 0;
+        firstAtt = true;
+        playerControler.enabled = false;
+        effect[0].SetActive(true);
+        rb.AddForce(Vector3.right * transform.localScale.x * 3, ForceMode.Impulse);
     }
+
+
 }

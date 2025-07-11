@@ -136,6 +136,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   coll: {fileID: 2784999915563787880}
   enemyHP: {fileID: 0}
+  angle: 45
+  maxDi: 5
 --- !u!135 &2784999915563787880
 SphereCollider:
   m_ObjectHideFlags: 0
@@ -461,6 +463,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   coll: {fileID: 454937546754729697}
   enemyHP: {fileID: 0}
+  angle: 65
+  maxDi: 5
 --- !u!135 &454937546754729697
 SphereCollider:
   m_ObjectHideFlags: 0
