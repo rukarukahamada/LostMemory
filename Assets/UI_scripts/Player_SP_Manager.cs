@@ -191,7 +191,7 @@ public class Player_SP_Manager : MonoBehaviour
                 //if (playerControler.SPchange==false)///
                 //{
                 SP += SP_Regene;///
-                player_SP.player_SP_slider.value += SP_Regene;///
+                player_SP.player_SP_slider.value = SP;///
                 //}
 
                 // SP‚ªMAXSP‚ğ’´‚¦‚È‚¢‚æ‚¤‚É§ŒÀi”O‚Ì‚½‚ßj
