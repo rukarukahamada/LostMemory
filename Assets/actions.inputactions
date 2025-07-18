@@ -1318,19 +1318,8 @@
                 },
                 {
                     "name": "",
-                    "id": "aabf3650-c7a3-4bac-9e47-85b91380e827",
-                    "path": "",
-                    "interactions": "",
-                    "processors": "",
-                    "groups": "",
-                    "action": "restArea_select",
-                    "isComposite": false,
-                    "isPartOfComposite": false
-                },
-                {
-                    "name": "",
-                    "id": "23db4845-0868-458e-a253-e1ddb7d31831",
-                    "path": "<Keyboard>/enter",
+                    "id": "14baef0e-ecce-4577-ab40-03ff61136e71",
+                    "path": "<Keyboard>/space",
                     "interactions": "",
                     "processors": "",
                     "groups": "",

@@ -114,7 +114,7 @@ GameObject:
   - component: {fileID: 8240821266927045174}
   - component: {fileID: 3895982872183010164}
   - component: {fileID: 6018623450400356383}
-  - component: {fileID: 7035180147141760642}
+  - component: {fileID: 4613041092274517759}
   m_Layer: 9
   m_Name: restArea
   m_TagString: RestArea
@@ -131,7 +131,7 @@ Transform:
   m_GameObject: {fileID: 2736525751077289965}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -2.22, y: -2.49, z: 0}
+  m_LocalPosition: {x: -13.82, y: -2.49, z: 0}
   m_LocalScale: {x: 1, y: 2, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -206,16 +206,20 @@ MonoBehaviour:
   PlayerControler: {fileID: 0}
   PlayerHPManager: {fileID: 0}
   CameraManager: {fileID: 0}
+  GameoverManager: {fileID: 165307207360557925, guid: f8f22879984903f4188696cfc6a2a10c, type: 3}
   target: {fileID: 0}
   range: 4
   fadespeed: 0.25
   FadeImage: {fileID: 0}
-  WindowImage: {fileID: 1801908753473831463, guid: d030be02331d94b4288aed1ddcd62ada, type: 3}
+  WindowImage: {fileID: 0}
   check: {fileID: 1446962259597617985}
   text: {fileID: 0}
   RestCheack: 0
-  LastArea: {fileID: 0}
---- !u!114 &7035180147141760642
+  WindowCheck: 0
+  PlayerInput: {fileID: 3469395555059942769, guid: cc682a45d66abdc4fa379bc661fbb9e8, type: 3}
+  st: 0
+  nearestArea: {fileID: 0}
+--- !u!114 &4613041092274517759
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}

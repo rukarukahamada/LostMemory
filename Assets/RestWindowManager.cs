@@ -12,8 +12,6 @@ public class RestWindowManager : MonoBehaviour
     [SerializeField]
     private Outline outline_No;
 
-    private InputAction decision;
-
     [Header("RestWindow‚ð“ü‚ê‚é")]
     public GameObject WindowImage;
 
@@ -21,8 +19,6 @@ public class RestWindowManager : MonoBehaviour
     void Start()
     {
         WindowImage.SetActive(false);
-        var input = GetComponent<PlayerInput>();
-        decision = input.actions["restArea_decision"];
         RestWindowInstance = this;
         
     }
@@ -32,18 +28,10 @@ public class RestWindowManager : MonoBehaviour
     {
         outline_No.effectColor = Color.white;
         outline_Yes.effectColor = Color.black;
-        if(decision.WasPressedThisFrame())
-        {
-            WindowImage.SetActive(false);
-        }
     }
     public void OnLeft()
     {
         outline_Yes.effectColor = Color.white;
         outline_No.effectColor = Color.black;
-        if (decision.WasPressedThisFrame())
-        {
-            WindowImage.SetActive(false);
-        }
     }
 }

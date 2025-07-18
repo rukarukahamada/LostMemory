@@ -17,7 +17,7 @@ public class CameraManager : MonoBehaviour
     void Start()
     {
         offset = new Vector3(0, 1, -10);
-        cancelset = new Vector3(0, 2.3f, -10);
+        cancelset = new Vector3(0, 3f, -10);
         minSize = 3f; //カメラの最小サイズ
         maxSize = 5f; //カメラの最大サイズ
     }
@@ -28,7 +28,7 @@ public class CameraManager : MonoBehaviour
     }
     public void RestAreaZoomOut() //ズームアウト
     {
-        transform.position += cancelset;
+        transform.position = target.position + cancelset;
         Camera.main.orthographicSize = maxSize;
     }
 }
