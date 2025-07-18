@@ -95,7 +95,7 @@ public class PlayerControler : MonoBehaviour
             
 
             // ƒWƒƒƒ“ƒvˆ—
-            if (isGround && playerinput.actions["Jump"].WasPressedThisFrame() )
+            if (isGround && playerinput.actions["Jump"].WasPressedThisFrame() && playersp.SP >= 0)
             {
                 rb.AddForce(Vector3.up * Pjump, ForceMode.Impulse);
                 isGround = false;
