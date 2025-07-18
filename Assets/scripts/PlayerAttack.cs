@@ -1,3 +1,4 @@
+using System.Collections;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -8,6 +9,8 @@ public class PlayerAttack : MonoBehaviour
     [SerializeField, Header("攻撃後の無防備時間")] float act_freeze;
     [SerializeField, Header("追撃の受付時間")] float atk_wait;
     [SerializeField, Header("回避切りの受付時間")] float ror_wait;
+    [SerializeField, Header("ダッシュ攻撃の移動する速度")] float dashmove;
+    [SerializeField, Header("ダッシュ攻撃の移動する時間(1/10される)")] float dashtime;
 
     [SerializeField] Rigidbody rb;
     [SerializeField] PlayerInput pinp;
@@ -52,6 +55,8 @@ public class PlayerAttack : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
+        Vector2 v2 = pinp.actions["Move"].ReadValue<Vector2>();
+        float move = v2.x + v2.y;
         bool isAttack = pinp.actions["Attack"].WasPressedThisFrame(); //攻撃キー入力の検知
 
         if (gameObject.layer == invincibleLayer) //回避行動を行ったかの確認
@@ -63,15 +68,29 @@ public class PlayerAttack : MonoBehaviour
 
             if (!playerControler.isGround && isAttack && !falling)
             {
+                falling = true;
                 rb.useGravity = false;
                 rb.constraints = RigidbodyConstraints.FreezePositionX | RigidbodyConstraints.FreezeRotation;
-                falling = true;
+                firstAtt = false;
+                secondAtt = false;
+                effect[0].SetActive(false);
             }
-            if ((isAttack && !firstAtt && !endAtt) && setror && playerSP.SP >= 100)  //回避行動後、一定時間内に攻撃
+            else if (move != 0 && pinp.actions["Sprint"].IsPressed() && isAttack)
+            {
+
+                rb.constraints = RigidbodyConstraints.FreezeRotation | RigidbodyConstraints.FreezePositionY;
+                rb.useGravity = false;
+                playerControler.enabled = false;
+
+                rb.linearVelocity = new Vector3(transform.localScale.x * dashmove, 0, 0);
+
+                StartCoroutine(DashAttack());
+            }
+            else if ((isAttack && !firstAtt && !endAtt) && setror && playerSP.SP >= 100)  //回避行動後、一定時間内に攻撃
             {
                 ror = true;
             }
-            else if (isAttack && !firstAtt && !endAtt && !ror && playerControler.isGround)  //普通に攻撃
+            else if (isAttack && !firstAtt && !endAtt && !ror)   //普通に攻撃
             {
                 NormalAttack();
             }
@@ -103,7 +122,6 @@ public class PlayerAttack : MonoBehaviour
                 effect[0].SetActive(false);
                 effect[2].SetActive(false);
                 effect[1].SetActive(true);
-                endAtt = true;
             }
 
             if (endAtt) //第二段階攻撃の終了
@@ -144,20 +162,12 @@ public class PlayerAttack : MonoBehaviour
 
         if (falling ) 
         {
+            if (!effect[3].activeSelf)
+                effect[3].SetActive(true);
             rb.AddForce(localG, ForceMode.Acceleration);
-            effect[3].SetActive(true);
+
             if (playerControler.isGround)
-            {
-                effect[3].SetActive(false);
-                rb.useGravity = true;
-                rb.constraints = RigidbodyConstraints.FreezeRotation;
-                transform.rotation = Quaternion.Euler(0, 0, 0);
-                falling = false;
-                var smokePos = transform.position;
-                smokePos.x += 0.75f * transform.localScale.x;
-                smokePos.y-=0.25f;
-                Instantiate(smoke, smokePos, Quaternion.identity);
-            }
+                StartCoroutine(DropAttack());
         }
 
     }
@@ -172,5 +182,39 @@ public class PlayerAttack : MonoBehaviour
         playerControler.enabled = false;
         effect[0].SetActive(true);
         rb.AddForce(Vector3.right * transform.localScale.x * 3, ForceMode.Impulse);
+    }
+
+
+    /// <summary>
+    /// 落下攻撃して着地時に実行
+    /// </summary>
+    /// <returns></returns>
+    IEnumerator DropAttack()
+    {
+        playerControler.enabled = false;
+
+        effect[3].SetActive(false);
+        rb.useGravity = true;
+        falling = false;
+
+        var smokePos = transform.position;
+        smokePos.x += 0.75f * transform.localScale.x;
+        smokePos.y -= 0.25f;
+        Instantiate(smoke, smokePos, Quaternion.identity);
+
+        rb.constraints = RigidbodyConstraints.FreezeAll;
+
+        yield return new WaitForSeconds(act_freeze);
+
+        playerControler.enabled = true;
+        playerControler.isGround = true;
+        rb.constraints = RigidbodyConstraints.FreezeRotation;
+    }
+
+    IEnumerator DashAttack()
+    {
+        yield return new WaitForSeconds(dashtime / 10);
+
+        rb.useGravity = true;
     }
 }

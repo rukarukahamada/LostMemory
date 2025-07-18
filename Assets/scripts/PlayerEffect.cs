@@ -25,7 +25,7 @@ public class PlayerEffect : MonoBehaviour
         coll.enabled = true;
         if (all)
         {
-            float a = 0.5f * transform.parent.localScale.x;
+            float a = 0.5f * transform.root.localScale.x;
             transform.localScale = new Vector3(a, 0.5f, 0.5f);
         }
             
