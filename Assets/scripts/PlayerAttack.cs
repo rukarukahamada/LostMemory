@@ -13,6 +13,7 @@ public class PlayerAttack : MonoBehaviour
     [SerializeField] PlayerInput pinp;
     [SerializeField] PlayerControler playerControler;
     [SerializeField] GameObject[] effect;
+    [SerializeField] GameObject smoke;
 
     bool firstAtt;
     bool secondAtt;
@@ -62,15 +63,15 @@ public class PlayerAttack : MonoBehaviour
 
             if (!playerControler.isGround && isAttack && !falling)
             {
-                falling = true;
                 rb.useGravity = false;
-                rb.constraints = RigidbodyConstraints.FreezePositionX;
+                rb.constraints = RigidbodyConstraints.FreezePositionX | RigidbodyConstraints.FreezeRotation;
+                falling = true;
             }
             if ((isAttack && !firstAtt && !endAtt) && setror && playerSP.SP >= 100)  //‰ñ”ğs“®ŒãAˆê’èŠÔ“à‚ÉUŒ‚
             {
                 ror = true;
             }
-            else if (isAttack && !firstAtt && !endAtt && !ror) //•’Ê‚ÉUŒ‚
+            else if (isAttack && !firstAtt && !endAtt && !ror && playerControler.isGround)  //•’Ê‚ÉUŒ‚
             {
                 NormalAttack();
             }
@@ -141,16 +142,21 @@ public class PlayerAttack : MonoBehaviour
             }
         }
 
-        if (falling)
+        if (falling ) 
         {
             rb.AddForce(localG, ForceMode.Acceleration);
-
+            effect[3].SetActive(true);
             if (playerControler.isGround)
             {
+                effect[3].SetActive(false);
                 rb.useGravity = true;
-                rb.constraints = RigidbodyConstraints.None;
                 rb.constraints = RigidbodyConstraints.FreezeRotation;
+                transform.rotation = Quaternion.Euler(0, 0, 0);
                 falling = false;
+                var smokePos = transform.position;
+                smokePos.x += 0.75f * transform.localScale.x;
+                smokePos.y-=0.25f;
+                Instantiate(smoke, smokePos, Quaternion.identity);
             }
         }
 
@@ -167,6 +173,4 @@ public class PlayerAttack : MonoBehaviour
         effect[0].SetActive(true);
         rb.AddForce(Vector3.right * transform.localScale.x * 3, ForceMode.Impulse);
     }
-
-
 }
