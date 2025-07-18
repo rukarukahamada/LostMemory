@@ -9,6 +9,8 @@ public class PlayerAttack : MonoBehaviour
     [SerializeField, Header("攻撃後の無防備時間")] float act_freeze;
     [SerializeField, Header("追撃の受付時間")] float atk_wait;
     [SerializeField, Header("回避切りの受付時間")] float ror_wait;
+    [SerializeField, Header("ダッシュ攻撃の移動する速度")] float dashmove;
+    [SerializeField, Header("ダッシュ攻撃の移動する時間(1/10される)")] float dashtime;
 
     [SerializeField] Rigidbody rb;
     [SerializeField] PlayerInput pinp;
@@ -53,6 +55,8 @@ public class PlayerAttack : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
+        Vector2 v2 = pinp.actions["Move"].ReadValue<Vector2>();
+        float move = v2.x + v2.y;
         bool isAttack = pinp.actions["Attack"].WasPressedThisFrame(); //攻撃キー入力の検知
 
         if (gameObject.layer == invincibleLayer) //回避行動を行ったかの確認
@@ -71,11 +75,22 @@ public class PlayerAttack : MonoBehaviour
                 secondAtt = false;
                 effect[0].SetActive(false);
             }
-            if ((isAttack && !firstAtt && !endAtt) && setror && playerSP.SP >= 100)  //回避行動後、一定時間内に攻撃
+            else if (move != 0 && pinp.actions["Sprint"].IsPressed() && isAttack)
+            {
+
+                rb.constraints = RigidbodyConstraints.FreezeRotation | RigidbodyConstraints.FreezePositionY;
+                rb.useGravity = false;
+                playerControler.enabled = false;
+
+                rb.linearVelocity = new Vector3(transform.localScale.x * dashmove, 0, 0);
+
+                StartCoroutine(DashAttack());
+            }
+            else if ((isAttack && !firstAtt && !endAtt) && setror && playerSP.SP >= 100)  //回避行動後、一定時間内に攻撃
             {
                 ror = true;
             }
-            else if (isAttack && !firstAtt && !endAtt && !ror && playerControler.isGround)  //普通に攻撃
+            else if (isAttack && !firstAtt && !endAtt && !ror)   //普通に攻撃
             {
                 NormalAttack();
             }
@@ -196,4 +211,10 @@ public class PlayerAttack : MonoBehaviour
         rb.constraints = RigidbodyConstraints.FreezeRotation;
     }
 
+    IEnumerator DashAttack()
+    {
+        yield return new WaitForSeconds(dashtime / 10);
+
+        rb.useGravity = true;
+    }
 }
