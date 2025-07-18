@@ -1,3 +1,4 @@
+using System.Collections;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -63,9 +64,12 @@ public class PlayerAttack : MonoBehaviour
 
             if (!playerControler.isGround && isAttack && !falling)
             {
+                falling = true;
                 rb.useGravity = false;
                 rb.constraints = RigidbodyConstraints.FreezePositionX | RigidbodyConstraints.FreezeRotation;
-                falling = true;
+                firstAtt = false;
+                secondAtt = false;
+                effect[0].SetActive(false);
             }
             if ((isAttack && !firstAtt && !endAtt) && setror && playerSP.SP >= 100)  //‰ñ”ğs“®ŒãAˆê’èŠÔ“à‚ÉUŒ‚
             {
@@ -103,7 +107,6 @@ public class PlayerAttack : MonoBehaviour
                 effect[0].SetActive(false);
                 effect[2].SetActive(false);
                 effect[1].SetActive(true);
-                endAtt = true;
             }
 
             if (endAtt) //‘æ“ñ’iŠKUŒ‚‚ÌI—¹
@@ -144,20 +147,12 @@ public class PlayerAttack : MonoBehaviour
 
         if (falling ) 
         {
+            if (!effect[3].activeSelf)
+                effect[3].SetActive(true);
             rb.AddForce(localG, ForceMode.Acceleration);
-            effect[3].SetActive(true);
+
             if (playerControler.isGround)
-            {
-                effect[3].SetActive(false);
-                rb.useGravity = true;
-                rb.constraints = RigidbodyConstraints.FreezeRotation;
-                transform.rotation = Quaternion.Euler(0, 0, 0);
-                falling = false;
-                var smokePos = transform.position;
-                smokePos.x += 0.75f * transform.localScale.x;
-                smokePos.y-=0.25f;
-                Instantiate(smoke, smokePos, Quaternion.identity);
-            }
+                StartCoroutine(DropAttack());
         }
 
     }
@@ -173,4 +168,32 @@ public class PlayerAttack : MonoBehaviour
         effect[0].SetActive(true);
         rb.AddForce(Vector3.right * transform.localScale.x * 3, ForceMode.Impulse);
     }
+
+
+    /// <summary>
+    /// —‰ºUŒ‚‚µ‚Ä’…’n‚ÉÀs
+    /// </summary>
+    /// <returns></returns>
+    IEnumerator DropAttack()
+    {
+        playerControler.enabled = false;
+
+        effect[3].SetActive(false);
+        rb.useGravity = true;
+        falling = false;
+
+        var smokePos = transform.position;
+        smokePos.x += 0.75f * transform.localScale.x;
+        smokePos.y -= 0.25f;
+        Instantiate(smoke, smokePos, Quaternion.identity);
+
+        rb.constraints = RigidbodyConstraints.FreezeAll;
+
+        yield return new WaitForSeconds(act_freeze);
+
+        playerControler.enabled = true;
+        playerControler.isGround = true;
+        rb.constraints = RigidbodyConstraints.FreezeRotation;
+    }
+
 }
