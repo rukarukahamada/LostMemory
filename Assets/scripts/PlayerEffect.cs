@@ -13,15 +13,22 @@ public class PlayerEffect : MonoBehaviour
 
     [SerializeField, Header("‘O•û‚É“–‚½‚è”»’è")] bool front;
     [SerializeField, Header("ã•ûŒü‚É“–‚½‚è”»’è")] bool top;
+    [SerializeField, Header("‘S‘Ì‚É‚É“–‚½‚è”»’è")] bool all;
     private void Start()
     {
-        playeratt = transform.parent.gameObject.GetComponent<PlayerAttack>();
+        playeratt = transform.root.gameObject.GetComponent<PlayerAttack>();
         attack = playeratt.atc_damage;
     }
 
     private void OnEnable()
     {
         coll.enabled = true;
+        if (all)
+        {
+            float a = 0.5f * transform.parent.localScale.x;
+            transform.localScale = new Vector3(a, 0.5f, 0.5f);
+        }
+            
     }
 
     private void OnTriggerEnter(Collider other)
@@ -55,7 +62,13 @@ public class PlayerEffect : MonoBehaviour
             if ((innerProduct1 > cosHalf && targetDis < maxDi) || (innerProduct2 > cosHalf && targetDis < maxDi))
             {
                 Debug.Log("hit");
-                if (enemyHP == null) { return; }
+                enemyHP.HP -= attack;
+                enemyHP = null;
+            }
+
+            if (all)
+            {
+                Debug.Log("hit");
                 enemyHP.HP -= attack;
                 enemyHP = null;
             }

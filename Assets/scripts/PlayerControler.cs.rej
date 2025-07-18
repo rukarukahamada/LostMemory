@@ -1,0 +1,9 @@
+diff a/Assets/scripts/PlayerControler.cs b/Assets/scripts/PlayerControler.cs	(rejected hunks)
+@@ -95,7 +95,6 @@
+             
+ 
+             // �W�����v����
+-            if (isGround && playerinput.actions["Jump"].WasPressedThisFrame() && playersp.SP >= 0)
+             if (isGround && playerinput.actions["Jump"].WasPressedThisFrame() )
+             {
+                 rb.AddForce(Vector3.up * Pjump, ForceMode.Impulse);

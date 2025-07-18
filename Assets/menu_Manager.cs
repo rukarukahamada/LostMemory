@@ -41,53 +41,78 @@ public class menu_Manager : MonoBehaviour
     InputAction rightAction;
     InputAction leftAction;
 
+
+    
     
 
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        menuScreen.SetActive(false);
         playerInput = GetComponent<PlayerInput>();
-        menuAction = playerInput.currentActionMap.FindAction("Menu");
-        decisionAction = playerInput.currentActionMap.FindAction("Decision");
-        backAction = playerInput.currentActionMap.FindAction("Back");
-        rightAction = playerInput.currentActionMap.FindAction("Right");
-        leftAction = playerInput.currentActionMap.FindAction("Left");
+        InputActionMap UIMap = playerInput.actions.FindActionMap("UI");
+        menuScreen.SetActive(false);
 
+        menuAction = UIMap.FindAction("Menu");
+        decisionAction = UIMap.FindAction("Decision");
+        backAction = UIMap.FindAction("Back");
+        rightAction = UIMap.FindAction("Right");
+        leftAction = UIMap.FindAction("Left");
+        gearMenu.SetActive(false);
+        inventoryMenu.SetActive(false);
+        returnMenu.SetActive(false);
+        optionMenu.SetActive(false);
 
-
+        menuCount = 0;
+        playerInput.SwitchCurrentActionMap("Player");
+        Debug.Log("アクションマップを 'Player' に切り替えました。");
     }
 
     // Update is called once per frame
     void Update()
     {
+        if (playerInput.currentActionMap.name!=("UI"))  return;
+        
+        menuScreen.SetActive(true);
+        
+
         if (menuAction.WasPressedThisFrame())
         {
-            isMenuActive = !isMenuActive;
+            /*isMenuActive = !isMenuActive;
             menuScreen.SetActive(isMenuActive);
             gearMenu.SetActive(false);
             inventoryMenu.SetActive(false);
             returnMenu.SetActive(false);
-            optionMenu.SetActive(false);
+            optionMenu.SetActive(false);*/
 
             //Playerのアクションマップを無効　
             //playerInput.actions.FindActionMap("Player").Disable(); //*失敗。ネームをUIに変えると無効化できる。
+            menuScreen.SetActive(false);
+            gearMenu.SetActive(false);
+            inventoryMenu.SetActive(false);
+            returnMenu.SetActive(false);
+            optionMenu.SetActive(false);
+            menuCount = 0;
+            playerInput.SwitchCurrentActionMap("Player");
 
 
-            Debug.Log("MENU: " + isMenuActive);
-            if (!isMenuActive)
-            {
-                menuCount = 0;
-            }
+            Debug.Log("MENU:false" );
+            menuCount = 0;
         }
 
-        if (!isMenuActive) return;
+        
 
         if(backAction.WasPressedThisFrame()&&isSelectActive==false)
         {
             menuScreen.SetActive(false);
-            isMenuActive = !isMenuActive;
+            gearMenu.SetActive(false);
+            inventoryMenu.SetActive(false);
+            returnMenu.SetActive(false);
+            optionMenu.SetActive(false);
+            menuCount = 0;
+            playerInput.SwitchCurrentActionMap("Player");
+            Debug.Log("MENU:false");
+            
         }
 
         if (rightAction.WasPressedThisFrame())

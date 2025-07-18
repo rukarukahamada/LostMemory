@@ -1,6 +1,9 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
 using System.Collections;
+using System.Threading.Tasks;
+using Cysharp.Threading.Tasks;
+using System;
 
 public class PlayerControler : MonoBehaviour
 {
@@ -30,6 +33,12 @@ public class PlayerControler : MonoBehaviour
 
     private void Start()
     {
+        startTime();
+        
+    }
+    private async Task startTime()
+    {
+        await UniTask.Yield(PlayerLoopTiming.Update); 
         playerinput = GetComponent<PlayerInput>();
         rb = GetComponent<Rigidbody>();
         normalLayer = LayerMask.NameToLayer("Player");
@@ -114,6 +123,14 @@ public class PlayerControler : MonoBehaviour
                 playersp.SP -= 50;//
                 SPchange = true;/////
             }
+            //ÉÅÉjÉÖÅ[
+            if (playerinput.actions["Menu"].WasPressedThisFrame())
+            {
+                Debug.Log("MENU:ture");
+                playerinput.SwitchCurrentActionMap("UI");
+
+            }
+
 
             
         }
