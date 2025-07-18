@@ -27,6 +27,7 @@ public class PlayerControler : MonoBehaviour
     PlayerInput playerinput;
 
     [SerializeField] private Player_SP_Manager playersp;//
+    [SerializeField] private restArea restArea;
     public float movementThreshold = 0.01f; // ‚±‚êˆÈ‰º‚Ì‘¬“x‚Íu~‚Ü‚Á‚Ä‚¢‚év‚ÆŒ©‚È‚·//
     public bool SPchange = false;/////
 
@@ -130,9 +131,13 @@ public class PlayerControler : MonoBehaviour
                 playerinput.SwitchCurrentActionMap("UI");
 
             }
+            if (playerinput.actions["restArea_intaract"].WasPressedThisFrame()) 
+            {
+                playerinput.SwitchCurrentActionMap("RestArea");
+                restArea.Onbutton();
+            }
 
 
-            
         }
         else
         {

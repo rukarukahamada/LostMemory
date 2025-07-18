@@ -101,6 +101,15 @@ public partial class @Actions: IInputActionCollection2, IDisposable
                     ""initialStateCheck"": true
                 },
                 {
+                    ""name"": ""restArea_intaract"",
+                    ""type"": ""Button"",
+                    ""id"": ""1ed9e407-7d75-4549-89be-4d2e06552f0b"",
+                    ""expectedControlType"": """",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false
+                },
+                {
                     ""name"": ""Look"",
                     ""type"": ""Value"",
                     ""id"": ""6b444451-8a00-4d00-a97e-f47457f736a8"",
@@ -176,6 +185,15 @@ public partial class @Actions: IInputActionCollection2, IDisposable
                     ""name"": ""Roll"",
                     ""type"": ""Button"",
                     ""id"": ""2cd1533e-1c65-472b-9cfc-71b4c52a7477"",
+                    ""expectedControlType"": """",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false
+                },
+                {
+                    ""name"": ""Menu"",
+                    ""type"": ""Button"",
+                    ""id"": ""1370f89c-1ca3-4ec8-8dcc-da850df92ab4"",
                     ""expectedControlType"": """",
                     ""processors"": """",
                     ""interactions"": """",
@@ -301,6 +319,28 @@ public partial class @Actions: IInputActionCollection2, IDisposable
                     ""processors"": """",
                     ""groups"": ""Joystick"",
                     ""action"": ""Move"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""ecd46b0c-a728-415d-a7bc-73c827b99ecf"",
+                    ""path"": ""<Keyboard>/q"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""restArea_intaract"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""68d146c1-4db2-4024-81c8-d79a533a7140"",
+                    ""path"": ""<Gamepad>/buttonSouth"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""restArea_intaract"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": false
                 },
@@ -587,6 +627,28 @@ public partial class @Actions: IInputActionCollection2, IDisposable
                     ""processors"": """",
                     ""groups"": """",
                     ""action"": ""Roll"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""15ee9685-2487-4ad9-85da-dd1b827b340f"",
+                    ""path"": ""<Keyboard>/m"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""Menu"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""86698c7f-7480-443a-9d06-d828cb3a4f09"",
+                    ""path"": ""<Gamepad>/start"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""Menu"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": false
                 }
@@ -1241,6 +1303,17 @@ public partial class @Actions: IInputActionCollection2, IDisposable
                 },
                 {
                     ""name"": """",
+                    ""id"": ""0b7eebb5-741b-4abe-96ea-e960d17d5050"",
+                    ""path"": ""<Gamepad>/leftStick/right"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""Right"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
                     ""id"": ""fa8df93e-c862-4406-9535-3a23af879fc9"",
                     ""path"": ""<Keyboard>/q"",
                     ""interactions"": """",
@@ -1260,6 +1333,17 @@ public partial class @Actions: IInputActionCollection2, IDisposable
                     ""action"": ""Left"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""8f9e2503-db03-4f10-8377-7d8b9a920daf"",
+                    ""path"": ""<Gamepad>/leftStick/left"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""Left"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
                 }
             ]
         },
@@ -1267,15 +1351,6 @@ public partial class @Actions: IInputActionCollection2, IDisposable
             ""name"": ""RestArea"",
             ""id"": ""5b21f878-2c45-4cb1-b3f1-f54f0b54a723"",
             ""actions"": [
-                {
-                    ""name"": ""restArea_intaract"",
-                    ""type"": ""Button"",
-                    ""id"": ""4b54bc42-5e3d-41c2-a839-372a92d3ebfe"",
-                    ""expectedControlType"": """",
-                    ""processors"": """",
-                    ""interactions"": """",
-                    ""initialStateCheck"": false
-                },
                 {
                     ""name"": ""restArea_cancel"",
                     ""type"": ""Button"",
@@ -1314,28 +1389,6 @@ public partial class @Actions: IInputActionCollection2, IDisposable
                 }
             ],
             ""bindings"": [
-                {
-                    ""name"": """",
-                    ""id"": ""8715369d-9322-4fc2-838d-e2a4a5c0b714"",
-                    ""path"": ""<Keyboard>/q"",
-                    ""interactions"": """",
-                    ""processors"": """",
-                    ""groups"": """",
-                    ""action"": ""restArea_intaract"",
-                    ""isComposite"": false,
-                    ""isPartOfComposite"": false
-                },
-                {
-                    ""name"": """",
-                    ""id"": ""b488e62b-bcab-40ef-8f33-eb91730b3c80"",
-                    ""path"": ""<Gamepad>/buttonSouth"",
-                    ""interactions"": """",
-                    ""processors"": """",
-                    ""groups"": """",
-                    ""action"": ""restArea_intaract"",
-                    ""isComposite"": false,
-                    ""isPartOfComposite"": false
-                },
                 {
                     ""name"": """",
                     ""id"": ""a5b0499d-b305-4290-a7e4-426a91dc78ad"",
@@ -1482,6 +1535,7 @@ public partial class @Actions: IInputActionCollection2, IDisposable
         // Player
         m_Player = asset.FindActionMap("Player", throwIfNotFound: true);
         m_Player_Move = m_Player.FindAction("Move", throwIfNotFound: true);
+        m_Player_restArea_intaract = m_Player.FindAction("restArea_intaract", throwIfNotFound: true);
         m_Player_Look = m_Player.FindAction("Look", throwIfNotFound: true);
         m_Player_Attack = m_Player.FindAction("Attack", throwIfNotFound: true);
         m_Player_Interact = m_Player.FindAction("Interact", throwIfNotFound: true);
@@ -1491,6 +1545,7 @@ public partial class @Actions: IInputActionCollection2, IDisposable
         m_Player_Next = m_Player.FindAction("Next", throwIfNotFound: true);
         m_Player_Sprint = m_Player.FindAction("Sprint", throwIfNotFound: true);
         m_Player_Roll = m_Player.FindAction("Roll", throwIfNotFound: true);
+        m_Player_Menu = m_Player.FindAction("Menu", throwIfNotFound: true);
         // UI
         m_UI = asset.FindActionMap("UI", throwIfNotFound: true);
         m_UI_Navigate = m_UI.FindAction("Navigate", throwIfNotFound: true);
@@ -1510,7 +1565,6 @@ public partial class @Actions: IInputActionCollection2, IDisposable
         m_UI_Left = m_UI.FindAction("Left", throwIfNotFound: true);
         // RestArea
         m_RestArea = asset.FindActionMap("RestArea", throwIfNotFound: true);
-        m_RestArea_restArea_intaract = m_RestArea.FindAction("restArea_intaract", throwIfNotFound: true);
         m_RestArea_restArea_cancel = m_RestArea.FindAction("restArea_cancel", throwIfNotFound: true);
         m_RestArea_restArea_window = m_RestArea.FindAction("restArea_window", throwIfNotFound: true);
         m_RestArea_restArea_select = m_RestArea.FindAction("restArea_select", throwIfNotFound: true);
@@ -1598,6 +1652,7 @@ public partial class @Actions: IInputActionCollection2, IDisposable
     private readonly InputActionMap m_Player;
     private List<IPlayerActions> m_PlayerActionsCallbackInterfaces = new List<IPlayerActions>();
     private readonly InputAction m_Player_Move;
+    private readonly InputAction m_Player_restArea_intaract;
     private readonly InputAction m_Player_Look;
     private readonly InputAction m_Player_Attack;
     private readonly InputAction m_Player_Interact;
@@ -1607,6 +1662,7 @@ public partial class @Actions: IInputActionCollection2, IDisposable
     private readonly InputAction m_Player_Next;
     private readonly InputAction m_Player_Sprint;
     private readonly InputAction m_Player_Roll;
+    private readonly InputAction m_Player_Menu;
     /// <summary>
     /// Provides access to input actions defined in input action map "Player".
     /// </summary>
@@ -1622,6 +1678,10 @@ public partial class @Actions: IInputActionCollection2, IDisposable
         /// Provides access to the underlying input action "Player/Move".
         /// </summary>
         public InputAction @Move => m_Wrapper.m_Player_Move;
+        /// <summary>
+        /// Provides access to the underlying input action "Player/restArea_intaract".
+        /// </summary>
+        public InputAction @restArea_intaract => m_Wrapper.m_Player_restArea_intaract;
         /// <summary>
         /// Provides access to the underlying input action "Player/Look".
         /// </summary>
@@ -1659,6 +1719,10 @@ public partial class @Actions: IInputActionCollection2, IDisposable
         /// </summary>
         public InputAction @Roll => m_Wrapper.m_Player_Roll;
         /// <summary>
+        /// Provides access to the underlying input action "Player/Menu".
+        /// </summary>
+        public InputAction @Menu => m_Wrapper.m_Player_Menu;
+        /// <summary>
         /// Provides access to the underlying input action map instance.
         /// </summary>
         public InputActionMap Get() { return m_Wrapper.m_Player; }
@@ -1687,6 +1751,9 @@ public partial class @Actions: IInputActionCollection2, IDisposable
             @Move.started += instance.OnMove;
             @Move.performed += instance.OnMove;
             @Move.canceled += instance.OnMove;
+            @restArea_intaract.started += instance.OnRestArea_intaract;
+            @restArea_intaract.performed += instance.OnRestArea_intaract;
+            @restArea_intaract.canceled += instance.OnRestArea_intaract;
             @Look.started += instance.OnLook;
             @Look.performed += instance.OnLook;
             @Look.canceled += instance.OnLook;
@@ -1714,6 +1781,9 @@ public partial class @Actions: IInputActionCollection2, IDisposable
             @Roll.started += instance.OnRoll;
             @Roll.performed += instance.OnRoll;
             @Roll.canceled += instance.OnRoll;
+            @Menu.started += instance.OnMenu;
+            @Menu.performed += instance.OnMenu;
+            @Menu.canceled += instance.OnMenu;
         }
 
         /// <summary>
@@ -1728,6 +1798,9 @@ public partial class @Actions: IInputActionCollection2, IDisposable
             @Move.started -= instance.OnMove;
             @Move.performed -= instance.OnMove;
             @Move.canceled -= instance.OnMove;
+            @restArea_intaract.started -= instance.OnRestArea_intaract;
+            @restArea_intaract.performed -= instance.OnRestArea_intaract;
+            @restArea_intaract.canceled -= instance.OnRestArea_intaract;
             @Look.started -= instance.OnLook;
             @Look.performed -= instance.OnLook;
             @Look.canceled -= instance.OnLook;
@@ -1755,6 +1828,9 @@ public partial class @Actions: IInputActionCollection2, IDisposable
             @Roll.started -= instance.OnRoll;
             @Roll.performed -= instance.OnRoll;
             @Roll.canceled -= instance.OnRoll;
+            @Menu.started -= instance.OnMenu;
+            @Menu.performed -= instance.OnMenu;
+            @Menu.canceled -= instance.OnMenu;
         }
 
         /// <summary>
@@ -2042,7 +2118,6 @@ public partial class @Actions: IInputActionCollection2, IDisposable
     // RestArea
     private readonly InputActionMap m_RestArea;
     private List<IRestAreaActions> m_RestAreaActionsCallbackInterfaces = new List<IRestAreaActions>();
-    private readonly InputAction m_RestArea_restArea_intaract;
     private readonly InputAction m_RestArea_restArea_cancel;
     private readonly InputAction m_RestArea_restArea_window;
     private readonly InputAction m_RestArea_restArea_select;
@@ -2058,10 +2133,6 @@ public partial class @Actions: IInputActionCollection2, IDisposable
         /// Construct a new instance of the input action map wrapper class.
         /// </summary>
         public RestAreaActions(@Actions wrapper) { m_Wrapper = wrapper; }
-        /// <summary>
-        /// Provides access to the underlying input action "RestArea/restArea_intaract".
-        /// </summary>
-        public InputAction @restArea_intaract => m_Wrapper.m_RestArea_restArea_intaract;
         /// <summary>
         /// Provides access to the underlying input action "RestArea/restArea_cancel".
         /// </summary>
@@ -2104,9 +2175,6 @@ public partial class @Actions: IInputActionCollection2, IDisposable
         {
             if (instance == null || m_Wrapper.m_RestAreaActionsCallbackInterfaces.Contains(instance)) return;
             m_Wrapper.m_RestAreaActionsCallbackInterfaces.Add(instance);
-            @restArea_intaract.started += instance.OnRestArea_intaract;
-            @restArea_intaract.performed += instance.OnRestArea_intaract;
-            @restArea_intaract.canceled += instance.OnRestArea_intaract;
             @restArea_cancel.started += instance.OnRestArea_cancel;
             @restArea_cancel.performed += instance.OnRestArea_cancel;
             @restArea_cancel.canceled += instance.OnRestArea_cancel;
@@ -2130,9 +2198,6 @@ public partial class @Actions: IInputActionCollection2, IDisposable
         /// <seealso cref="RestAreaActions" />
         private void UnregisterCallbacks(IRestAreaActions instance)
         {
-            @restArea_intaract.started -= instance.OnRestArea_intaract;
-            @restArea_intaract.performed -= instance.OnRestArea_intaract;
-            @restArea_intaract.canceled -= instance.OnRestArea_intaract;
             @restArea_cancel.started -= instance.OnRestArea_cancel;
             @restArea_cancel.performed -= instance.OnRestArea_cancel;
             @restArea_cancel.canceled -= instance.OnRestArea_cancel;
@@ -2258,6 +2323,13 @@ public partial class @Actions: IInputActionCollection2, IDisposable
         /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
         void OnMove(InputAction.CallbackContext context);
         /// <summary>
+        /// Method invoked when associated input action "restArea_intaract" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+        /// </summary>
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
+        void OnRestArea_intaract(InputAction.CallbackContext context);
+        /// <summary>
         /// Method invoked when associated input action "Look" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
         /// </summary>
         /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
@@ -2320,6 +2392,13 @@ public partial class @Actions: IInputActionCollection2, IDisposable
         /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
         /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
         void OnRoll(InputAction.CallbackContext context);
+        /// <summary>
+        /// Method invoked when associated input action "Menu" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+        /// </summary>
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
+        void OnMenu(InputAction.CallbackContext context);
     }
     /// <summary>
     /// Interface to implement callback methods for all input action callbacks associated with input actions defined by "UI" which allows adding and removing callbacks.
@@ -2441,13 +2520,6 @@ public partial class @Actions: IInputActionCollection2, IDisposable
     /// <seealso cref="RestAreaActions.RemoveCallbacks(IRestAreaActions)" />
     public interface IRestAreaActions
     {
-        /// <summary>
-        /// Method invoked when associated input action "restArea_intaract" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
-        /// </summary>
-        /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
-        /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
-        /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
-        void OnRestArea_intaract(InputAction.CallbackContext context);
         /// <summary>
         /// Method invoked when associated input action "restArea_cancel" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
         /// </summary>

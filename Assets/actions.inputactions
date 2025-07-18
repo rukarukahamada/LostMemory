@@ -15,6 +15,15 @@
                     "initialStateCheck": true
                 },
                 {
+                    "name": "restArea_intaract",
+                    "type": "Button",
+                    "id": "1ed9e407-7d75-4549-89be-4d2e06552f0b",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false
+                },
+                {
                     "name": "Look",
                     "type": "Value",
                     "id": "6b444451-8a00-4d00-a97e-f47457f736a8",
@@ -224,6 +233,28 @@
                     "processors": "",
                     "groups": "Joystick",
                     "action": "Move",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "ecd46b0c-a728-415d-a7bc-73c827b99ecf",
+                    "path": "<Keyboard>/q",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "restArea_intaract",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "68d146c1-4db2-4024-81c8-d79a533a7140",
+                    "path": "<Gamepad>/buttonSouth",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "restArea_intaract",
                     "isComposite": false,
                     "isPartOfComposite": false
                 },
@@ -1235,15 +1266,6 @@
             "id": "5b21f878-2c45-4cb1-b3f1-f54f0b54a723",
             "actions": [
                 {
-                    "name": "restArea_intaract",
-                    "type": "Button",
-                    "id": "4b54bc42-5e3d-41c2-a839-372a92d3ebfe",
-                    "expectedControlType": "",
-                    "processors": "",
-                    "interactions": "",
-                    "initialStateCheck": false
-                },
-                {
                     "name": "restArea_cancel",
                     "type": "Button",
                     "id": "227993f6-912c-4565-988c-af6054f80b46",
@@ -1281,28 +1303,6 @@
                 }
             ],
             "bindings": [
-                {
-                    "name": "",
-                    "id": "8715369d-9322-4fc2-838d-e2a4a5c0b714",
-                    "path": "<Keyboard>/q",
-                    "interactions": "",
-                    "processors": "",
-                    "groups": "",
-                    "action": "restArea_intaract",
-                    "isComposite": false,
-                    "isPartOfComposite": false
-                },
-                {
-                    "name": "",
-                    "id": "b488e62b-bcab-40ef-8f33-eb91730b3c80",
-                    "path": "<Gamepad>/buttonSouth",
-                    "interactions": "",
-                    "processors": "",
-                    "groups": "",
-                    "action": "restArea_intaract",
-                    "isComposite": false,
-                    "isPartOfComposite": false
-                },
                 {
                     "name": "",
                     "id": "a5b0499d-b305-4290-a7e4-426a91dc78ad",

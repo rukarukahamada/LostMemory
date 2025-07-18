@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Runtime.CompilerServices;
+using JetBrains.Annotations;
 using TMPro;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -23,12 +24,10 @@ public class restArea : MonoBehaviour
     [Header("RestWindowを入れる")]
     public GameObject WindowImage;
 
-    [SerializeField]
-    private bool triggerd = false; //In Out判定
+    public bool triggerd = false; //In Out判定
     public TextMeshProUGUI check;
     public Text text;
-    [SerializeField]
-    private bool RestCheack; //触れたかどうか
+    public bool RestCheack; //触れたかどうか
     [SerializeField]
     private bool WindowCheck;
 
@@ -48,15 +47,14 @@ public class restArea : MonoBehaviour
     {
         text.enabled = false;
         var input = GetComponent<PlayerInput>();
-        
+
+        RestCheack = false;
+        WindowCheck = false;
         rest = input.actions["restArea_intaract"];     //休憩所に触れる時のアクション
         cancel = input.actions["restArea_cancel"];     //休憩所のズームアウト時のアクション
         select = input.actions["restArea_select"];     //休憩所のウィンドウ選択アクション
         tab = input.actions["restArea_window"];        //休憩所のWindow表示ボタン
         decision = input.actions["resrArea_decision"]; //休憩所の決定ボタン
-
-        RestCheack = false;
-        WindowCheck = false;
     }
     public IEnumerator FadeOut() //フェードアウト処理
     {
@@ -100,7 +98,7 @@ public class restArea : MonoBehaviour
     }
     void Update()
     {
-        float MoveValueX = select.ReadValue<Vector2>().x;
+        //float MoveValueX = select.ReadValue<Vector2>().x;
 
         if(!RestCheack)
         {
@@ -117,28 +115,10 @@ public class restArea : MonoBehaviour
         {
             triggerd = false;
         }
-        if (triggerd == true && RestCheack == false) //ズームイン時の処理
-        {
-            check.enabled = true;
-            if (rest.WasPressedThisFrame())
-            {
-                Debug.Log("Q");
-                var actionMap = PlayerInput.actions.FindActionMap("Player");
-                actionMap.Disable();
-                rest.Disable();
-                cancel.Disable();
-                CameraManager.target = nearestArea.transform;
-                RestCheack = true;
-                if (nearestArea != null)
-                {
-                    CameraManager.target = nearestArea.transform;
-                    PlayerControler.hp = PlayerHPManager.MAXHP;
-                    PlayerHPManager.player_HP.player_HP_slider.value = PlayerHPManager.MAXHP;
-                    StartCoroutine(FadeOut()); //フェードアウトの処理開始
-                    Invoke("CameraZoom", 0.25f);
-                }
-            }
-        }
+        //if (triggerd == true && RestCheack == false) //ズームイン時の処理
+        //{
+            
+        //}
         
         if (RestCheack == true)　//ズームアウト時の処理
         {
@@ -159,26 +139,26 @@ public class restArea : MonoBehaviour
                 WindowImage.SetActive(true);
                 WindowCheck = true;
             }
-            switch (WindowCheck)
-            {
-                case true:
-                    if(select.WasPressedThisFrame()) //選択処理
-                    {
-                        switch (MoveValueX)
-                        {
-                            case 1: //No
-                                RestWindowManager.RestWindowInstance.OnRight();
-                                st = 1;
-                                break;
+            //switch (WindowCheck)
+            //{
+            //    case true:
+            //        if(select.WasPressedThisFrame()) //選択処理
+            //        {
+            //            switch ()
+            //            {
+            //                case 1: //No
+            //                    RestWindowManager.RestWindowInstance.OnRight();
+            //                    st = 1;
+            //                    break;
 
-                            case -1: //Yes
-                                RestWindowManager.RestWindowInstance.OnLeft();
-                                st = 2;
-                                break;
-                        }
-                    }
-                    break;
-            }
+            //                case -1: //Yes
+            //                    RestWindowManager.RestWindowInstance.OnLeft();
+            //                    st = 2;
+            //                    break;
+            //            }
+            //        }
+            //        break;
+            //}
 
             if (st == 1 && decision.WasPressedThisFrame()) 
             {
@@ -202,10 +182,30 @@ public class restArea : MonoBehaviour
                 WindowImage.SetActive(false);
             }
         }
+        
 
         else if (triggerd == false) //休憩所に触れられるかどうかのマーク
         {
             check.enabled = false;
+        }
+    }
+    public void Onbutton()
+    {
+        Debug.Log("oseteru");
+        check.enabled = true;
+        {
+            //操作をプレイヤーに変更したい
+            Debug.Log("Q");
+            CameraManager.target = nearestArea.transform;
+            RestCheack = true;
+            if (nearestArea != null)
+            {
+                CameraManager.target = nearestArea.transform;
+                PlayerControler.hp = PlayerHPManager.MAXHP;
+                PlayerHPManager.player_HP.player_HP_slider.value = PlayerHPManager.MAXHP;
+                StartCoroutine(FadeOut()); //フェードアウトの処理開始
+                Invoke("CameraZoom", 0.25f);
+            }
         }
     }
     private GameObject FindNearestRestArea()
