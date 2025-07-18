@@ -14818,6 +14818,7 @@ GameObject:
   - component: {fileID: 2326182858100800293}
   - component: {fileID: 982933037258050527}
   - component: {fileID: 4724608716594508542}
+  - component: {fileID: 6287321942211192606}
   m_Layer: 7
   m_Name: player Variant
   m_TagString: Player
@@ -15031,7 +15032,7 @@ MonoBehaviour:
     m_ActionName: UI/TrackedDeviceOrientation
   m_NeverAutoSwitchControlSchemes: 0
   m_DefaultControlScheme: 
-  m_DefaultActionMap: Player
+  m_DefaultActionMap: 272f6d14-89ba-496f-b7ff-215263d3219f
   m_SplitScreenIndex: -1
   m_Camera: {fileID: 0}
 --- !u!114 &2326182858100800293
@@ -15114,6 +15115,29 @@ Rigidbody:
   m_Interpolate: 0
   m_Constraints: 112
   m_CollisionDetection: 0
+--- !u!114 &6287321942211192606
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4056646087242908895}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01dac53d4564ff74eb7428a1102abc50, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  menuScreen: {fileID: 0}
+  menuSelect: {fileID: 0}
+  gearMenu: {fileID: 0}
+  gear: {fileID: 0}
+  inventoryMenu: {fileID: 0}
+  inventory: {fileID: 0}
+  returnMenu: {fileID: 0}
+  Return: {fileID: 0}
+  optionMenu: {fileID: 0}
+  option: {fileID: 0}
+  isMenuActive: 0
 --- !u!1 &4878441804244177515
 GameObject:
   m_ObjectHideFlags: 0
