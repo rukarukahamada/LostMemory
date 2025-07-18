@@ -98,7 +98,7 @@ public class restArea : MonoBehaviour
     void Update()
     {
         float MoveValueX = select.ReadValue<Vector2>().x;
-        Debug.Log(("MoveValueX")+MoveValueX);
+        //Debug.Log(("MoveValueX")+MoveValueX);
 
         if(!RestCheack)
         {
