@@ -39,7 +39,8 @@ public class PlayerControler : MonoBehaviour
     }
     private async Task startTime()
     {
-        await UniTask.Yield(PlayerLoopTiming.Update); 
+        await UniTask.Yield(PlayerLoopTiming.Update);
+        await UniTask.Yield(PlayerLoopTiming.Update);
         playerinput = GetComponent<PlayerInput>();
         rb = GetComponent<Rigidbody>();
         normalLayer = LayerMask.NameToLayer("Player");
@@ -131,9 +132,11 @@ public class PlayerControler : MonoBehaviour
                 playerinput.SwitchCurrentActionMap("UI");
 
             }
-            if (playerinput.actions["restArea_intaract"].WasPressedThisFrame()) 
+            if (restArea.triggerd == true && restArea.RestCheack == false&&playerinput.actions["restArea_intaract"].WasPressedThisFrame()) 
             {
+                Debug.Log("oseteru");
                 playerinput.SwitchCurrentActionMap("RestArea");
+                Debug.Log("アクションマップを 'RestArea' に切り替えました。");
                 restArea.Onbutton();
             }
 

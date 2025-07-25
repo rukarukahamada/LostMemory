@@ -5,16 +5,22 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.UI;
+using System.Threading.Tasks;
+using Cysharp.Threading.Tasks;
 
 public class restArea : MonoBehaviour
 {
     public PlayerControler PlayerControler;
     public Player_HP_Manager PlayerHPManager;
     public CameraManager CameraManager;
-    public LastRestArea lastRestArea;
+    public Transform lastRestArea;
 
-    [Header("プレイヤーを入れる")]
+    [SerializeField, Header("プレイヤーを入れる")]
     public Transform target;
+
+    
+
+
     [Header("判定距離")]
     public float range = 3f;
     [Header("フェードインする時間")]
@@ -23,6 +29,10 @@ public class restArea : MonoBehaviour
     public Image FadeImage;
     [Header("RestWindowを入れる")]
     public GameObject WindowImage;
+
+    
+    
+
 
     public bool triggerd = false; //In Out判定
     public TextMeshProUGUI check;
@@ -41,10 +51,15 @@ public class restArea : MonoBehaviour
     private int st;
 
     [SerializeField]
-    private GameObject nearestArea;
+    public GameObject nearestArea;
 
     void Start()
     {
+        startTime();
+    }
+    private async Task startTime()
+    {
+        await UniTask.Yield(PlayerLoopTiming.Update);
         text.enabled = false;
         var input = GetComponent<PlayerInput>();
 
@@ -55,6 +70,9 @@ public class restArea : MonoBehaviour
         select = input.actions["restArea_select"];     //休憩所のウィンドウ選択アクション
         tab = input.actions["restArea_window"];        //休憩所のWindow表示ボタン
         decision = input.actions["resrArea_decision"]; //休憩所の決定ボタン
+        
+        PlayerInput.SwitchCurrentActionMap("Player");
+        Debug.Log("アクションマップを 'Player' に切り替えました。");
     }
     public IEnumerator FadeOut() //フェードアウト処理
     {
@@ -83,6 +101,8 @@ public class restArea : MonoBehaviour
         }
         color.a = 0f; //不透明
         FadeImage.color = color;
+
+
     }
 
     private void CameraZoom() //ズーム処理呼び出し
@@ -100,12 +120,16 @@ public class restArea : MonoBehaviour
     {
         //float MoveValueX = select.ReadValue<Vector2>().x;
 
+
+
         if(!RestCheack)
         {
             nearestArea = FindNearestRestArea();
         }
 
-        float distance = Vector3.Distance(transform.position, target.position);
+        //if (PlayerInput.currentActionMap.name != ("RestArea")) return;
+
+        float distance = Vector3.Distance(nearestArea.transform.position, target.position);
         if (distance <= range && !triggerd)
         {
             triggerd = true;
@@ -115,27 +139,27 @@ public class restArea : MonoBehaviour
         {
             triggerd = false;
         }
-        //if (triggerd == true && RestCheack == false) //ズームイン時の処理
-        //{
-            
-        //}
+        if (triggerd == true && RestCheack == false) //ズームイン時の処理
+        {
+            check.enabled = true;
+        }
         
         if (RestCheack == true)　//ズームアウト時の処理
         {
             if (cancel.WasPressedThisFrame()) //Esc
             {
-                var actionMap = PlayerInput.actions.FindActionMap("Player");
-                actionMap.Enable();
-                rest.Enable();
+                PlayerInput.SwitchCurrentActionMap("Player");
+                Debug.Log("アクションマップを 'Player' に切り替えました。");
                 RestCheack = false;
                 text.enabled = false;
                 CameraManager.RestAreaZoomOut();
-                lastRestArea.lastArea = this.gameObject;
+                lastRestArea = nearestArea.transform;
+                WindowImage.SetActive(false);
+                WindowCheck = false;
             }
             if (tab.WasPressedThisFrame()) //休憩所の画面表示処理
             {
-                var actionMap = PlayerInput.actions.FindActionMap("Player");
-                actionMap.Disable();
+                
                 WindowImage.SetActive(true);
                 WindowCheck = true;
             }
@@ -162,22 +186,20 @@ public class restArea : MonoBehaviour
 
             if (st == 1 && decision.WasPressedThisFrame()) 
             {
-                var actionMap = PlayerInput.actions.FindActionMap("Player");
-                actionMap.Enable();
+                
                 WindowImage.SetActive(false);
             }
             if (st == 2 && decision.WasPressedThisFrame())
             {
                 st = 0;
                 var offset = new Vector3(-3, 0, 0);
-                var actionMap = PlayerInput.actions.FindActionMap("Player");
-                actionMap.Enable();
+                
                 rest.Enable();
                 text.enabled = false;
                 WindowCheck = false;
                 RestCheack = false;
-                target.position = offset + lastRestArea.lastArea.transform.position;
-                CameraManager.target = lastRestArea.lastArea.transform;
+                target.position = offset + lastRestArea.transform.position;
+                CameraManager.target = lastRestArea.transform;
                 CameraManager.RestAreaZoomOut();
                 WindowImage.SetActive(false);
             }
@@ -192,7 +214,7 @@ public class restArea : MonoBehaviour
     public void Onbutton()
     {
         Debug.Log("oseteru");
-        check.enabled = true;
+        
         {
             //操作をプレイヤーに変更したい
             Debug.Log("Q");

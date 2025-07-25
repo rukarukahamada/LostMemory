@@ -7,25 +7,25 @@ using UnityEngine.Windows;
 
 public class menu_Manager : MonoBehaviour
 {
-    [SerializeField]
+    [SerializeField,Header("menuScreenを入れる")]
     private GameObject menuScreen;
-    [SerializeField]
+    [SerializeField, Header("menuSelectを入れる")]
     private GameObject menuSelect;
-    [SerializeField]
+    [SerializeField, Header("menu_Gearを入れる")]
     private GameObject gearMenu;
-    [SerializeField] 
-    private GameObject gear;
-    [SerializeField]
+    [SerializeField, Header("menu_Inventoryを入れる")]
     private GameObject inventoryMenu;
-    [SerializeField] 
-    private GameObject inventory;
-    [SerializeField]
+    [SerializeField, Header("menu_Returnを入れる")]
     private GameObject returnMenu;
-    [SerializeField] 
-    private GameObject Return;
-    [SerializeField]
+    [SerializeField, Header("menu_Optionを入れる")]
     private GameObject optionMenu;
-    [SerializeField]
+    [SerializeField, Header("Gearを入れる")] 
+    private GameObject gear;
+    [SerializeField, Header("Inventoryを入れる")] 
+    private GameObject inventory;
+    [SerializeField, Header("Returnを入れる")] 
+    private GameObject Return;
+    [SerializeField, Header("Optionを入れる")]
     private GameObject option;
 
     int menuCount = 0;
@@ -64,8 +64,8 @@ public class menu_Manager : MonoBehaviour
         optionMenu.SetActive(false);
 
         menuCount = 0;
-        playerInput.SwitchCurrentActionMap("Player");
-        Debug.Log("アクションマップを 'Player' に切り替えました。");
+        playerInput.SwitchCurrentActionMap("RestArea");
+        Debug.Log("アクションマップを 'RestArea' に切り替えました。");
     }
 
     // Update is called once per frame
@@ -94,6 +94,7 @@ public class menu_Manager : MonoBehaviour
             optionMenu.SetActive(false);
             menuCount = 0;
             playerInput.SwitchCurrentActionMap("Player");
+            Debug.Log("アクションマップを 'Player' に切り替えました。");
 
 
             Debug.Log("MENU:false" );
@@ -111,6 +112,7 @@ public class menu_Manager : MonoBehaviour
             optionMenu.SetActive(false);
             menuCount = 0;
             playerInput.SwitchCurrentActionMap("Player");
+            Debug.Log("アクションマップを 'Player' に切り替えました。");
             Debug.Log("MENU:false");
             
         }
