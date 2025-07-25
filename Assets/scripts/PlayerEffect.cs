@@ -17,13 +17,15 @@ public class PlayerEffect : MonoBehaviour
     [SerializeField, Header("上方向に当たり判定")] bool top;
     [SerializeField, Header("全体にに当たり判定")] bool all;
     [SerializeField, Header("ダッシュ攻撃である")] bool dash;
+    [SerializeField, Header("耐久値を減らす処理")] WeaponLife wl;
+    [SerializeField, Header("耐久値を減らす数値")] int damage;
 
     float timer;
 
     private void Start()
     {
-        if (magni < 0)
-            magni = 1;
+        if (magni < 0) magni = 1;
+        if (damage == 0) damage = 1;
         playeratt = transform.root.gameObject.GetComponent<PlayerAttack>();
         attack = Mathf.FloorToInt(playeratt.atc_damage * magni); 
     }
@@ -65,27 +67,27 @@ public class PlayerEffect : MonoBehaviour
             float innerProduct1 = 0f;
             float innerProduct2 = 0f;
 
-            if (all)
-            {
-                Debug.Log("hit");
-                enemyHP.HP -= attack;
-                enemyHP = null;
-            }
+            if (all) 
+                Damage();
             else
             {
                 if (front || dash)
                     innerProduct1 = Vector2.Dot(transform.right * playeratt.transform.localScale.x, targetDir.normalized);
-                
+
                 if (top)
                     innerProduct2 = Vector2.Dot(transform.up, targetDir.normalized);
 
                 if ((innerProduct1 > cosHalf && targetDis < maxDi) || (innerProduct2 > cosHalf && targetDis < maxDi))
-                {
-                    Debug.Log("hit");
-                    enemyHP.HP -= attack;
-                    enemyHP = null;
-                }
+                    Damage();
             }
         }
+    }
+
+    void Damage()
+    {
+        Debug.Log("hit");
+        //enemyHP.HP -= attack;
+        enemyHP = null;
+        wl.UseWeapon(damage);
     }
 }

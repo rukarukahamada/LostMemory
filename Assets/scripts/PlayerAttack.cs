@@ -39,6 +39,8 @@ public class PlayerAttack : MonoBehaviour
 
     //ƒ_ƒbƒVƒ…UŒ‚Œn
     bool dashAtt;
+
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
