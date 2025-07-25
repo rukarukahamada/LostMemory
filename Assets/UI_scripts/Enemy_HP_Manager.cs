@@ -1,5 +1,6 @@
 using UnityEngine;
 using System.Collections;
+using UnityEngine.UI;
 public class Enemy_HP_Manager : MonoBehaviour
 {
     public int MAXHP = 500;
@@ -11,40 +12,56 @@ public class Enemy_HP_Manager : MonoBehaviour
     private float previousHP;
     public GameObject Main_enemy_HP;
     public GameObject Enemy_HP;
-    
+    public GameObject MainEnemyHP_Prefab;
+    public GameObject EnemyHP_Prefab;
+    [SerializeField] private Transform hpBarAnchor;
+    private Slider hpSlider;
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     private void Awake()
     {
-        HP = MAXHP;
-        MAXHPchange = MAXHP;
-
-        
-    }
-    void Start()
-    {
-        if(HP <= 0 || HP > MAXHP)
+        if (HP <= 0 || HP > MAXHP)
         {
             HP = MAXHP;
         }
+        MAXHPchange = MAXHP;
+    }
+    void Start()
+    {
+        HP = Mathf.Clamp(HP, 0, MAXHP);
         previousHP = HP;
+
+        GameObject canvas = GameObject.Find("Enemy_HP_Canvas");
+
+        if (canvas != null) 
+        {
+            Enemy_HP = Instantiate(EnemyHP_Prefab, canvas.transform);
+            enemy_HP = Enemy_HP.GetComponent<Enemy_HP>();
+
+            Main_enemy_HP = Instantiate(MainEnemyHP_Prefab, canvas.transform);
+            Main_Enemy_HP = Main_enemy_HP.GetComponent<Main_Enemy_HP>();
+        }
+        else
+        {
+            Debug.Log("canvasが見つかりません");
+        }
+
         UpdateHPBar();
-        Main_Enemy_HP.main_Enemy_HP_Slider.value = MAXHP;
-        enemy_HP.enemy_HP_slider.value = MAXHP;
-        
-        
-        
+        Main_Enemy_HP.main_Enemy_HP_Slider.value = HP;
+        enemy_HP.enemy_HP_slider.value = HP;
     }
 
     // Update is called once per frame
     void Update()
     {
-        if (HP != previousHP)
+        if (Mathf.Abs(previousHP - HP) > 0.01f) // 少しでも変更があれば
         {
             HP = Mathf.Clamp(HP, 0, MAXHP);
             UpdateHPBar();
             previousHP = HP;
         }
-        if(enemy_HP.enemy_HP_slider.value > Main_Enemy_HP.main_Enemy_HP_Slider.value)
+
+        if (enemy_HP.enemy_HP_slider.value > Main_Enemy_HP.main_Enemy_HP_Slider.value)
         {
             StartCoroutine(WaitAndExecute());
         }
@@ -63,6 +80,13 @@ public class Enemy_HP_Manager : MonoBehaviour
             HP = MAXHP;
         }
 
+        
+
+        if (Main_enemy_HP != null)
+            Main_enemy_HP.transform.position = hpBarAnchor.position + new Vector3(0, 0, -1f);
+        if (Enemy_HP != null)
+            Enemy_HP.transform.position = hpBarAnchor.position + new Vector3(0, 0, -1f);
+
         if (Input.GetKeyDown(KeyCode.F))
         {
             HPwidth();
@@ -74,6 +98,10 @@ public class Enemy_HP_Manager : MonoBehaviour
             Destroy(Main_enemy_HP);
             Destroy(Enemy_HP);
             
+        }
+        if(hpSlider != null)
+        {
+            hpSlider.value = Mathf.Lerp(hpSlider.value, HP, HPspeed);
         }
     }
 
@@ -104,10 +132,39 @@ public class Enemy_HP_Manager : MonoBehaviour
     }
     void UpdateHPBar()
     {
-        if(Main_Enemy_HP.main_Enemy_HP_Slider != null)
+        if(Main_Enemy_HP != null && Main_Enemy_HP.main_Enemy_HP_Slider != null)
         {
             Main_Enemy_HP.main_Enemy_HP_Slider.maxValue = MAXHP;
             Main_Enemy_HP.main_Enemy_HP_Slider.value = HP;
         }
+
+        if (enemy_HP != null && enemy_HP.enemy_HP_slider != null)
+        {
+            enemy_HP.enemy_HP_slider.maxValue = MAXHP;
+            enemy_HP.enemy_HP_slider.value = HP;
+        }
     }
+
+    private void OnValidate()
+    {
+        HP = Mathf.Clamp(HP, 0, MAXHP);
+
+#if UNITY_EDITOR
+        if (!Application.isPlaying) return;
+#endif
+
+        // null チェックを追加してから反映する
+        if (Main_Enemy_HP != null && Main_Enemy_HP.main_Enemy_HP_Slider != null)
+        {
+            Main_Enemy_HP.main_Enemy_HP_Slider.maxValue = MAXHP;
+            Main_Enemy_HP.main_Enemy_HP_Slider.value = HP;
+        }
+
+        if (enemy_HP != null && enemy_HP.enemy_HP_slider != null)
+        {
+            enemy_HP.enemy_HP_slider.maxValue = MAXHP;
+            enemy_HP.enemy_HP_slider.value = HP;
+        }
+    }
+
 }
