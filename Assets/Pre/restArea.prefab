@@ -114,10 +114,9 @@ GameObject:
   - component: {fileID: 8240821266927045174}
   - component: {fileID: 3895982872183010164}
   - component: {fileID: 6018623450400356383}
-  - component: {fileID: 7035180147141760642}
   m_Layer: 9
   m_Name: restArea
-  m_TagString: Untagged
+  m_TagString: RestArea
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -131,7 +130,7 @@ Transform:
   m_GameObject: {fileID: 2736525751077289965}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -2.22, y: -2.49, z: 0}
+  m_LocalPosition: {x: -13.82, y: -2.49, z: 0}
   m_LocalScale: {x: 1, y: 2, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -206,43 +205,20 @@ MonoBehaviour:
   PlayerControler: {fileID: 0}
   PlayerHPManager: {fileID: 0}
   CameraManager: {fileID: 0}
+  lastRestArea: {fileID: 0}
   target: {fileID: 0}
   range: 4
   fadespeed: 0.25
   FadeImage: {fileID: 0}
+  WindowImage: {fileID: 0}
+  triggerd: 0
   check: {fileID: 1446962259597617985}
   text: {fileID: 0}
   RestCheack: 0
---- !u!114 &7035180147141760642
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2736525751077289965}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 62899f850307741f2a39c98a8b639597, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  m_Actions: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
-  m_NotificationBehavior: 0
-  m_UIInputModule: {fileID: 0}
-  m_DeviceLostEvent:
-    m_PersistentCalls:
-      m_Calls: []
-  m_DeviceRegainedEvent:
-    m_PersistentCalls:
-      m_Calls: []
-  m_ControlsChangedEvent:
-    m_PersistentCalls:
-      m_Calls: []
-  m_ActionEvents: []
-  m_NeverAutoSwitchControlSchemes: 0
-  m_DefaultControlScheme: 
-  m_DefaultActionMap: RestArea
-  m_SplitScreenIndex: -1
-  m_Camera: {fileID: 0}
+  WindowCheck: 0
+  PlayerInput: {fileID: 3469395555059942769, guid: cc682a45d66abdc4fa379bc661fbb9e8, type: 3}
+  st: 0
+  nearestArea: {fileID: 0}
 --- !u!1 &3110417480538184612
 GameObject:
   m_ObjectHideFlags: 0

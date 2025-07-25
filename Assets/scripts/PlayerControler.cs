@@ -1,6 +1,9 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
 using System.Collections;
+using System.Threading.Tasks;
+using Cysharp.Threading.Tasks;
+using System;
 
 public class PlayerControler : MonoBehaviour
 {
@@ -24,12 +27,19 @@ public class PlayerControler : MonoBehaviour
     PlayerInput playerinput;
 
     [SerializeField] private Player_SP_Manager playersp;//
+    [SerializeField] private restArea restArea;
     public float movementThreshold = 0.01f; // これ以下の速度は「止まっている」と見なす//
     public bool SPchange = false;/////
 
 
     private void Start()
     {
+        startTime();
+        
+    }
+    private async Task startTime()
+    {
+        await UniTask.Yield(PlayerLoopTiming.Update); 
         playerinput = GetComponent<PlayerInput>();
         rb = GetComponent<Rigidbody>();
         normalLayer = LayerMask.NameToLayer("Player");
@@ -114,8 +124,20 @@ public class PlayerControler : MonoBehaviour
                 playersp.SP -= 50;//
                 SPchange = true;/////
             }
+            //メニュー
+            if (playerinput.actions["Menu"].WasPressedThisFrame())
+            {
+                Debug.Log("MENU:ture");
+                playerinput.SwitchCurrentActionMap("UI");
 
-            
+            }
+            if (playerinput.actions["restArea_intaract"].WasPressedThisFrame()) 
+            {
+                playerinput.SwitchCurrentActionMap("RestArea");
+                restArea.Onbutton();
+            }
+
+
         }
         else
         {

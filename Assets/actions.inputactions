@@ -15,6 +15,15 @@
                     "initialStateCheck": true
                 },
                 {
+                    "name": "restArea_intaract",
+                    "type": "Button",
+                    "id": "1ed9e407-7d75-4549-89be-4d2e06552f0b",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false
+                },
+                {
                     "name": "Look",
                     "type": "Value",
                     "id": "6b444451-8a00-4d00-a97e-f47457f736a8",
@@ -90,6 +99,15 @@
                     "name": "Roll",
                     "type": "Button",
                     "id": "2cd1533e-1c65-472b-9cfc-71b4c52a7477",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false
+                },
+                {
+                    "name": "Menu",
+                    "type": "Button",
+                    "id": "1370f89c-1ca3-4ec8-8dcc-da850df92ab4",
                     "expectedControlType": "",
                     "processors": "",
                     "interactions": "",
@@ -215,6 +233,28 @@
                     "processors": "",
                     "groups": "Joystick",
                     "action": "Move",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "ecd46b0c-a728-415d-a7bc-73c827b99ecf",
+                    "path": "<Keyboard>/q",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "restArea_intaract",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "68d146c1-4db2-4024-81c8-d79a533a7140",
+                    "path": "<Gamepad>/buttonSouth",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "restArea_intaract",
                     "isComposite": false,
                     "isPartOfComposite": false
                 },
@@ -501,6 +541,28 @@
                     "processors": "",
                     "groups": "",
                     "action": "Roll",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "15ee9685-2487-4ad9-85da-dd1b827b340f",
+                    "path": "<Keyboard>/m",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "Menu",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "86698c7f-7480-443a-9d06-d828cb3a4f09",
+                    "path": "<Gamepad>/start",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "Menu",
                     "isComposite": false,
                     "isPartOfComposite": false
                 }
@@ -1155,6 +1217,17 @@
                 },
                 {
                     "name": "",
+                    "id": "0b7eebb5-741b-4abe-96ea-e960d17d5050",
+                    "path": "<Gamepad>/leftStick/right",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "Right",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
                     "id": "fa8df93e-c862-4406-9535-3a23af879fc9",
                     "path": "<Keyboard>/q",
                     "interactions": "",
@@ -1174,6 +1247,17 @@
                     "action": "Left",
                     "isComposite": false,
                     "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "8f9e2503-db03-4f10-8377-7d8b9a920daf",
+                    "path": "<Gamepad>/leftStick/left",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "Left",
+                    "isComposite": false,
+                    "isPartOfComposite": false
                 }
             ]
         },
@@ -1182,15 +1266,6 @@
             "id": "5b21f878-2c45-4cb1-b3f1-f54f0b54a723",
             "actions": [
                 {
-                    "name": "restArea_intaract",
-                    "type": "Button",
-                    "id": "4b54bc42-5e3d-41c2-a839-372a92d3ebfe",
-                    "expectedControlType": "",
-                    "processors": "",
-                    "interactions": "",
-                    "initialStateCheck": false
-                },
-                {
                     "name": "restArea_cancel",
                     "type": "Button",
                     "id": "227993f6-912c-4565-988c-af6054f80b46",
@@ -1198,31 +1273,36 @@
                     "processors": "",
                     "interactions": "",
                     "initialStateCheck": false
+                },
+                {
+                    "name": "restArea_window",
+                    "type": "Button",
+                    "id": "24a8fb63-e6c8-4bca-a8bd-aaea02a7a6c7",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false
+                },
+                {
+                    "name": "restArea_select",
+                    "type": "Value",
+                    "id": "22903452-2686-4728-82ef-258f3927fc65",
+                    "expectedControlType": "Vector2",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": true
+                },
+                {
+                    "name": "resrArea_decision",
+                    "type": "Button",
+                    "id": "c32ee746-c1dd-4f9a-8fbc-01c71d09b8a9",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false
                 }
             ],
             "bindings": [
-                {
-                    "name": "",
-                    "id": "8715369d-9322-4fc2-838d-e2a4a5c0b714",
-                    "path": "<Keyboard>/q",
-                    "interactions": "",
-                    "processors": "",
-                    "groups": "",
-                    "action": "restArea_intaract",
-                    "isComposite": false,
-                    "isPartOfComposite": false
-                },
-                {
-                    "name": "",
-                    "id": "b488e62b-bcab-40ef-8f33-eb91730b3c80",
-                    "path": "<Gamepad>/buttonSouth",
-                    "interactions": "",
-                    "processors": "",
-                    "groups": "",
-                    "action": "restArea_intaract",
-                    "isComposite": false,
-                    "isPartOfComposite": false
-                },
                 {
                     "name": "",
                     "id": "a5b0499d-b305-4290-a7e4-426a91dc78ad",
@@ -1242,6 +1322,61 @@
                     "processors": "",
                     "groups": "",
                     "action": "restArea_cancel",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "5970b9ca-c161-4afb-8253-b2d507654fe9",
+                    "path": "<Keyboard>/tab",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "restArea_window",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "AD",
+                    "id": "77e5a0af-6d12-4da4-b71b-b9eb310e005b",
+                    "path": "2DVector",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "restArea_select",
+                    "isComposite": true,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "Left",
+                    "id": "12dbe894-2baa-4981-a7e1-e8750604e88d",
+                    "path": "<Keyboard>/a",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "restArea_select",
+                    "isComposite": false,
+                    "isPartOfComposite": true
+                },
+                {
+                    "name": "Right",
+                    "id": "4dcc5b2e-293c-4723-8bb4-753aa3be9453",
+                    "path": "<Keyboard>/d",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "restArea_select",
+                    "isComposite": false,
+                    "isPartOfComposite": true
+                },
+                {
+                    "name": "",
+                    "id": "14baef0e-ecce-4577-ab40-03ff61136e71",
+                    "path": "<Keyboard>/space",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "resrArea_decision",
                     "isComposite": false,
                     "isPartOfComposite": false
                 }
