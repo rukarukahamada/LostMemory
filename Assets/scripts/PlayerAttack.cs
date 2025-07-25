@@ -10,7 +10,7 @@ public class PlayerAttack : MonoBehaviour
     [SerializeField, Header("í«åÇÇÃéÛïtéûä‘")] float atk_wait;
     [SerializeField, Header("âÒîêÿÇËÇÃéÛïtéûä‘")] float ror_wait;
     [SerializeField, Header("É_ÉbÉVÉÖçUåÇÇÃà⁄ìÆÇ∑ÇÈë¨ìx")] float dashmove;
-    [SerializeField, Header("É_ÉbÉVÉÖçUåÇÇÃà⁄ìÆÇ∑ÇÈéûä‘(1/10Ç≥ÇÍÇÈ)")] float dashtime;
+    [SerializeField, Header("É_ÉbÉVÉÖçUåÇÇÃà⁄ìÆÇ∑ÇÈéûä‘(1/10Ç≥ÇÍÇÈ)")] public float dashtime;
 
     [SerializeField] Rigidbody rb;
     [SerializeField] PlayerInput pinp;
@@ -18,11 +18,13 @@ public class PlayerAttack : MonoBehaviour
     [SerializeField] GameObject[] effect;
     [SerializeField] GameObject smoke;
 
+    //í èÌçUåÇån
     bool firstAtt;
     bool secondAtt;
     bool endAtt;
     float timer;
 
+    //âÒîçUåÇån
     int invincibleLayer;
     int playerlayer;
     bool setror;
@@ -31,9 +33,12 @@ public class PlayerAttack : MonoBehaviour
 
     Player_SP_Manager playerSP;
 
+    //óéâ∫çUåÇån
     bool falling;
     [SerializeField] Vector3 localG;
 
+    //É_ÉbÉVÉÖçUåÇån
+    bool dashAtt;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -50,6 +55,8 @@ public class PlayerAttack : MonoBehaviour
         invincibleLayer = LayerMask.NameToLayer("Invincible");
         playerlayer = LayerMask.NameToLayer("Player");
         setror = ror = falling = false;
+
+        dashAtt = false;
     }
 
     // Update is called once per frame
@@ -61,12 +68,12 @@ public class PlayerAttack : MonoBehaviour
 
         if (gameObject.layer == invincibleLayer) //âÒîçsìÆÇçsÇ¡ÇΩÇ©ÇÃämîF
         {
-            setror= true;
+            setror = true;
         }
-        if (!falling)
+        if (!falling) //óéâ∫çUåÇÇçsÇ¡ÇƒÇ¢Ç»Ç¢éû
         {
 
-            if (!playerControler.isGround && isAttack && !falling)
+            if (!playerControler.isGround && isAttack && !falling) //óéâ∫çUåÇÇçsÇ§
             {
                 falling = true;
                 rb.useGravity = false;
@@ -75,22 +82,23 @@ public class PlayerAttack : MonoBehaviour
                 secondAtt = false;
                 effect[0].SetActive(false);
             }
-            else if (move != 0 && pinp.actions["Sprint"].IsPressed() && isAttack)
+            else if (move != 0 && pinp.actions["Sprint"].IsPressed() && isAttack && !dashAtt && !endAtt)   //É_ÉbÉVÉÖçUåÇÇçsÇ§
             {
-
+                dashAtt = true;
                 rb.constraints = RigidbodyConstraints.FreezeRotation | RigidbodyConstraints.FreezePositionY;
                 rb.useGravity = false;
                 playerControler.enabled = false;
 
                 rb.linearVelocity = new Vector3(transform.localScale.x * dashmove, 0, 0);
 
+                effect[4].SetActive(true);
                 StartCoroutine(DashAttack());
             }
             else if ((isAttack && !firstAtt && !endAtt) && setror && playerSP.SP >= 100)  //âÒîçsìÆå„ÅAàÍíËéûä‘ì‡Ç…çUåÇ
             {
                 ror = true;
             }
-            else if (isAttack && !firstAtt && !endAtt && !ror)   //ïÅí Ç…çUåÇ
+            else if (isAttack && !firstAtt && !endAtt && !ror && playerControler.enabled) //ïÅí Ç…çUåÇ
             {
                 NormalAttack();
             }
@@ -100,14 +108,18 @@ public class PlayerAttack : MonoBehaviour
                 timer += Time.deltaTime;
                 if (timer > act_freeze)
                 {
+                    rb.constraints = RigidbodyConstraints.FreezeRotation | RigidbodyConstraints.FreezePositionZ;
                     playerControler.enabled = true;
                     secondAtt = true;
+                    rb.useGravity = true;
                     if (timer > atk_wait)
                     {
                         effect[0].SetActive(false);
                         effect[2].SetActive(false);
+                        effect[4].SetActive(false);
                         firstAtt = false;
                         secondAtt = false;
+                        dashAtt = false;
                     }
                 }
             }
@@ -115,12 +127,12 @@ public class PlayerAttack : MonoBehaviour
             if ((secondAtt && isAttack) && !endAtt) //ëÊìÒíiäKÇÃçUåÇ
             {
                 timer = 0;
-                timer = 0;
+                playerControler.enabled = false;
                 secondAtt = false;
                 endAtt = true;
-                playerControler.enabled = false;
                 effect[0].SetActive(false);
                 effect[2].SetActive(false);
+                effect[4].SetActive(false);
                 effect[1].SetActive(true);
             }
 
@@ -136,6 +148,7 @@ public class PlayerAttack : MonoBehaviour
                     firstAtt = false;
                     secondAtt = false;
                     endAtt = false;
+                    dashAtt = false;
                 }
             }
 
@@ -167,7 +180,22 @@ public class PlayerAttack : MonoBehaviour
             rb.AddForce(localG, ForceMode.Acceleration);
 
             if (playerControler.isGround)
+            {
+                playerControler.enabled = false;
+
+                effect[3].SetActive(false);
+                rb.useGravity = true;
+                falling = false;
+
+                var smokePos = transform.position;
+                smokePos.x += 0.75f * transform.localScale.x;
+                smokePos.y -= 0.25f;
+                Instantiate(smoke, smokePos, Quaternion.identity);
+
+                rb.constraints = RigidbodyConstraints.FreezeAll;
+
                 StartCoroutine(DropAttack());
+            }
         }
 
     }
@@ -191,30 +219,24 @@ public class PlayerAttack : MonoBehaviour
     /// <returns></returns>
     IEnumerator DropAttack()
     {
-        playerControler.enabled = false;
-
-        effect[3].SetActive(false);
-        rb.useGravity = true;
-        falling = false;
-
-        var smokePos = transform.position;
-        smokePos.x += 0.75f * transform.localScale.x;
-        smokePos.y -= 0.25f;
-        Instantiate(smoke, smokePos, Quaternion.identity);
-
-        rb.constraints = RigidbodyConstraints.FreezeAll;
-
         yield return new WaitForSeconds(act_freeze);
 
         playerControler.enabled = true;
         playerControler.isGround = true;
         rb.constraints = RigidbodyConstraints.FreezeRotation;
     }
-
+    /// <summary>
+    /// É_ÉbÉVÉÖçUåÇÇçsÇ¡ÇΩ
+    /// </summary>
+    /// <returns></returns>
     IEnumerator DashAttack()
     {
         yield return new WaitForSeconds(dashtime / 10);
 
-        rb.useGravity = true;
+        rb.constraints = RigidbodyConstraints.FreezeAll;
+        playerControler.enabled = false;
+        timer = 0;
+        firstAtt = true;        
     }
+
 }
