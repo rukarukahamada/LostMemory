@@ -215,7 +215,7 @@ MonoBehaviour:
   check: {fileID: 1446962259597617985}
   text: {fileID: 0}
   RestCheack: 0
-  WindowCheck: 0
+  WindowCheck: 1
   PlayerInput: {fileID: 3469395555059942769, guid: cc682a45d66abdc4fa379bc661fbb9e8, type: 3}
   st: 0
   nearestArea: {fileID: 0}
