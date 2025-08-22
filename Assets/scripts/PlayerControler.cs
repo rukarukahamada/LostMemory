@@ -128,7 +128,7 @@ public class PlayerControler : MonoBehaviour
             //ƒƒjƒ…[
             if (playerinput.actions["Menu"].WasPressedThisFrame())
             {
-                Debug.Log("MENU:ture");
+                Debug.Log("MENU:true");
                 playerinput.SwitchCurrentActionMap("UI");
 
             }

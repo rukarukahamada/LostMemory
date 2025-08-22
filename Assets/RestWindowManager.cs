@@ -26,12 +26,12 @@ public class RestWindowManager : MonoBehaviour
     // Update is called once per frame
     public void OnRight()
     {
-        outline_No.effectColor = Color.white;
-        outline_Yes.effectColor = Color.black;
+        outline_No.effectColor = Color.black;
+        outline_Yes.effectColor = Color.white;
     }
     public void OnLeft()
     {
-        outline_Yes.effectColor = Color.white;
-        outline_No.effectColor = Color.black;
+        outline_Yes.effectColor = Color.black;
+        outline_No.effectColor = Color.white;
     }
 }

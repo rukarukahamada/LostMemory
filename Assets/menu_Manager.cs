@@ -28,6 +28,9 @@ public class menu_Manager : MonoBehaviour
     [SerializeField, Header("Optionを入れる")]
     private GameObject option;
 
+    [SerializeField, Header("restAreaコンポーネントを入れる")]
+    private restArea restArea_;
+
     int menuCount = 0;
     [SerializeField]
     bool isMenuActive = false;
@@ -36,7 +39,7 @@ public class menu_Manager : MonoBehaviour
     PlayerInput playerInput;
 
     InputAction menuAction;
-    InputAction decisionAction;
+    public InputAction decisionAction;
     InputAction backAction;
     InputAction rightAction;
     InputAction leftAction;
@@ -74,8 +77,11 @@ public class menu_Manager : MonoBehaviour
         if (playerInput.currentActionMap.name!=("UI"))  return;
         
         menuScreen.SetActive(true);
-        
 
+        //if (restArea.RestCheack == false)
+        //{
+
+        //}
         if (menuAction.WasPressedThisFrame())
         {
             /*isMenuActive = !isMenuActive;
@@ -92,18 +98,15 @@ public class menu_Manager : MonoBehaviour
             inventoryMenu.SetActive(false);
             returnMenu.SetActive(false);
             optionMenu.SetActive(false);
-            menuCount = 0;
-            playerInput.SwitchCurrentActionMap("Player");
+            restArea_.PlayerInput.SwitchCurrentActionMap("Player");
             Debug.Log("アクションマップを 'Player' に切り替えました。");
 
 
-            Debug.Log("MENU:false" );
+            Debug.Log("MENU:false");
             menuCount = 0;
         }
 
-        
-
-        if(backAction.WasPressedThisFrame()&&isSelectActive==false)
+        if (backAction.WasPressedThisFrame()&&isSelectActive==false)
         {
             menuScreen.SetActive(false);
             gearMenu.SetActive(false);
@@ -111,7 +114,7 @@ public class menu_Manager : MonoBehaviour
             returnMenu.SetActive(false);
             optionMenu.SetActive(false);
             menuCount = 0;
-            playerInput.SwitchCurrentActionMap("Player");
+            restArea_.PlayerInput.SwitchCurrentActionMap("Player");
             Debug.Log("アクションマップを 'Player' に切り替えました。");
             Debug.Log("MENU:false");
             
@@ -173,6 +176,8 @@ public class menu_Manager : MonoBehaviour
                 if (decisionAction.WasPressedThisFrame())
                 {
                     returnMenu.SetActive(true);
+                    restArea_.WindowCheck = true;
+                    restArea_.UIdecision();
                     gearMenu.SetActive(false);
                     inventoryMenu.SetActive(false);
                     optionMenu.SetActive(false);
@@ -206,7 +211,9 @@ public class menu_Manager : MonoBehaviour
         
 
     }
-    
-
+    public void Off()
+    {
+        menuScreen.SetActive(false);
+    }
 }
 
