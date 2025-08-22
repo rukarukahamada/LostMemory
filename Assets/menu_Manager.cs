@@ -39,7 +39,7 @@ public class menu_Manager : MonoBehaviour
     PlayerInput playerInput;
 
     InputAction menuAction;
-    InputAction decisionAction;
+    public InputAction decisionAction;
     InputAction backAction;
     InputAction rightAction;
     InputAction leftAction;
@@ -177,6 +177,7 @@ public class menu_Manager : MonoBehaviour
                 {
                     returnMenu.SetActive(true);
                     restArea_.WindowCheck = true;
+                    restArea_.UIdecision();
                     gearMenu.SetActive(false);
                     inventoryMenu.SetActive(false);
                     optionMenu.SetActive(false);

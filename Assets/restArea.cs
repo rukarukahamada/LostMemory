@@ -62,7 +62,6 @@ public class restArea : MonoBehaviour
         rest = input.actions["restArea_intaract"];     //休憩所に触れる時のアクション
         cancel = input.actions["restArea_cancel"];     //休憩所のズームアウト時のアクション
         select = input.actions["restArea_select"];     //休憩所のウィンドウ選択アクション
-        tab = input.actions["restArea_window"];        //休憩所のWindow表示ボタン
         decision = input.actions["resrArea_decision"]; //休憩所の決定ボタン
         
         PlayerInput.SwitchCurrentActionMap("Player");
@@ -162,7 +161,7 @@ public class restArea : MonoBehaviour
                         if (Select.x == 1)
                         {
                             RestWindowManager.RestWindowInstance.OnRight();
-                            st = 1;
+                            st = 1; 
                         }
                         else if (Select.x == -1)
                         {
@@ -179,8 +178,9 @@ public class restArea : MonoBehaviour
                 WindowCheck = false;
                 select.Disable();
                 decision.Disable();
+                menuManager.decisionAction.Enable();
             }
-            if (st == 2 && decision.WasPressedThisFrame())
+            else if (st == 2 && decision.WasPressedThisFrame())
             {
                 if(lastRestArea != null)
                 {
@@ -198,6 +198,7 @@ public class restArea : MonoBehaviour
                     select.Disable();
                     decision.Disable();
                     menuManager.Off();
+                    menuManager.decisionAction.Enable();
                 }
                 else
                 {
@@ -225,6 +226,10 @@ public class restArea : MonoBehaviour
                 Invoke("CameraZoom", 0.25f);
             }
         }
+    }
+    public void UIdecision()
+    {
+        menuManager.decisionAction.Disable();
     }
     private GameObject FindNearestRestArea()
     {
