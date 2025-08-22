@@ -1457,8 +1457,8 @@ public partial class @Actions: IInputActionCollection2, IDisposable
                 },
                 {
                     ""name"": """",
-                    ""id"": ""14baef0e-ecce-4577-ab40-03ff61136e71"",
-                    ""path"": ""<Keyboard>/space"",
+                    ""id"": ""57dcf17d-dea7-4a56-bff7-bde2fe379103"",
+                    ""path"": ""<Keyboard>/enter"",
                     ""interactions"": """",
                     ""processors"": """",
                     ""groups"": """",

@@ -18,8 +18,7 @@ public class restArea : MonoBehaviour
     [SerializeField, Header("プレイヤーを入れる")]
     public Transform target;
 
-    
-
+    public menu_Manager menuManager;
 
     [Header("判定距離")]
     public float range = 3f;
@@ -30,16 +29,11 @@ public class restArea : MonoBehaviour
     [Header("RestWindowを入れる")]
     public GameObject WindowImage;
 
-    
-    
-
-
     public bool triggerd = false; //In Out判定
-    public TextMeshProUGUI check;
     public Text text;
     public bool RestCheack; //触れたかどうか
     [SerializeField]
-    private bool WindowCheck;
+    public bool WindowCheck;
 
     public PlayerInput PlayerInput;
     private InputAction decision;
@@ -119,7 +113,7 @@ public class restArea : MonoBehaviour
     void Update()
     {
         //float MoveValueX = select.ReadValue<Vector2>().x;
-
+        Debug.Log(PlayerInput);
 
 
         if(!RestCheack)
@@ -139,16 +133,13 @@ public class restArea : MonoBehaviour
         {
             triggerd = false;
         }
-        if (triggerd == true && RestCheack == false) //ズームイン時の処理
-        {
-            check.enabled = true;
-        }
-        
+
         if (RestCheack == true)　//ズームアウト時の処理
         {
             if (cancel.WasPressedThisFrame()) //Esc
             {
                 PlayerInput.SwitchCurrentActionMap("Player");
+                menuManager.Off();
                 Debug.Log("アクションマップを 'Player' に切り替えました。");
                 RestCheack = false;
                 text.enabled = false;
@@ -157,67 +148,72 @@ public class restArea : MonoBehaviour
                 WindowImage.SetActive(false);
                 WindowCheck = false;
             }
-            if (tab.WasPressedThisFrame()) //休憩所の画面表示処理
+        }
+        if(WindowCheck==true)
+        {
+            select.Enable();
+            decision.Enable();
+            switch (WindowCheck)
             {
-                
-                WindowImage.SetActive(true);
-                WindowCheck = true;
+                case true:
+                    if (select.WasPressedThisFrame()) //選択処理
+                    {
+                        var Select = select.ReadValue<Vector2>();
+                        if (Select.x == 1)
+                        {
+                            RestWindowManager.RestWindowInstance.OnRight();
+                            st = 1;
+                        }
+                        else if (Select.x == -1)
+                        {
+                            RestWindowManager.RestWindowInstance.OnLeft();
+                            st = 2;
+                        }
+                    }
+                    break;
             }
-            //switch (WindowCheck)
-            //{
-            //    case true:
-            //        if(select.WasPressedThisFrame()) //選択処理
-            //        {
-            //            switch ()
-            //            {
-            //                case 1: //No
-            //                    RestWindowManager.RestWindowInstance.OnRight();
-            //                    st = 1;
-            //                    break;
 
-            //                case -1: //Yes
-            //                    RestWindowManager.RestWindowInstance.OnLeft();
-            //                    st = 2;
-            //                    break;
-            //            }
-            //        }
-            //        break;
-            //}
-
-            if (st == 1 && decision.WasPressedThisFrame()) 
+            if (st == 1 && decision.WasPressedThisFrame())
             {
-                
                 WindowImage.SetActive(false);
+                WindowCheck = false;
+                select.Disable();
+                decision.Disable();
             }
             if (st == 2 && decision.WasPressedThisFrame())
             {
-                st = 0;
-                var offset = new Vector3(-3, 0, 0);
+                if(lastRestArea != null)
+                {
+                    var offset = new Vector3(-3f, -0.2f, 0f);
+                    rest.Enable();
+                    text.enabled = false;
+                    WindowCheck = false;
+                    RestCheack = false;
+                    target.position = offset + lastRestArea.transform.position;
+                    CameraManager.target = lastRestArea.transform;
+                    CameraManager.RestAreaZoomOut();
+                    WindowImage.SetActive(false);
+                    Debug.Log("アクションマップを 'Player' に切り替えました。");
+                    PlayerInput.SwitchCurrentActionMap("Player");
+                    select.Disable();
+                    decision.Disable();
+                    menuManager.Off();
+                }
+                else
+                {
+                    Debug.LogWarning("最後に触れた休憩所がありません");
+                }
                 
-                rest.Enable();
-                text.enabled = false;
-                WindowCheck = false;
-                RestCheack = false;
-                target.position = offset + lastRestArea.transform.position;
-                CameraManager.target = lastRestArea.transform;
-                CameraManager.RestAreaZoomOut();
-                WindowImage.SetActive(false);
             }
-        }
-        
-
-        else if (triggerd == false) //休憩所に触れられるかどうかのマーク
-        {
-            check.enabled = false;
         }
     }
     public void Onbutton()
     {
         Debug.Log("oseteru");
-        
         {
             //操作をプレイヤーに変更したい
             Debug.Log("Q");
+            PlayerInput.SwitchCurrentActionMap("RestArea");
             CameraManager.target = nearestArea.transform;
             RestCheack = true;
             if (nearestArea != null)
