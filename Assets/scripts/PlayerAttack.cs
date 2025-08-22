@@ -218,7 +218,7 @@ public class PlayerAttack : MonoBehaviour
     /// <summary>
     /// —‰ºUŒ‚‚µ‚Ä’…’n‚ÉÀs
     /// </summary>
-    /// <returns></returns>
+    /// <returns>act_freeze•bŒã‚É“®‚¯‚é‚æ‚¤‚É‚È‚é</returns>
     IEnumerator DropAttack()
     {
         yield return new WaitForSeconds(act_freeze);

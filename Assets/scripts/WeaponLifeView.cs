@@ -1,3 +1,4 @@
+using System;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -5,12 +6,16 @@ using UnityEngine.UI;
 public class WeaponLifeView : MonoBehaviour
 {
     [SerializeField] Image image;
+    [SerializeField] GameObject breakCheck;
     [SerializeField] TextMeshProUGUI text;
 
-    public void WeaponLife(int view,int weaponHP)
+    public void WeaponLife(int view,int weaponHP,bool bre) //武器の耐久値をゲージで表す
     {
         text.text = view.ToString();
-        float gauge = (float)view / weaponHP;
-        image.fillAmount = gauge;
+        image.fillAmount = (float)view / weaponHP;
+        if (bre)
+            breakCheck.SetActive(true);
+        else
+            breakCheck.SetActive(false);
     }
 }
