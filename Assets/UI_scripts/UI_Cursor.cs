@@ -2,7 +2,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
-
+//使わなくなる-----------------UIのplayerInputに変更予定--------------------------
 public class UI_Cursor: MonoBehaviour
 {
     public RectTransform cursorTransform;
@@ -20,7 +20,7 @@ public class UI_Cursor: MonoBehaviour
         raycaster = canvas.GetComponent<GraphicRaycaster>();
 
         // マウスカーソルを非表示（必要なら）
-        Cursor.visible = false;
+        //Cursor.visible = false;
     }
 
     void Update()
@@ -64,8 +64,26 @@ public class UI_Cursor: MonoBehaviour
 
             foreach (RaycastResult result in results)
             {
-                ExecuteEvents.Execute(result.gameObject, pointerData, ExecuteEvents.pointerClickHandler);
+                if (ExecuteEvents.CanHandleEvent<IPointerClickHandler>(result.gameObject))
+                {
+                    // 処理できる場合のみ実行
+                    ExecuteEvents.Execute(result.gameObject, pointerData, ExecuteEvents.pointerClickHandler);
+                }
             }
         }
     }
 }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
