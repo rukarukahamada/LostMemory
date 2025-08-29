@@ -197,7 +197,7 @@ PrefabInstance:
     - target: {fileID: 5866666021909216657, guid: f3ddff45f0eea2e43a75c78300ec958d, type: 3}
       propertyPath: m_Controller
       value: 
-      objectReference: {fileID: 9100000, guid: 39ce779fd46ee954d88198abe465143b, type: 2}
+      objectReference: {fileID: 9100000, guid: f9e85073a5cd53e49bda3660c73df514, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -1244,6 +1244,14 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 2326182858100800293, guid: 6cc0cbb0f88e455468bf349d4d4c3cec, type: 3}
+      propertyPath: select
+      value: 
+      objectReference: {fileID: 8300000, guid: 411c92d5f98f83d4b83f7b00a8c82d70, type: 3}
+    - target: {fileID: 2326182858100800293, guid: 6cc0cbb0f88e455468bf349d4d4c3cec, type: 3}
+      propertyPath: animator
+      value: 
+      objectReference: {fileID: 2047671884}
+    - target: {fileID: 2326182858100800293, guid: 6cc0cbb0f88e455468bf349d4d4c3cec, type: 3}
       propertyPath: playersp
       value: 
       objectReference: {fileID: 674004503}
@@ -1331,6 +1339,10 @@ PrefabInstance:
       propertyPath: PlayerHPManager
       value: 
       objectReference: {fileID: 755549693}
+    - target: {fileID: 7421828224635539477, guid: 6cc0cbb0f88e455468bf349d4d4c3cec, type: 3}
+      propertyPath: decision.m_Name
+      value: Decision
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects:
@@ -2098,6 +2110,11 @@ PrefabInstance:
 --- !u!4 &2047671883 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: f3ddff45f0eea2e43a75c78300ec958d, type: 3}
+  m_PrefabInstance: {fileID: 309000898}
+  m_PrefabAsset: {fileID: 0}
+--- !u!95 &2047671884 stripped
+Animator:
+  m_CorrespondingSourceObject: {fileID: 5866666021909216657, guid: f3ddff45f0eea2e43a75c78300ec958d, type: 3}
   m_PrefabInstance: {fileID: 309000898}
   m_PrefabAsset: {fileID: 0}
 --- !u!1660057539 &9223372036854775807

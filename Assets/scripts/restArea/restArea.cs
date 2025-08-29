@@ -12,6 +12,9 @@ public class restArea : MonoBehaviour
 {
     public PlayerControler PlayerControler;
     public Player_HP_Manager PlayerHPManager;
+    public FastTravelMenu FastTravelMenu;
+    public FastTravelWindow FastTravelWindow;
+    public SpownPos SpownPos;
     public CameraManager CameraManager;
     public Transform lastRestArea;
 
@@ -28,19 +31,25 @@ public class restArea : MonoBehaviour
     public Image FadeImage;
     [Header("RestWindowを入れる")]
     public GameObject WindowImage;
+    [Header("FastTravel_Menuを入れる")]
+    public GameObject FastTravelImage;
+    [Header("FastTravel_Windowを入れる")]
+    public GameObject FastTravelWindowImage;
 
     public bool triggerd = false; //In Out判定
     public Text text;
     public bool RestCheack; //触れたかどうか
     [SerializeField]
     public bool WindowCheck;
+    public bool Menu_window;
 
     public PlayerInput PlayerInput;
-    private InputAction decision;
+    public InputAction decision;
     private InputAction select;
     private InputAction cancel; 
     private InputAction rest;
-    private InputAction tab;
+    private InputAction ft_select;
+
     [SerializeField]
     private int st;
 
@@ -63,7 +72,7 @@ public class restArea : MonoBehaviour
         cancel = input.actions["restArea_cancel"];     //休憩所のズームアウト時のアクション
         select = input.actions["restArea_select"];     //休憩所のウィンドウ選択アクション
         decision = input.actions["resrArea_decision"]; //休憩所の決定ボタン
-        
+        ft_select = input.actions["FastTravel_select"];//休憩所のファストトラベル画面選択アクション        
         PlayerInput.SwitchCurrentActionMap("Player");
         Debug.Log("アクションマップを 'Player' に切り替えました。");
     }
@@ -78,6 +87,7 @@ public class restArea : MonoBehaviour
             FadeImage.color = color;
             yield return null;
         }
+        FastTravelImage.SetActive(true);
         color.a = 1f; //不透明
         FadeImage.color = color;
     }
@@ -111,10 +121,6 @@ public class restArea : MonoBehaviour
     }
     void Update()
     {
-        //float MoveValueX = select.ReadValue<Vector2>().x;
-        Debug.Log(PlayerInput);
-
-
         if(!RestCheack)
         {
             nearestArea = FindNearestRestArea();
@@ -135,7 +141,74 @@ public class restArea : MonoBehaviour
 
         if (RestCheack == true)　//ズームアウト時の処理
         {
-            if (cancel.WasPressedThisFrame()) //Esc
+            ft_select.Enable();
+            decision.Enable();
+            if(Menu_window == false)
+            {
+                switch (FastTravelMenu.ct)
+                {
+                    case 0:
+                        if (decision.WasPressedThisFrame())
+                        {
+                            Debug.Log("tOk");
+                            FastTravelWindowImage.SetActive(true);
+                            FastTravelImage.SetActive(false);
+                            Invoke("MenuWindowChecktrue", 0.1f);
+                        }
+                        break;
+                    case 1:
+                        if (decision.WasPressedThisFrame())
+                        {
+                            Debug.Log("dOk");
+                        }
+                        break;
+
+                }
+            }
+            if (Menu_window == true)
+            {
+                switch (FastTravelWindow.ct)
+                {
+                    case 0:
+                        if (decision.WasPressedThisFrame())
+                        {
+                            Debug.Log("0Ok");
+                            Warp();
+
+                        }
+                        break;
+                    case 1:
+                        if (decision.WasPressedThisFrame())
+                        {
+                            Debug.Log("1Ok");
+                            Warp();
+                        }
+                        break;
+                    case 2:
+                        if (decision.WasPressedThisFrame())
+                        {
+                            Debug.Log("2Ok");
+                            Warp();
+                        }
+                        break;
+                    case 3:
+                        if (decision.WasPressedThisFrame())
+                        {
+                            Debug.Log("3Ok");
+                            Warp();
+                        }
+                        break;
+
+                }
+                if(cancel.WasPressedThisFrame())
+                {
+                    FastTravelWindowImage.SetActive(false);
+                    FastTravelImage.SetActive(true);
+                    Invoke("MenuWindowCheckfalse", 0.1f);
+                }
+            }
+
+            if (cancel.WasPressedThisFrame()& Menu_window == false) //Esc
             {
                 PlayerInput.SwitchCurrentActionMap("Player");
                 menuManager.Off();
@@ -146,6 +219,32 @@ public class restArea : MonoBehaviour
                 lastRestArea = nearestArea.transform;
                 WindowImage.SetActive(false);
                 WindowCheck = false;
+                Menu_window = false;
+                FastTravelImage.SetActive(false);
+            }
+            else if (ft_select.WasPressedThisFrame())
+            {
+                var Select = ft_select.ReadValue<Vector2>();
+                if (Select.y == 1)
+                {
+                    FastTravelMenu.OnUp();
+                }
+                else if (Select.y == -1)
+                {
+                    FastTravelMenu.OnDown();
+                }
+            }
+            if (ft_select.WasPressedThisFrame())
+            {
+                var Select = ft_select.ReadValue<Vector2>();
+                if (Select.y == 1)
+                {
+                    FastTravelWindow.OnUp();
+                }
+                else if (Select.y == -1)
+                {
+                    FastTravelWindow.OnDown();
+                }
             }
         }
         if(WindowCheck==true)
@@ -208,12 +307,40 @@ public class restArea : MonoBehaviour
             }
         }
     }
+    public void Warp()
+    {
+        FastTravelWindowImage.SetActive(false);
+        FastTravelImage.SetActive(false);
+        Menu_window = false;
+        var offset = new Vector3(-3f, -0.2f, 0f);
+        target.position = offset + FastTravelWindow.warp[FastTravelWindow.ct].transform.position;
+        rest.Enable();
+        text.enabled = false;
+        WindowCheck = false;
+        RestCheack = false;
+        CameraManager.target = FastTravelWindow.warp[FastTravelWindow.ct].transform;
+        CameraManager.RestAreaZoomOut();
+        WindowImage.SetActive(false);
+        Debug.Log("アクションマップを 'Player' に切り替えました。");
+        PlayerInput.SwitchCurrentActionMap("Player");
+        select.Disable();
+        decision.Disable();
+        menuManager.Off();
+        menuManager.decisionAction.Enable();
+    }
+    public void MenuWindowCheckfalse()
+    {
+        Menu_window = false;
+    }
+    public void MenuWindowChecktrue()
+    {
+        Menu_window = true;
+    }
     public void Onbutton()
     {
-        Debug.Log("oseteru");
         {
+            SpownPos.RespownEnemy();
             //操作をプレイヤーに変更したい
-            Debug.Log("Q");
             PlayerInput.SwitchCurrentActionMap("RestArea");
             CameraManager.target = nearestArea.transform;
             RestCheack = true;

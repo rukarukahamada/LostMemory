@@ -12,10 +12,11 @@ public class Enemy_HP_Manager : MonoBehaviour
     private float previousHP;
     public GameObject Main_enemy_HP;
     public GameObject Enemy_HP;
-    public GameObject MainEnemyHP_Prefab;
-    public GameObject EnemyHP_Prefab;
-    [SerializeField] private Transform hpBarAnchor;
+    public Main_Enemy_HP  MainEnemyHP_Prefab;
+    public Enemy_HP  EnemyHP_Prefab;
+    [SerializeField] public Transform hpBarAnchor;
     private Slider hpSlider;
+    
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     private void Awake()
@@ -35,10 +36,14 @@ public class Enemy_HP_Manager : MonoBehaviour
 
         if (canvas != null) 
         {
-            Enemy_HP = Instantiate(EnemyHP_Prefab, canvas.transform);
+            Enemy_HP enemy_HP = Instantiate(EnemyHP_Prefab, hpBarAnchor.position, Quaternion.identity, canvas.transform);
+            enemy_HP.transform.position = hpBarAnchor.position;
+            enemy_HP.transform.forward = Camera.main.transform.forward;
             enemy_HP = Enemy_HP.GetComponent<Enemy_HP>();
 
-            Main_enemy_HP = Instantiate(MainEnemyHP_Prefab, canvas.transform);
+            Main_Enemy_HP Main_Enemy_HP = Instantiate(MainEnemyHP_Prefab, hpBarAnchor.position, Quaternion.identity, canvas.transform);
+            Main_Enemy_HP.transform.position = hpBarAnchor.position;
+            Main_Enemy_HP.transform.forward = Camera.main.transform.forward;
             Main_Enemy_HP = Main_enemy_HP.GetComponent<Main_Enemy_HP>();
         }
         else

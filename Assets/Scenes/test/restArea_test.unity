@@ -168,7 +168,7 @@ PrefabInstance:
     - target: {fileID: 165307207360557925, guid: f8f22879984903f4188696cfc6a2a10c, type: 3}
       propertyPath: restArea
       value: 
-      objectReference: {fileID: 2056120176}
+      objectReference: {fileID: 0}
     - target: {fileID: 165307207360557925, guid: f8f22879984903f4188696cfc6a2a10c, type: 3}
       propertyPath: fadespeed
       value: 3
@@ -742,17 +742,6 @@ RectTransform:
   m_CorrespondingSourceObject: {fileID: 3972197780242577917, guid: f6ebffdb2b7b689439ac7691df1d8d02, type: 3}
   m_PrefabInstance: {fileID: 8319627908177997024}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &1459788933 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 1446962259597617985, guid: 3dd9d2423f4214a478a4c4241a57b02a, type: 3}
-  m_PrefabInstance: {fileID: 153689031340694900}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
 --- !u!1 &1484262983
 GameObject:
   m_ObjectHideFlags: 0
@@ -801,9 +790,11 @@ MonoBehaviour:
   isGround: 0
   rb: {fileID: 0}
   playersp: {fileID: 0}
-  restArea: {fileID: 2056120176}
+  restArea: {fileID: 0}
   movementThreshold: 0.01
   SPchange: 0
+  select: {fileID: 0}
+  animator: {fileID: 0}
 --- !u!114 &1484262986
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1054,14 +1045,27 @@ MonoBehaviour:
   menuScreen: {fileID: 1777847470}
   menuSelect: {fileID: 2113053460}
   gearMenu: {fileID: 1538279576}
-  gear: {fileID: 642343231}
   inventoryMenu: {fileID: 673537904}
-  inventory: {fileID: 340018722}
   returnMenu: {fileID: 623978472}
-  Return: {fileID: 726263750}
   optionMenu: {fileID: 2048894534}
+  gear: {fileID: 642343231}
+  inventory: {fileID: 340018722}
+  Return: {fileID: 726263750}
   option: {fileID: 1891146274}
+  restArea_: {fileID: 0}
   isMenuActive: 0
+  decisionAction:
+    m_Name: Decision
+    m_Type: 0
+    m_ExpectedControlType: 
+    m_Id: 48d8e3ec-50dd-43e5-8ded-d85260b08435
+    m_Processors: 
+    m_Interactions: 
+    m_SingletonActionBindings: []
+    m_Flags: 0
+  select: {fileID: 0}
+  change: {fileID: 0}
+  cancel: {fileID: 0}
 --- !u!114 &1484262993
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1076,19 +1080,33 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   PlayerControler: {fileID: 1484262984}
   PlayerHPManager: {fileID: 214394164}
+  FastTravelMenu: {fileID: 0}
+  FastTravelWindow: {fileID: 0}
   CameraManager: {fileID: 1764487872}
-  lastRestArea: {fileID: 1031835608}
+  lastRestArea: {fileID: 0}
   target: {fileID: 1484262990}
+  menuManager: {fileID: 0}
   range: 3
   fadespeed: 1
   FadeImage: {fileID: 8378702317724396164}
   WindowImage: {fileID: 1584374463}
+  FastTravelImage: {fileID: 0}
+  FastTravelWindowImage: {fileID: 0}
   triggerd: 0
-  check: {fileID: 1459788933}
   text: {fileID: 2044647878822404463}
   RestCheack: 0
   WindowCheck: 0
+  Menu_window: 0
   PlayerInput: {fileID: 1484262986}
+  decision:
+    m_Name: 
+    m_Type: 0
+    m_ExpectedControlType: 
+    m_Id: 5346b10a-0700-4e38-9bc7-1803f69b98f9
+    m_Processors: 
+    m_Interactions: 
+    m_SingletonActionBindings: []
+    m_Flags: 0
   st: 0
   nearestArea: {fileID: 0}
 --- !u!1 &1486957488
@@ -1360,17 +1378,6 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 4598623766134263168, guid: 1a9131c560ef6794bac068c5329017c8, type: 3}
   m_PrefabInstance: {fileID: 955299492}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &2056120176 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 6018623450400356383, guid: 3dd9d2423f4214a478a4c4241a57b02a, type: 3}
-  m_PrefabInstance: {fileID: 153689031340694900}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 221e91a70d4526e4495e098c70dbe56d, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
 --- !u!1 &2113053460 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 6307721047411660624, guid: 1a9131c560ef6794bac068c5329017c8, type: 3}
