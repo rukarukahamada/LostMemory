@@ -4,6 +4,7 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.UI;
 using UnityEngine.Windows;
+using UnityEngine.SceneManagement;
 
 public class menu_Manager : MonoBehaviour
 {
@@ -226,6 +227,8 @@ public class menu_Manager : MonoBehaviour
                     returnMenu.SetActive(false);
                     inventoryMenu.SetActive(false);
                     isSelectActive = true;
+
+                    SceneManager.LoadScene("title");
                 }
                 if (backAction.WasPressedThisFrame())
                 {

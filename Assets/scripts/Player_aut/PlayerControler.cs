@@ -35,11 +35,16 @@ public class PlayerControler : MonoBehaviour
     public AudioClip select;
     AudioSource audioSource;
 
+    //--------------------------
+    public Animator animator;
+
     private void Start()
     {
         startTime();
 
-        audioSource = GetComponent<AudioSource>();  
+        audioSource = GetComponent<AudioSource>();
+
+        animator = GetComponent<Animator>();
         
     }
     private async Task startTime()
@@ -117,6 +122,7 @@ public class PlayerControler : MonoBehaviour
                 isGround = false;
                 playersp.SP -= 25;//
                 SPchange = true;//////
+                animator.SetTrigger("Jump");
 
             }
 
