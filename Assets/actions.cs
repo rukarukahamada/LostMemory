@@ -1470,6 +1470,15 @@ public partial class @Actions: IInputActionCollection2, IDisposable
                     ""processors"": """",
                     ""interactions"": """",
                     ""initialStateCheck"": false
+                },
+                {
+                    ""name"": ""FastTravel_select"",
+                    ""type"": ""Value"",
+                    ""id"": ""25f6bd77-f397-4d2c-9127-7b9ecdb947ad"",
+                    ""expectedControlType"": ""Vector2"",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": true
                 }
             ],
             ""bindings"": [
@@ -1540,6 +1549,39 @@ public partial class @Actions: IInputActionCollection2, IDisposable
                     ""isPartOfComposite"": true
                 },
                 {
+                    ""name"": ""stick"",
+                    ""id"": ""6d765908-0558-442e-a4ca-3ca3214ab9c4"",
+                    ""path"": ""2DVector"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""restArea_select"",
+                    ""isComposite"": true,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": ""Left"",
+                    ""id"": ""3ea1695b-7fc7-4f6a-a94e-bb8acf68f8dc"",
+                    ""path"": ""<Joystick>/stick/left"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""restArea_select"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": true
+                },
+                {
+                    ""name"": ""Right"",
+                    ""id"": ""45fe2620-e2e6-4988-b9a6-ea8c560a38c2"",
+                    ""path"": ""<Joystick>/stick/right"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""restArea_select"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": true
+                },
+                {
                     ""name"": """",
                     ""id"": ""57dcf17d-dea7-4a56-bff7-bde2fe379103"",
                     ""path"": ""<Keyboard>/enter"",
@@ -1549,6 +1591,39 @@ public partial class @Actions: IInputActionCollection2, IDisposable
                     ""action"": ""resrArea_decision"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": ""WS"",
+                    ""id"": ""15e16ae8-c216-487c-9261-f1c0d684b451"",
+                    ""path"": ""2DVector"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""FastTravel_select"",
+                    ""isComposite"": true,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": ""Up"",
+                    ""id"": ""ac8fe824-96c6-4e56-902d-2582ed5e1359"",
+                    ""path"": ""<Keyboard>/w"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""FastTravel_select"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": true
+                },
+                {
+                    ""name"": ""Down"",
+                    ""id"": ""39f8b73c-a97d-44d1-854f-8d3b403b081a"",
+                    ""path"": ""<Keyboard>/s"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""FastTravel_select"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": true
                 }
             ]
         }
@@ -1655,6 +1730,7 @@ public partial class @Actions: IInputActionCollection2, IDisposable
         m_RestArea_restArea_window = m_RestArea.FindAction("restArea_window", throwIfNotFound: true);
         m_RestArea_restArea_select = m_RestArea.FindAction("restArea_select", throwIfNotFound: true);
         m_RestArea_resrArea_decision = m_RestArea.FindAction("resrArea_decision", throwIfNotFound: true);
+        m_RestArea_FastTravel_select = m_RestArea.FindAction("FastTravel_select", throwIfNotFound: true);
     }
 
     ~@Actions()
@@ -2230,6 +2306,7 @@ public partial class @Actions: IInputActionCollection2, IDisposable
     private readonly InputAction m_RestArea_restArea_window;
     private readonly InputAction m_RestArea_restArea_select;
     private readonly InputAction m_RestArea_resrArea_decision;
+    private readonly InputAction m_RestArea_FastTravel_select;
     /// <summary>
     /// Provides access to input actions defined in input action map "RestArea".
     /// </summary>
@@ -2257,6 +2334,10 @@ public partial class @Actions: IInputActionCollection2, IDisposable
         /// Provides access to the underlying input action "RestArea/resrArea_decision".
         /// </summary>
         public InputAction @resrArea_decision => m_Wrapper.m_RestArea_resrArea_decision;
+        /// <summary>
+        /// Provides access to the underlying input action "RestArea/FastTravel_select".
+        /// </summary>
+        public InputAction @FastTravel_select => m_Wrapper.m_RestArea_FastTravel_select;
         /// <summary>
         /// Provides access to the underlying input action map instance.
         /// </summary>
@@ -2295,6 +2376,9 @@ public partial class @Actions: IInputActionCollection2, IDisposable
             @resrArea_decision.started += instance.OnResrArea_decision;
             @resrArea_decision.performed += instance.OnResrArea_decision;
             @resrArea_decision.canceled += instance.OnResrArea_decision;
+            @FastTravel_select.started += instance.OnFastTravel_select;
+            @FastTravel_select.performed += instance.OnFastTravel_select;
+            @FastTravel_select.canceled += instance.OnFastTravel_select;
         }
 
         /// <summary>
@@ -2318,6 +2402,9 @@ public partial class @Actions: IInputActionCollection2, IDisposable
             @resrArea_decision.started -= instance.OnResrArea_decision;
             @resrArea_decision.performed -= instance.OnResrArea_decision;
             @resrArea_decision.canceled -= instance.OnResrArea_decision;
+            @FastTravel_select.started -= instance.OnFastTravel_select;
+            @FastTravel_select.performed -= instance.OnFastTravel_select;
+            @FastTravel_select.canceled -= instance.OnFastTravel_select;
         }
 
         /// <summary>
@@ -2670,5 +2757,12 @@ public partial class @Actions: IInputActionCollection2, IDisposable
         /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
         /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
         void OnResrArea_decision(InputAction.CallbackContext context);
+        /// <summary>
+        /// Method invoked when associated input action "FastTravel_select" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+        /// </summary>
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
+        void OnFastTravel_select(InputAction.CallbackContext context);
     }
 }
