@@ -14,6 +14,7 @@ public class restArea : MonoBehaviour
     public Player_HP_Manager PlayerHPManager;
     public FastTravelMenu FastTravelMenu;
     public FastTravelWindow FastTravelWindow;
+    public SpownPos SpownPos;
     public CameraManager CameraManager;
     public Transform lastRestArea;
 
@@ -338,6 +339,7 @@ public class restArea : MonoBehaviour
     public void Onbutton()
     {
         {
+            SpownPos.RespownEnemy();
             //操作をプレイヤーに変更したい
             PlayerInput.SwitchCurrentActionMap("RestArea");
             CameraManager.target = nearestArea.transform;

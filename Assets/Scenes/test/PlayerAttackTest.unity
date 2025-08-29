@@ -606,8 +606,12 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2736525751077289965, guid: 3dd9d2423f4214a478a4c4241a57b02a, type: 3}
       propertyPath: m_IsActive
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 3075030751601665326, guid: 3dd9d2423f4214a478a4c4241a57b02a, type: 3}
+      propertyPath: target
+      value: 
+      objectReference: {fileID: 1144113474}
     - target: {fileID: 6018623450400356383, guid: 3dd9d2423f4214a478a4c4241a57b02a, type: 3}
       propertyPath: target
       value: 
@@ -642,7 +646,7 @@ PrefabInstance:
       objectReference: {fileID: 755549693}
     - target: {fileID: 7854695182425345870, guid: 3dd9d2423f4214a478a4c4241a57b02a, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 4.46
+      value: -5.22
       objectReference: {fileID: 0}
     - target: {fileID: 7854695182425345870, guid: 3dd9d2423f4214a478a4c4241a57b02a, type: 3}
       propertyPath: m_LocalPosition.y
@@ -1550,6 +1554,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 1210767572}
     - target: {fileID: 7421828224635539477, guid: 6cc0cbb0f88e455468bf349d4d4c3cec, type: 3}
+      propertyPath: SpownPos
+      value: 
+      objectReference: {fileID: 1519888414}
+    - target: {fileID: 7421828224635539477, guid: 6cc0cbb0f88e455468bf349d4d4c3cec, type: 3}
       propertyPath: FadeImage
       value: 
       objectReference: {fileID: 1975550361}
@@ -1565,6 +1573,10 @@ PrefabInstance:
       propertyPath: PlayerHPManager
       value: 
       objectReference: {fileID: 755549693}
+    - target: {fileID: 7421828224635539477, guid: 6cc0cbb0f88e455468bf349d4d4c3cec, type: 3}
+      propertyPath: decision.m_Name
+      value: Decision
+      objectReference: {fileID: 0}
     - target: {fileID: 8569433188076589831, guid: 6cc0cbb0f88e455468bf349d4d4c3cec, type: 3}
       propertyPath: m_SortingOrder
       value: 500
@@ -2078,6 +2090,7 @@ GameObject:
   - component: {fileID: 1519888412}
   - component: {fileID: 1519888411}
   - component: {fileID: 1519888410}
+  - component: {fileID: 1519888414}
   m_Layer: 0
   m_Name: Cube
   m_TagString: Enemy
@@ -2174,6 +2187,20 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1519888414
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1519888409}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a88b2ae3738c8b546819c919e1d12c07, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  spownTarget: {fileID: 1519888409}
+  enemyName: 
 --- !u!1001 &1574910566
 PrefabInstance:
   m_ObjectHideFlags: 0
