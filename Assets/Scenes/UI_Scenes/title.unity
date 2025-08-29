@@ -473,7 +473,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   sounds: []
-  audioSource: {fileID: 0}
+  audioSource: {fileID: 291993624}
 --- !u!1 &377567411
 GameObject:
   m_ObjectHideFlags: 0
@@ -559,7 +559,7 @@ MonoBehaviour:
       m_Calls:
       - m_Target: {fileID: 1885072679}
         m_TargetAssemblyTypeName: scenes, Assembly-CSharp
-        m_MethodName: exit
+        m_MethodName: Exit_Button
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -1114,8 +1114,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 071d810d90c6f6641ac03ff3d3ca5475, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  sound: {fileID: 8300000, guid: 411c92d5f98f83d4b83f7b00a8c82d70, type: 3}
-  Scenes: {fileID: 1885072679}
+  select: {fileID: 8300000, guid: 411c92d5f98f83d4b83f7b00a8c82d70, type: 3}
 --- !u!82 &1153632629
 AudioSource:
   m_ObjectHideFlags: 0
@@ -1756,7 +1755,7 @@ GameObject:
   - component: {fileID: 1885072679}
   - component: {fileID: 1885072681}
   m_Layer: 0
-  m_Name: GameObject
+  m_Name: SceneManager
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1777,7 +1776,6 @@ MonoBehaviour:
   startButton: {fileID: 787698599}
   optionButton: {fileID: 501816786}
   exitButton: {fileID: 377567411}
-  SEChack: 0
 --- !u!4 &1885072680
 Transform:
   m_ObjectHideFlags: 0

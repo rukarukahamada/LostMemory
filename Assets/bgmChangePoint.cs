@@ -25,7 +25,6 @@ public class bgmChangePoint : MonoBehaviour
     {
         if (other.CompareTag("Player"))
         {
-            
 
             bgmManager.bgmCount++;
 

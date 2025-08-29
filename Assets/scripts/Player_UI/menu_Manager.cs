@@ -44,9 +44,15 @@ public class menu_Manager : MonoBehaviour
     InputAction rightAction;
     InputAction leftAction;
 
+    public AudioClip select;
 
-    
-    
+    public AudioClip change;
+
+    public AudioClip cancel;
+
+    AudioSource audioSource;
+
+
 
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -55,6 +61,8 @@ public class menu_Manager : MonoBehaviour
         playerInput = GetComponent<PlayerInput>();
         InputActionMap UIMap = playerInput.actions.FindActionMap("UI");
         menuScreen.SetActive(false);
+
+        audioSource = GetComponent<AudioSource>();
 
         menuAction = UIMap.FindAction("Menu");
         decisionAction = UIMap.FindAction("Decision");
@@ -75,6 +83,11 @@ public class menu_Manager : MonoBehaviour
     void Update()
     {
         if (playerInput.currentActionMap.name!=("UI"))  return;
+
+
+        /*if (audioSource == null) { Debug.Log("オーディションなし"); }
+
+        if (select == null) { Debug.Log("SEなし"); }*/
         
         menuScreen.SetActive(true);
 
@@ -93,12 +106,15 @@ public class menu_Manager : MonoBehaviour
 
             //Playerのアクションマップを無効　
             //playerInput.actions.FindActionMap("Player").Disable(); //*失敗。ネームをUIに変えると無効化できる。
+
+            cancelSE();
+
             menuScreen.SetActive(false);
             gearMenu.SetActive(false);
             inventoryMenu.SetActive(false);
             returnMenu.SetActive(false);
             optionMenu.SetActive(false);
-            restArea_.PlayerInput.SwitchCurrentActionMap("Player");
+            playerInput.SwitchCurrentActionMap("Player");
             Debug.Log("アクションマップを 'Player' に切り替えました。");
 
 
@@ -108,13 +124,16 @@ public class menu_Manager : MonoBehaviour
 
         if (backAction.WasPressedThisFrame()&&isSelectActive==false)
         {
+
+            cancelSE();
+            
             menuScreen.SetActive(false);
             gearMenu.SetActive(false);
             inventoryMenu.SetActive(false);
             returnMenu.SetActive(false);
             optionMenu.SetActive(false);
             menuCount = 0;
-            restArea_.PlayerInput.SwitchCurrentActionMap("Player");
+            playerInput.SwitchCurrentActionMap("Player");
             Debug.Log("アクションマップを 'Player' に切り替えました。");
             Debug.Log("MENU:false");
             
@@ -122,6 +141,7 @@ public class menu_Manager : MonoBehaviour
 
         if (rightAction.WasPressedThisFrame())
         {
+            changeSE();
             menuCount++;
             if (menuCount > 3)
             {
@@ -130,6 +150,7 @@ public class menu_Manager : MonoBehaviour
         }
         else if (leftAction.WasPressedThisFrame())
         {
+            changeSE();
             menuCount--;
             if (menuCount < 0)
             {
@@ -142,6 +163,7 @@ public class menu_Manager : MonoBehaviour
                 menuSelect.transform.localPosition = gear.transform.localPosition;
                 if (decisionAction.WasPressedThisFrame())
                 {
+                    selectSE();
                     gearMenu.SetActive(true);
                     inventoryMenu.SetActive(false);
                     returnMenu.SetActive(false);
@@ -150,6 +172,7 @@ public class menu_Manager : MonoBehaviour
                 }
                 if (backAction.WasPressedThisFrame())
                 {
+                    cancelSE();
                     gearMenu.SetActive(false);
                     isSelectActive=false;
                 }
@@ -158,6 +181,7 @@ public class menu_Manager : MonoBehaviour
                 menuSelect.transform.localPosition = inventory.transform.localPosition;
                 if (decisionAction.WasPressedThisFrame())
                 {
+                    selectSE();
                     inventoryMenu.SetActive(true);
                     gearMenu.SetActive(false);
                     returnMenu.SetActive(false);
@@ -167,6 +191,7 @@ public class menu_Manager : MonoBehaviour
                 }
                 if (backAction.WasPressedThisFrame())
                 {
+                    cancelSE();
                     inventoryMenu.SetActive(false);
                     isSelectActive = false;
                 }
@@ -175,6 +200,7 @@ public class menu_Manager : MonoBehaviour
                 menuSelect.transform.localPosition = Return.transform.localPosition;
                 if (decisionAction.WasPressedThisFrame())
                 {
+                    selectSE();
                     returnMenu.SetActive(true);
                     restArea_.WindowCheck = true;
                     restArea_.UIdecision();
@@ -185,6 +211,7 @@ public class menu_Manager : MonoBehaviour
                 }
                 if (backAction.WasPressedThisFrame())
                 {
+                    cancelSE();
                     returnMenu .SetActive(false);
                     isSelectActive = false;
                 }
@@ -193,6 +220,7 @@ public class menu_Manager : MonoBehaviour
                 menuSelect.transform.localPosition = option.transform.localPosition;
                 if (decisionAction.WasPressedThisFrame())
                 {
+                    selectSE();
                     optionMenu.SetActive(true);
                     gearMenu.SetActive(false);
                     returnMenu.SetActive(false);
@@ -201,6 +229,7 @@ public class menu_Manager : MonoBehaviour
                 }
                 if (backAction.WasPressedThisFrame())
                 {
+                    cancelSE();
                     optionMenu.SetActive(false);
                     isSelectActive = false;
                 }
@@ -211,6 +240,21 @@ public class menu_Manager : MonoBehaviour
         
 
     }
+
+    void changeSE()
+    {
+        audioSource.PlayOneShot(change);
+    }
+    void selectSE()
+    {
+        audioSource.PlayOneShot(select);
+    }
+    void cancelSE()
+    {
+        audioSource.PlayOneShot(cancel);
+    }
+
+
     public void Off()
     {
         menuScreen.SetActive(false);

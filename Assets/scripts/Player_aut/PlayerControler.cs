@@ -4,6 +4,7 @@ using System.Collections;
 using System.Threading.Tasks;
 using Cysharp.Threading.Tasks;
 using System;
+using UnityEngine.Audio;
 
 public class PlayerControler : MonoBehaviour
 {
@@ -31,10 +32,14 @@ public class PlayerControler : MonoBehaviour
     public float movementThreshold = 0.01f; // これ以下の速度は「止まっている」と見なす//
     public bool SPchange = false;/////
 
+    public AudioClip select;
+    AudioSource audioSource;
 
     private void Start()
     {
         startTime();
+
+        audioSource = GetComponent<AudioSource>();  
         
     }
     private async Task startTime()
@@ -128,6 +133,7 @@ public class PlayerControler : MonoBehaviour
             //メニュー
             if (playerinput.actions["Menu"].WasPressedThisFrame())
             {
+                selectSE();
                 Debug.Log("MENU:true");
                 playerinput.SwitchCurrentActionMap("UI");
 
@@ -204,6 +210,10 @@ public class PlayerControler : MonoBehaviour
         {
             isGround = true;
         }
+    }
+    void selectSE()
+    {
+        audioSource.PlayOneShot(select);
     }
 
 

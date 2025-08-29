@@ -19,14 +19,14 @@ public class scenes : MonoBehaviour
     [SerializeField]
     GameObject exitButton;
 
-    public bool SEChack = false;
+    
     
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
         playerInput = GetComponent<PlayerInput>();
-        InputActionMap UIMap = playerInput.actions.FindActionMap("UI");
+        //InputActionMap UIMap = playerInput.actions.FindActionMap("UI");
     }
 
     // Update is called once per frame
@@ -37,25 +37,32 @@ public class scenes : MonoBehaviour
 
     public void start(string Main)
     {
-        SEChack = true;
-        
+        SEManager seManager = SEManager.Instance;
+        seManager.SettingSelectSE();
         SceneManager.LoadScene(Main);
 
     }
     public void option(string Option)
     {
-        SEChack = true;
-       
+        SEManager seManager = SEManager.Instance;
+        seManager.SettingSelectSE();
+
     }
-    public void exit()
+    public async UniTask exit()
     {
-        SEChack = true;
+        SEManager seManager = SEManager.Instance;
+        seManager.SettingSelectSE();
+        await UniTask.Delay(1000);
         Application.Quit();
         #if UNITY_EDITOR
         UnityEditor.EditorApplication.isPlaying = false;
         #endif
     }
 
+    public void Exit_Button()
+    {
+        exit().Forget();
+    }
 
 
 }
