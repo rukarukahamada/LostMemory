@@ -14933,7 +14933,7 @@ ParticleSystemRenderer:
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 0
+  m_SortingOrder: 500
   m_RenderMode: 4
   m_MeshDistribution: 0
   m_SortMode: 0
@@ -15265,11 +15265,14 @@ MonoBehaviour:
   pc: {fileID: 2326182858100800293}
   pa: {fileID: 982933037258050527}
   wlv: {fileID: 4020664479380170371}
-  weaponLife: 50
-  nowLife: 0
-  timer: 2
-  heal: 1
-  raise: 10
+  wlvSub: {fileID: 0}
+  weaponLife: 
+  nowLife: 
+  timer: []
+  heal: 
+  raise: 
+  weapon: 0
+  chang: {fileID: 0}
 --- !u!114 &982933037258050527
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -15349,7 +15352,17 @@ MonoBehaviour:
   inventory: {fileID: 0}
   Return: {fileID: 0}
   option: {fileID: 0}
+  restArea_: {fileID: 0}
   isMenuActive: 0
+  decisionAction:
+    m_Name: Decision
+    m_Type: 0
+    m_ExpectedControlType: 
+    m_Id: 70c54f94-d7fe-4f32-a227-e8824fe4ef1c
+    m_Processors: 
+    m_Interactions: 
+    m_SingletonActionBindings: []
+    m_Flags: 0
 --- !u!114 &7421828224635539477
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -15367,12 +15380,12 @@ MonoBehaviour:
   CameraManager: {fileID: 0}
   lastRestArea: {fileID: 0}
   target: {fileID: 1107764148425340757}
+  menuManager: {fileID: 0}
   range: 3
   fadespeed: 1
   FadeImage: {fileID: 0}
   WindowImage: {fileID: 0}
   triggerd: 0
-  check: {fileID: 0}
   text: {fileID: 0}
   RestCheack: 0
   WindowCheck: 0
@@ -25304,7 +25317,7 @@ ParticleSystemRenderer:
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 0
+  m_SortingOrder: 500
   m_RenderMode: 4
   m_MeshDistribution: 0
   m_SortMode: 0
@@ -44803,7 +44816,7 @@ ParticleSystemRenderer:
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 0
+  m_SortingOrder: 500
   m_RenderMode: 4
   m_MeshDistribution: 0
   m_SortMode: 0
@@ -49741,7 +49754,7 @@ ParticleSystemRenderer:
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 0
+  m_SortingOrder: 500
   m_RenderMode: 4
   m_MeshDistribution: 0
   m_SortMode: 0
@@ -54678,7 +54691,7 @@ ParticleSystemRenderer:
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 0
+  m_SortingOrder: 500
   m_RenderMode: 4
   m_MeshDistribution: 0
   m_SortMode: 0
@@ -54923,4 +54936,5 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   image: {fileID: 3696082781751151768}
+  breakCheck: {fileID: 0}
   text: {fileID: 2146725948587429985}
