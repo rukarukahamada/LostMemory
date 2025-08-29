@@ -5,48 +5,23 @@ using UnityEngine.InputSystem;
 
 public class SEMenu : MonoBehaviour
 {
-    PlayerInput playerInput;
+    public AudioClip select;
 
-    InputAction menuAction;
-    InputAction decisionAction;
-    InputAction backAction;
-    InputAction rightAction;
-    InputAction leftAction;
+    public AudioClip change;
 
-    public AudioSource audioSource;
+    AudioSource audioSource;
 
-    public AudioClip[] sounds;
-
-    public AudioClip sound;
-
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    private void Start()
     {
-        playerInput = GetComponent<PlayerInput>();
-        InputActionMap UIMap = playerInput.actions.FindActionMap("UI");
-        menuAction = UIMap.FindAction("Menu");
-        decisionAction = UIMap.FindAction("Decision");
-        backAction = UIMap.FindAction("Back");
-        rightAction = UIMap.FindAction("Right");
-        leftAction = UIMap.FindAction("Left");
+        audioSource = GetComponent<AudioSource>();
     }
 
-    // Update is called once per frame
-    void Update()
+    public void SettingSelectSE()
     {
-        if (playerInput.currentActionMap.name != ("UI")) return;
-
-        if (menuAction.WasPressedThisFrame())
-        {
-            audioSource.PlayOneShot(sound);
-        }
-        if (backAction.WasPressedThisFrame())
-        {
-            audioSource.PlayOneShot(sound);
-        }
-        if (decisionAction.WasPressedThisFrame())
-        {
-
-        }
+        audioSource.PlayOneShot(select);
+    }
+    public void SettingChangeSE()
+    {
+        audioSource.PlayOneShot(change);
     }
 }

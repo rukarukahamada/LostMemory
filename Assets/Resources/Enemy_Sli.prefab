@@ -572,7 +572,11 @@ Transform:
   - {fileID: 4559313266155516483}
   - {fileID: 5109187172527224536}
   - {fileID: 2444663245779094059}
+<<<<<<< HEAD:Assets/Pre/Enemy/Enemy_Sli.prefab
+  - {fileID: 5034715670770456693}
+=======
   - {fileID: 5707664333555304422}
+>>>>>>> 1ad9d8e492774312861cb2b95a4521c8dead73e3:Assets/Resources/Enemy_Sli.prefab
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 90, z: 0}
 --- !u!114 &3809954838030850749
@@ -719,13 +723,47 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   MAXHP: 500
   HPspeed: 0.05
-  HP: 0
+  HP: 500
   Main_Enemy_HP: {fileID: 0}
   enemy_HP: {fileID: 0}
   Main_enemy_HP: {fileID: 0}
   Enemy_HP: {fileID: 0}
   MainEnemyHP_Prefab: {fileID: 0}
   EnemyHP_Prefab: {fileID: 0}
+<<<<<<< HEAD:Assets/Pre/Enemy/Enemy_Sli.prefab
+  hpBarAnchor: {fileID: 5034715670770456693}
+--- !u!1 &8938070766798949836
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 5034715670770456693}
+  m_Layer: 8
+  m_Name: HPBarAnchor
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &5034715670770456693
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8938070766798949836}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: -0.6, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 5221799781597904814}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+=======
   hpBarAnchor: {fileID: 0}
 --- !u!1001 &6880797190171261248
 PrefabInstance:
@@ -838,3 +876,4 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 1173243701402730150, guid: 74c549d1b06b6b140a1fd9536eea637f, type: 3}
   m_PrefabInstance: {fileID: 6880797190171261248}
   m_PrefabAsset: {fileID: 0}
+>>>>>>> 1ad9d8e492774312861cb2b95a4521c8dead73e3:Assets/Resources/Enemy_Sli.prefab

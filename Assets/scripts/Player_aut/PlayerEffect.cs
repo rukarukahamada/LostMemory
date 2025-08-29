@@ -86,7 +86,7 @@ public class PlayerEffect : MonoBehaviour
     void Damage()
     {
         Debug.Log("hit");
-        //enemyHP.HP -= attack;
+        enemyHP.HP -= attack;
         enemyHP = null;
         wl.UseWeapon(damage);
     }
