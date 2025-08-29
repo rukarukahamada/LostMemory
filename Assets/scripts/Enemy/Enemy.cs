@@ -29,6 +29,7 @@ public class Enemy : MonoBehaviour
     GameObject attackArea;
     GameObject mark;
     float atk_timer;
+    [SerializeField] GameObject effect;
 
     //徘徊系
     Vector3 setPos;
@@ -40,11 +41,19 @@ public class Enemy : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
+        GameObject spown = (GameObject)Resources.Load("SpownPosition");
+        GameObject instance = Instantiate(spown, transform.position, Quaternion.identity);
+        SpownPos sp = instance.GetComponent<SpownPos>();
+        sp.spownTarget = gameObject;
+        sp.enemyName = gameObject.name;
+
         //攻撃系
         ct = attackCT;
         attackArea = transform.Find("AttackArea").gameObject;
         attackArea.SetActive(false);
         mark = transform.Find("Attention").gameObject;
+        if (mark == null)
+            Debug.Log("aaaaa");
         mark.SetActive(false);
         atk_timer = atk_delay;
         
@@ -82,11 +91,13 @@ public class Enemy : MonoBehaviour
                     {
                         transform.Rotate(new Vector3(0, 180, 0)); //振り向き処理
                         rortTimer = 0;
+                        effect.transform.localPosition = new Vector3(effect.transform.localPosition.x * -1, effect.transform.localPosition.y, effect.transform.localPosition.z );
                     }
                 }
                 else if (Vector3.Distance(tarPos, transform.position) < distance / 2 && ct > attackCT)  //プレイヤーが攻撃範囲に侵入て前回の攻撃からしばらく経過
                 {
                     mark.SetActive(true); //マーク「！」を出す
+                    effect.SetActive(false);
                     attack = true;
                 }
                 else //プレイヤーの位置に移動
@@ -157,6 +168,7 @@ public class Enemy : MonoBehaviour
                     mark.SetActive(false);
                     atk_timer = atk_delay;
                     attackArea.SetActive(true); //攻撃判定の有るエリアを出現
+                    effect.SetActive(true);
                 }
             }
         }
