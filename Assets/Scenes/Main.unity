@@ -307,17 +307,6 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 3dd9d2423f4214a478a4c4241a57b02a, type: 3}
---- !u!114 &645997765 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 6018623450400356383, guid: 3dd9d2423f4214a478a4c4241a57b02a, type: 3}
-  m_PrefabInstance: {fileID: 645997764}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 0
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 221e91a70d4526e4495e098c70dbe56d, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
 --- !u!4 &645997766 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 7854695182425345870, guid: 3dd9d2423f4214a478a4c4241a57b02a, type: 3}
@@ -594,7 +583,7 @@ PrefabInstance:
     - target: {fileID: 6692197277474425446, guid: 1a9131c560ef6794bac068c5329017c8, type: 3}
       propertyPath: restArea
       value: 
-      objectReference: {fileID: 645997765}
+      objectReference: {fileID: 0}
     - target: {fileID: 6692197277474425446, guid: 1a9131c560ef6794bac068c5329017c8, type: 3}
       propertyPath: cameraManager
       value: 
@@ -842,7 +831,7 @@ PrefabInstance:
     - target: {fileID: 2326182858100800293, guid: 6cc0cbb0f88e455468bf349d4d4c3cec, type: 3}
       propertyPath: restArea
       value: 
-      objectReference: {fileID: 645997765}
+      objectReference: {fileID: 0}
     - target: {fileID: 4056646087242908895, guid: 6cc0cbb0f88e455468bf349d4d4c3cec, type: 3}
       propertyPath: m_Name
       value: player Variant
@@ -891,6 +880,10 @@ PrefabInstance:
       propertyPath: inventoryMenu
       value: 
       objectReference: {fileID: 796778106}
+    - target: {fileID: 6287321942211192606, guid: 6cc0cbb0f88e455468bf349d4d4c3cec, type: 3}
+      propertyPath: decisionAction.m_Name
+      value: Decision
+      objectReference: {fileID: 0}
     - target: {fileID: 7421828224635539477, guid: 6cc0cbb0f88e455468bf349d4d4c3cec, type: 3}
       propertyPath: text
       value: 

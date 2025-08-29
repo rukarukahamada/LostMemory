@@ -113,7 +113,7 @@ GameObject:
   - component: {fileID: 7854695182425345870}
   - component: {fileID: 8240821266927045174}
   - component: {fileID: 3895982872183010164}
-  - component: {fileID: 6018623450400356383}
+  - component: {fileID: 3075030751601665326}
   m_Layer: 9
   m_Name: restArea
   m_TagString: RestArea
@@ -130,7 +130,7 @@ Transform:
   m_GameObject: {fileID: 2736525751077289965}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -13.82, y: -2.49, z: 0}
+  m_LocalPosition: {x: -2.22, y: -2.49, z: 0}
   m_LocalScale: {x: 1, y: 2, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -190,35 +190,21 @@ MeshRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!114 &6018623450400356383
+--- !u!114 &3075030751601665326
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2736525751077289965}
-  m_Enabled: 0
+  m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 221e91a70d4526e4495e098c70dbe56d, type: 3}
+  m_Script: {fileID: 11500000, guid: 345e2d85dc55b5241ae914d767706c48, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  PlayerControler: {fileID: 0}
-  PlayerHPManager: {fileID: 0}
-  CameraManager: {fileID: 0}
-  lastRestArea: {fileID: 0}
   target: {fileID: 0}
-  range: 4
-  fadespeed: 0.25
-  FadeImage: {fileID: 0}
-  WindowImage: {fileID: 0}
-  triggerd: 0
+  range: 3
   check: {fileID: 1446962259597617985}
-  text: {fileID: 0}
-  RestCheack: 0
-  WindowCheck: 1
-  PlayerInput: {fileID: 3469395555059942769, guid: cc682a45d66abdc4fa379bc661fbb9e8, type: 3}
-  st: 0
-  nearestArea: {fileID: 0}
 --- !u!1 &3110417480538184612
 GameObject:
   m_ObjectHideFlags: 0

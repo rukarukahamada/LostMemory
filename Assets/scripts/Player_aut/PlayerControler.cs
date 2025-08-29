@@ -1,0 +1,221 @@
+using UnityEngine;
+using UnityEngine.InputSystem;
+using System.Collections;
+using System.Threading.Tasks;
+using Cysharp.Threading.Tasks;
+using System;
+using UnityEngine.Audio;
+
+public class PlayerControler : MonoBehaviour
+{
+    [SerializeField] public int hp;
+    [SerializeField] float Pspeed = 10.0f;
+    [SerializeField] float Dspeed = 1.5f;
+    [SerializeField] float Pjump = 5.0f;
+    [SerializeField] float airSpeed = 0.5f;
+    [SerializeField] float _rolling = 2f;
+    [SerializeField] float stopRollSpeed = 5f;
+    [SerializeField] float walkRollSpeed = 7f;
+    [SerializeField] float dashRollSpeed = 10f;
+    float duration;
+    float rollCooldown = 0.5f;
+    public bool isGround;
+    private bool isRolling = false;
+    private int normalLayer;
+    private int invincibleLayer;
+    private float lastRollTime = -Mathf.Infinity;
+    public Rigidbody rb;//
+    PlayerInput playerinput;
+
+    [SerializeField] private Player_SP_Manager playersp;//
+    [SerializeField] private restArea restArea;
+    public float movementThreshold = 0.01f; // これ以下の速度は「止まっている」と見なす//
+    public bool SPchange = false;/////
+
+    public AudioClip select;
+    AudioSource audioSource;
+
+    private void Start()
+    {
+        startTime();
+
+        audioSource = GetComponent<AudioSource>();  
+        
+    }
+    private async Task startTime()
+    {
+        await UniTask.Yield(PlayerLoopTiming.Update);
+        await UniTask.Yield(PlayerLoopTiming.Update);
+        playerinput = GetComponent<PlayerInput>();
+        rb = GetComponent<Rigidbody>();
+        normalLayer = LayerMask.NameToLayer("Player");
+        invincibleLayer = LayerMask.NameToLayer("Invincible");
+    }
+
+    public void StartInvincibility(float duration)
+    {
+        StartCoroutine(InvincibilityCoroutine(duration));
+    }
+    private IEnumerator InvincibilityCoroutine(float duration)
+    {
+        gameObject.layer = invincibleLayer;
+        yield return new WaitForSeconds(duration);
+        gameObject.layer = normalLayer;
+    }
+
+
+    private void Update()
+    {
+
+        bool isMoving = rb.linearVelocity.magnitude > movementThreshold;//
+
+
+
+
+        if (hp > 0)
+        {
+            //if (isRolling) return;
+            if (!isRolling)
+            {
+                Vector2 move = playerinput.actions["Move"].ReadValue<Vector2>();
+                bool isDashing = isGround && playerinput.actions["Sprint"].IsPressed() && isMoving == true && playersp.SP >= 0;//
+                float currentSpeed = Pspeed;
+
+                if (isDashing)
+                {
+                    currentSpeed *= Dspeed;
+                    playersp.SP -= 0.04f;//
+                    SPchange = true;//////
+                }
+                else if (!isGround)
+                {
+                    currentSpeed *= airSpeed;
+                }
+
+
+                Vector3 velocity = rb.linearVelocity;
+                velocity.x = move.x * currentSpeed;
+                rb.linearVelocity = new Vector3(velocity.x, rb.linearVelocity.y, 0);
+
+                if (move.x > 0)
+                {
+                    transform.localScale = new Vector3(1, transform.localScale.y, transform.localScale.z);
+                }
+                else if (move.x < 0)
+                {
+                    transform.localScale = new Vector3(-1, transform.localScale.y, transform.localScale.z); // 左向き
+                }
+            }
+            
+
+            
+
+            // ジャンプ処理
+            if (isGround && playerinput.actions["Jump"].WasPressedThisFrame() && playersp.SP >= 0)
+            {
+                rb.AddForce(Vector3.up * Pjump, ForceMode.Impulse);
+                isGround = false;
+                playersp.SP -= 25;//
+                SPchange = true;//////
+
+            }
+
+            // ローリング
+            if (isGround && playerinput.actions["Roll"].WasPressedThisFrame() && Time.time - lastRollTime > rollCooldown && playersp.SP >= 0)
+            {
+                StartInvincibility(duration);
+                float direction = Mathf.Sign(transform.localScale.x);
+                StartCoroutine(PerformRoll(direction));
+                lastRollTime = Time.time;
+                playersp.SP -= 50;//
+                SPchange = true;/////
+            }
+            //メニュー
+            if (playerinput.actions["Menu"].WasPressedThisFrame())
+            {
+                selectSE();
+                Debug.Log("MENU:true");
+                playerinput.SwitchCurrentActionMap("UI");
+
+            }
+            if (restArea.triggerd == true && restArea.RestCheack == false&&playerinput.actions["restArea_intaract"].WasPressedThisFrame()) 
+            {
+                Debug.Log("oseteru");
+                playerinput.SwitchCurrentActionMap("RestArea");
+                Debug.Log("アクションマップを 'RestArea' に切り替えました。");
+                restArea.Onbutton();
+            }
+
+
+        }
+        else
+        {
+            Debug.Log("GameOver");
+        }
+    }
+
+    private IEnumerator PerformRoll(float direction)
+    {
+        isRolling = true;
+
+        Vector3 startPos = transform.position;
+        float rollDist = Mathf.Abs(_rolling); // プレイヤー2人分の距離（スケール×2）
+        Vector3 targetPos = startPos + new Vector3(direction * rollDist, 0, 0);
+
+        // 現在の速度を取得
+        float currentMoveSpeed = Mathf.Abs(rb.linearVelocity.x);
+
+        // 移動速度が遅すぎると異常に長くなるのを防ぐ
+        float effectiveSpeed;
+
+        if(currentMoveSpeed < movementThreshold)
+        {
+            effectiveSpeed = stopRollSpeed;
+        }
+
+        else if (playerinput.actions["Sprint"].IsPressed())
+        {
+            effectiveSpeed = dashRollSpeed;
+        }
+        else
+        {
+            // 歩き中
+            effectiveSpeed = walkRollSpeed;
+        }
+      
+
+        // 距離 ÷ 速度 で動作時間を決定
+        float duration = rollDist / effectiveSpeed;
+
+        StartInvincibility(duration);
+
+        float elapsed = 0f;
+
+        while (elapsed < duration)
+        {
+            float t = elapsed / duration;
+            Vector3 newPos = Vector3.Lerp(startPos, targetPos, t);
+            rb.MovePosition(new Vector3(newPos.x, rb.position.y, rb.position.z)); // YとZは固定
+            elapsed += Time.deltaTime;
+            yield return null;
+        }
+
+        rb.MovePosition(new Vector3(targetPos.x, rb.position.y, rb.position.z));
+        isRolling = false;
+    }
+
+    private void OnCollisionEnter(Collision collision)
+    {
+        if (collision.gameObject.CompareTag("Ground"))
+        {
+            isGround = true;
+        }
+    }
+    void selectSE()
+    {
+        audioSource.PlayOneShot(select);
+    }
+
+
+
+}
