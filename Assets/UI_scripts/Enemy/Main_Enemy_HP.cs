@@ -5,6 +5,7 @@ public class Main_Enemy_HP : MonoBehaviour
 {
     public Slider main_Enemy_HP_Slider;
     public RectTransform Main_E_HP_transform;
+    public Transform anchor;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Awake()
     {
