@@ -14998,12 +14998,12 @@ GameObject:
   - component: {fileID: 1107764148425340757}
   - component: {fileID: 6963841213131181750}
   - component: {fileID: 1073754345834729563}
+  - component: {fileID: 4724608716594508542}
   - component: {fileID: 4217929784848968701}
   - component: {fileID: 282045261853460779}
   - component: {fileID: 2326182858100800293}
   - component: {fileID: 4232077106765677410}
   - component: {fileID: 982933037258050527}
-  - component: {fileID: 4724608716594508542}
   - component: {fileID: 6287321942211192606}
   - component: {fileID: 7421828224635539477}
   m_Layer: 7
@@ -15084,6 +15084,33 @@ MeshRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!54 &4724608716594508542
+Rigidbody:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4056646087242908895}
+  serializedVersion: 4
+  m_Mass: 1
+  m_Drag: 0
+  m_AngularDrag: 0.05
+  m_CenterOfMass: {x: 0, y: 0, z: 0}
+  m_InertiaTensor: {x: 1, y: 1, z: 1}
+  m_InertiaRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ImplicitCom: 1
+  m_ImplicitTensor: 1
+  m_UseGravity: 1
+  m_IsKinematic: 0
+  m_Interpolate: 0
+  m_Constraints: 112
+  m_CollisionDetection: 0
 --- !u!65 &4217929784848968701
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -15250,6 +15277,8 @@ MonoBehaviour:
   restArea: {fileID: 7421828224635539477}
   movementThreshold: 0.01
   SPchange: 0
+  select: {fileID: 0}
+  animator: {fileID: 0}
 --- !u!114 &4232077106765677410
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -15303,33 +15332,6 @@ MonoBehaviour:
   - {fileID: 6247323753236156825}
   smoke: {fileID: 5034656251238326012, guid: 9de2fa19f0390d44491264d9cab8cec5, type: 3}
   localG: {x: 0, y: -25, z: 0}
---- !u!54 &4724608716594508542
-Rigidbody:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4056646087242908895}
-  serializedVersion: 4
-  m_Mass: 1
-  m_Drag: 0
-  m_AngularDrag: 0.05
-  m_CenterOfMass: {x: 0, y: 0, z: 0}
-  m_InertiaTensor: {x: 1, y: 1, z: 1}
-  m_InertiaRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ImplicitCom: 1
-  m_ImplicitTensor: 1
-  m_UseGravity: 1
-  m_IsKinematic: 0
-  m_Interpolate: 0
-  m_Constraints: 112
-  m_CollisionDetection: 0
 --- !u!114 &6287321942211192606
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -15363,6 +15365,9 @@ MonoBehaviour:
     m_Interactions: 
     m_SingletonActionBindings: []
     m_Flags: 0
+  select: {fileID: 0}
+  change: {fileID: 0}
+  cancel: {fileID: 0}
 --- !u!114 &7421828224635539477
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -15377,6 +15382,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   PlayerControler: {fileID: 2326182858100800293}
   PlayerHPManager: {fileID: 0}
+  FastTravelMenu: {fileID: 0}
+  FastTravelWindow: {fileID: 0}
+  SpownPos: {fileID: 0}
   CameraManager: {fileID: 0}
   lastRestArea: {fileID: 0}
   target: {fileID: 1107764148425340757}
@@ -15385,11 +15393,23 @@ MonoBehaviour:
   fadespeed: 1
   FadeImage: {fileID: 0}
   WindowImage: {fileID: 0}
+  FastTravelImage: {fileID: 0}
+  FastTravelWindowImage: {fileID: 0}
   triggerd: 0
   text: {fileID: 0}
   RestCheack: 0
   WindowCheck: 0
+  Menu_window: 0
   PlayerInput: {fileID: 282045261853460779}
+  decision:
+    m_Name: Decision
+    m_Type: 0
+    m_ExpectedControlType: 
+    m_Id: 50c17671-0506-47ef-a3a1-15132cb38e23
+    m_Processors: 
+    m_Interactions: 
+    m_SingletonActionBindings: []
+    m_Flags: 0
   st: 0
   nearestArea: {fileID: 0}
 --- !u!1 &4111287802720549271
