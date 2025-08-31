@@ -1,9 +1,12 @@
 using System.Collections.Generic;
 using NUnit.Framework;
 using Unity.Multiplayer.Center.Common;
-using UnityEditor.ShaderKeywordFilter;
 using UnityEngine;
 using UnityEngine.UI;
+
+#if UNITY_EDITOR
+using UnityEditor.ShaderKeywordFilter;
+#endif
 
 public class FastTravelMenu : MonoBehaviour
 {
@@ -19,10 +22,11 @@ public class FastTravelMenu : MonoBehaviour
         ct = 0;
         Change();
     }
+    
     public void OnUp()
     {
         ct--;
-        if (ct <=-1)
+        if (ct <= -1)
         {
             ct = 0;
         }
@@ -31,6 +35,7 @@ public class FastTravelMenu : MonoBehaviour
             Change();
         }
     }
+    
     public void OnDown()
     {
         ct++;
@@ -43,19 +48,21 @@ public class FastTravelMenu : MonoBehaviour
             Change();
         }
     }
+    
     public void Change()
     {
         Outline outline = choice[ct].GetComponent<Outline>();
-        Color transperentColor = outline.effectColor;
-        transperentColor.a = 255f;
-        outline.effectColor = transperentColor;
-        for (int i = 0;i< choice.Count;i++)
+        Color transparentColor = outline.effectColor;
+        transparentColor.a = 255f;
+        outline.effectColor = transparentColor;
+
+        for (int i = 0; i < choice.Count; i++)
         {
-            if(ct == i)continue;
+            if (ct == i) continue;
             Outline outline1 = choice[i].GetComponent<Outline>();
-            Color transperentColor1 = outline1.effectColor;
-            transperentColor1.a = 0f;
-            outline1.effectColor = transperentColor1;
+            Color transparentColor1 = outline1.effectColor;
+            transparentColor1.a = 0f;
+            outline1.effectColor = transparentColor1;
         }
     }
 }

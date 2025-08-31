@@ -1,7 +1,10 @@
 using Unity.VisualScripting;
-using UnityEditor.Timeline.Actions;
 using UnityEngine;
 using UnityEngine.InputSystem;
+
+#if UNITY_EDITOR
+using UnityEditor.Timeline.Actions;
+#endif
 
 public class SEMenu : MonoBehaviour
 {
@@ -20,6 +23,7 @@ public class SEMenu : MonoBehaviour
     {
         audioSource.PlayOneShot(select);
     }
+
     public void SettingChangeSE()
     {
         audioSource.PlayOneShot(change);
