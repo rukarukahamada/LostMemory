@@ -907,7 +907,7 @@ MonoBehaviour:
           m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
           m_IntArgument: 0
           m_FloatArgument: 0
-          m_StringArgument: Main
+          m_StringArgument: main
           m_BoolArgument: 0
         m_CallState: 2
 --- !u!114 &787698602
@@ -1115,6 +1115,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   select: {fileID: 8300000, guid: 411c92d5f98f83d4b83f7b00a8c82d70, type: 3}
+  change: {fileID: 0}
 --- !u!82 &1153632629
 AudioSource:
   m_ObjectHideFlags: 0

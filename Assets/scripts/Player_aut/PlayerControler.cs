@@ -29,14 +29,14 @@ public class PlayerControler : MonoBehaviour
 
     [SerializeField] private Player_SP_Manager playersp;//
     [SerializeField] private restArea restArea;
-    public float movementThreshold = 0.01f; // ‚±‚êˆÈ‰º‚Ì‘¬“x‚Íu~‚Ü‚Á‚Ä‚¢‚év‚ÆŒ©‚È‚·//
+    public float movementThreshold = 0.01f; // ï¿½ï¿½ï¿½ï¿½È‰ï¿½ï¿½Ì‘ï¿½ï¿½xï¿½Íuï¿½~ï¿½Ü‚ï¿½ï¿½Ä‚ï¿½ï¿½ï¿½vï¿½ÆŒï¿½ï¿½È‚ï¿½//
     public bool SPchange = false;/////
 
     public AudioClip select;
     AudioSource audioSource;
 
     //--------------------------
-    public Animator animator;
+    //public Animator animator;
 
     private void Start()
     {
@@ -44,7 +44,7 @@ public class PlayerControler : MonoBehaviour
 
         audioSource = GetComponent<AudioSource>();
 
-        animator = GetComponent<Animator>();
+        //animator = GetComponent<Animator>();
         
     }
     private async Task startTime()
@@ -108,25 +108,25 @@ public class PlayerControler : MonoBehaviour
                 }
                 else if (move.x < 0)
                 {
-                    transform.localScale = new Vector3(-1, transform.localScale.y, transform.localScale.z); // ¶Œü‚«
+                    transform.localScale = new Vector3(-1, transform.localScale.y, transform.localScale.z); // ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
                 }
             }
             
 
             
 
-            // ƒWƒƒƒ“ƒvˆ—
+            // ï¿½Wï¿½ï¿½ï¿½ï¿½ï¿½vï¿½ï¿½ï¿½ï¿½
             if (isGround && playerinput.actions["Jump"].WasPressedThisFrame() && playersp.SP >= 0)
             {
                 rb.AddForce(Vector3.up * Pjump, ForceMode.Impulse);
                 isGround = false;
                 playersp.SP -= 25;//
                 SPchange = true;//////
-                animator.SetTrigger("Jump");
+                //animator.SetTrigger("Jump");
 
             }
 
-            // ƒ[ƒŠƒ“ƒO
+            // ï¿½ï¿½ï¿½[ï¿½ï¿½ï¿½ï¿½ï¿½O
             if (isGround && playerinput.actions["Roll"].WasPressedThisFrame() && Time.time - lastRollTime > rollCooldown && playersp.SP >= 0)
             {
                 StartInvincibility(duration);
@@ -136,7 +136,7 @@ public class PlayerControler : MonoBehaviour
                 playersp.SP -= 50;//
                 SPchange = true;/////
             }
-            //ƒƒjƒ…[
+            //ï¿½ï¿½ï¿½jï¿½ï¿½ï¿½[
             if (playerinput.actions["Menu"].WasPressedThisFrame())
             {
                 selectSE();
@@ -148,7 +148,7 @@ public class PlayerControler : MonoBehaviour
             {
                 Debug.Log("oseteru");
                 playerinput.SwitchCurrentActionMap("RestArea");
-                Debug.Log("ƒAƒNƒVƒ‡ƒ“ƒ}ƒbƒv‚ğ 'RestArea' ‚ÉØ‚è‘Ö‚¦‚Ü‚µ‚½B");
+                Debug.Log("ï¿½Aï¿½Nï¿½Vï¿½ï¿½ï¿½ï¿½ï¿½}ï¿½bï¿½vï¿½ï¿½ 'RestArea' ï¿½ÉØ‚ï¿½Ö‚ï¿½ï¿½Ü‚ï¿½ï¿½ï¿½ï¿½B");
                 restArea.Onbutton();
             }
 
@@ -165,13 +165,13 @@ public class PlayerControler : MonoBehaviour
         isRolling = true;
 
         Vector3 startPos = transform.position;
-        float rollDist = Mathf.Abs(_rolling); // ƒvƒŒƒCƒ„[2l•ª‚Ì‹——£iƒXƒP[ƒ‹~2j
+        float rollDist = Mathf.Abs(_rolling); // ï¿½vï¿½ï¿½ï¿½Cï¿½ï¿½ï¿½[2ï¿½lï¿½ï¿½ï¿½Ì‹ï¿½ï¿½ï¿½ï¿½iï¿½Xï¿½Pï¿½[ï¿½ï¿½ï¿½~2ï¿½j
         Vector3 targetPos = startPos + new Vector3(direction * rollDist, 0, 0);
 
-        // Œ»İ‚Ì‘¬“x‚ğæ“¾
+        // ï¿½ï¿½ï¿½İ‚Ì‘ï¿½ï¿½xï¿½ï¿½ï¿½æ“¾
         float currentMoveSpeed = Mathf.Abs(rb.linearVelocity.x);
 
-        // ˆÚ“®‘¬“x‚ª’x‚·‚¬‚é‚ÆˆÙí‚É’·‚­‚È‚é‚Ì‚ğ–h‚®
+        // ï¿½Ú“ï¿½ï¿½ï¿½ï¿½xï¿½ï¿½ï¿½xï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ÆˆÙï¿½É’ï¿½ï¿½ï¿½ï¿½È‚ï¿½Ì‚ï¿½hï¿½ï¿½
         float effectiveSpeed;
 
         if(currentMoveSpeed < movementThreshold)
@@ -185,12 +185,12 @@ public class PlayerControler : MonoBehaviour
         }
         else
         {
-            // •à‚«’†
+            // ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
             effectiveSpeed = walkRollSpeed;
         }
       
 
-        // ‹——£ € ‘¬“x ‚Å“®ìŠÔ‚ğŒˆ’è
+        // ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ ï¿½ï¿½ï¿½x ï¿½Å“ï¿½ï¿½ìï¿½Ô‚ï¿½ï¿½ï¿½ï¿½ï¿½
         float duration = rollDist / effectiveSpeed;
 
         StartInvincibility(duration);
@@ -201,7 +201,7 @@ public class PlayerControler : MonoBehaviour
         {
             float t = elapsed / duration;
             Vector3 newPos = Vector3.Lerp(startPos, targetPos, t);
-            rb.MovePosition(new Vector3(newPos.x, rb.position.y, rb.position.z)); // Y‚ÆZ‚ÍŒÅ’è
+            rb.MovePosition(new Vector3(newPos.x, rb.position.y, rb.position.z)); // Yï¿½ï¿½Zï¿½ÍŒÅ’ï¿½
             elapsed += Time.deltaTime;
             yield return null;
         }

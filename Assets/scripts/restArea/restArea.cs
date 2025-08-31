@@ -14,31 +14,31 @@ public class restArea : MonoBehaviour
     public Player_HP_Manager PlayerHPManager;
     public FastTravelMenu FastTravelMenu;
     public FastTravelWindow FastTravelWindow;
-    public SpownPos SpownPos;
+    //public SpownPos SpownPos;
     public CameraManager CameraManager;
     public Transform lastRestArea;
 
-    [SerializeField, Header("ƒvƒŒƒCƒ„[‚ğ“ü‚ê‚é")]
+    [SerializeField, Header("ï¿½vï¿½ï¿½ï¿½Cï¿½ï¿½ï¿½[ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½")]
     public Transform target;
 
     public menu_Manager menuManager;
 
-    [Header("”»’è‹——£")]
+    [Header("ï¿½ï¿½ï¿½è‹—ï¿½ï¿½")]
     public float range = 3f;
-    [Header("ƒtƒF[ƒhƒCƒ“‚·‚éŠÔ")]
+    [Header("ï¿½tï¿½Fï¿½[ï¿½hï¿½Cï¿½ï¿½ï¿½ï¿½ï¿½éï¿½ï¿½")]
     public float fadespeed = 1.0f;
-    [Header("ƒtƒF[ƒhƒCƒ“AƒAƒEƒg—p‚ÌƒCƒ[ƒW‚ğ“ü‚ê‚é")]
+    [Header("ï¿½tï¿½Fï¿½[ï¿½hï¿½Cï¿½ï¿½ï¿½Aï¿½Aï¿½Eï¿½gï¿½pï¿½ÌƒCï¿½ï¿½ï¿½[ï¿½Wï¿½ï¿½ï¿½ï¿½ï¿½ï¿½")]
     public Image FadeImage;
-    [Header("RestWindow‚ğ“ü‚ê‚é")]
+    [Header("RestWindowï¿½ï¿½ï¿½ï¿½ï¿½ï¿½")]
     public GameObject WindowImage;
-    [Header("FastTravel_Menu‚ğ“ü‚ê‚é")]
+    [Header("FastTravel_Menuï¿½ï¿½ï¿½ï¿½ï¿½ï¿½")]
     public GameObject FastTravelImage;
-    [Header("FastTravel_Window‚ğ“ü‚ê‚é")]
+    [Header("FastTravel_Windowï¿½ï¿½ï¿½ï¿½ï¿½ï¿½")]
     public GameObject FastTravelWindowImage;
 
-    public bool triggerd = false; //In Out”»’è
+    public bool triggerd = false; //In Outï¿½ï¿½ï¿½ï¿½
     public Text text;
-    public bool RestCheack; //G‚ê‚½‚©‚Ç‚¤‚©
+    public bool RestCheack; //ï¿½Gï¿½ê‚½ï¿½ï¿½ï¿½Ç‚ï¿½ï¿½ï¿½
     [SerializeField]
     public bool WindowCheck;
     public bool Menu_window;
@@ -68,52 +68,52 @@ public class restArea : MonoBehaviour
 
         RestCheack = false;
         WindowCheck = false;
-        rest = input.actions["restArea_intaract"];     //‹xŒeŠ‚ÉG‚ê‚é‚ÌƒAƒNƒVƒ‡ƒ“
-        cancel = input.actions["restArea_cancel"];     //‹xŒeŠ‚ÌƒY[ƒ€ƒAƒEƒg‚ÌƒAƒNƒVƒ‡ƒ“
-        select = input.actions["restArea_select"];     //‹xŒeŠ‚ÌƒEƒBƒ“ƒhƒE‘I‘ğƒAƒNƒVƒ‡ƒ“
-        decision = input.actions["resrArea_decision"]; //‹xŒeŠ‚ÌŒˆ’èƒ{ƒ^ƒ“
-        ft_select = input.actions["FastTravel_select"];//‹xŒeŠ‚Ìƒtƒ@ƒXƒgƒgƒ‰ƒxƒ‹‰æ–Ê‘I‘ğƒAƒNƒVƒ‡ƒ“        
+        rest = input.actions["restArea_intaract"];     //ï¿½xï¿½eï¿½ï¿½ï¿½ÉGï¿½ï¿½éï¿½ÌƒAï¿½Nï¿½Vï¿½ï¿½ï¿½ï¿½
+        cancel = input.actions["restArea_cancel"];     //ï¿½xï¿½eï¿½ï¿½ï¿½ÌƒYï¿½[ï¿½ï¿½ï¿½Aï¿½Eï¿½gï¿½ï¿½ï¿½ÌƒAï¿½Nï¿½Vï¿½ï¿½ï¿½ï¿½
+        select = input.actions["restArea_select"];     //ï¿½xï¿½eï¿½ï¿½ï¿½ÌƒEï¿½Bï¿½ï¿½ï¿½hï¿½Eï¿½Iï¿½ï¿½ï¿½Aï¿½Nï¿½Vï¿½ï¿½ï¿½ï¿½
+        decision = input.actions["resrArea_decision"]; //ï¿½xï¿½eï¿½ï¿½ï¿½ÌŒï¿½ï¿½ï¿½{ï¿½^ï¿½ï¿½
+        ft_select = input.actions["FastTravel_select"];//ï¿½xï¿½eï¿½ï¿½ï¿½Ìƒtï¿½@ï¿½Xï¿½gï¿½gï¿½ï¿½ï¿½xï¿½ï¿½ï¿½ï¿½Ê‘Iï¿½ï¿½ï¿½Aï¿½Nï¿½Vï¿½ï¿½ï¿½ï¿½        
         PlayerInput.SwitchCurrentActionMap("Player");
-        Debug.Log("ƒAƒNƒVƒ‡ƒ“ƒ}ƒbƒv‚ğ 'Player' ‚ÉØ‚è‘Ö‚¦‚Ü‚µ‚½B");
+        Debug.Log("ï¿½Aï¿½Nï¿½Vï¿½ï¿½ï¿½ï¿½ï¿½}ï¿½bï¿½vï¿½ï¿½ 'Player' ï¿½ÉØ‚ï¿½Ö‚ï¿½ï¿½Ü‚ï¿½ï¿½ï¿½ï¿½B");
     }
-    public IEnumerator FadeOut() //ƒtƒF[ƒhƒAƒEƒgˆ—
+    public IEnumerator FadeOut() //ï¿½tï¿½Fï¿½[ï¿½hï¿½Aï¿½Eï¿½gï¿½ï¿½ï¿½ï¿½
     {
         float time = 0f;
         Color color = FadeImage.color;
         while (time < fadespeed)
         {
             time += Time.deltaTime;
-            color.a = time / fadespeed; //a = “§–¾“x
+            color.a = time / fadespeed; //a = ï¿½ï¿½ï¿½ï¿½ï¿½x
             FadeImage.color = color;
             yield return null;
         }
         FastTravelImage.SetActive(true);
-        color.a = 1f; //•s“§–¾
+        color.a = 1f; //ï¿½sï¿½ï¿½ï¿½ï¿½
         FadeImage.color = color;
     }
-    public IEnumerator FadeIn() //ƒtƒF[ƒhƒCƒ“ˆ—
+    public IEnumerator FadeIn() //ï¿½tï¿½Fï¿½[ï¿½hï¿½Cï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
     {
         float time = 0f;
         Color color = FadeImage.color;
         while (time < fadespeed)
         {
             time += Time.deltaTime;
-            color.a = 1f - time / fadespeed; //a = “§–¾“x
+            color.a = 1f - time / fadespeed; //a = ï¿½ï¿½ï¿½ï¿½ï¿½x
             FadeImage.color = color;
             yield return null;
         }
-        color.a = 0f; //•s“§–¾
+        color.a = 0f; //ï¿½sï¿½ï¿½ï¿½ï¿½
         FadeImage.color = color;
 
 
     }
 
-    private void CameraZoom() //ƒY[ƒ€ˆ—ŒÄ‚Ño‚µ
+    private void CameraZoom() //ï¿½Yï¿½[ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ä‚Ñoï¿½ï¿½
     {
         CameraManager.RestAreaZoom();
         Invoke("Fade", 0.15f);
     }
-    private void Fade() //ƒtƒF[ƒhƒCƒ“
+    private void Fade() //ï¿½tï¿½Fï¿½[ï¿½hï¿½Cï¿½ï¿½
     {
         StartCoroutine(FadeIn());
         text.enabled = true;
@@ -139,7 +139,7 @@ public class restArea : MonoBehaviour
             triggerd = false;
         }
 
-        if (RestCheack == true)@//ƒY[ƒ€ƒAƒEƒg‚Ìˆ—
+        if (RestCheack == true)//ï¿½Yï¿½[ï¿½ï¿½ï¿½Aï¿½Eï¿½gï¿½ï¿½ï¿½Ìï¿½ï¿½ï¿½
         {
             ft_select.Enable();
             decision.Enable();
@@ -212,7 +212,7 @@ public class restArea : MonoBehaviour
             {
                 PlayerInput.SwitchCurrentActionMap("Player");
                 menuManager.Off();
-                Debug.Log("ƒAƒNƒVƒ‡ƒ“ƒ}ƒbƒv‚ğ 'Player' ‚ÉØ‚è‘Ö‚¦‚Ü‚µ‚½B");
+                Debug.Log("ï¿½Aï¿½Nï¿½Vï¿½ï¿½ï¿½ï¿½ï¿½}ï¿½bï¿½vï¿½ï¿½ 'Player' ï¿½ÉØ‚ï¿½Ö‚ï¿½ï¿½Ü‚ï¿½ï¿½ï¿½ï¿½B");
                 RestCheack = false;
                 text.enabled = false;
                 CameraManager.RestAreaZoomOut();
@@ -254,7 +254,7 @@ public class restArea : MonoBehaviour
             switch (WindowCheck)
             {
                 case true:
-                    if (select.WasPressedThisFrame()) //‘I‘ğˆ—
+                    if (select.WasPressedThisFrame()) //ï¿½Iï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
                     {
                         var Select = select.ReadValue<Vector2>();
                         if (Select.x == 1)
@@ -292,7 +292,7 @@ public class restArea : MonoBehaviour
                     CameraManager.target = lastRestArea.transform;
                     CameraManager.RestAreaZoomOut();
                     WindowImage.SetActive(false);
-                    Debug.Log("ƒAƒNƒVƒ‡ƒ“ƒ}ƒbƒv‚ğ 'Player' ‚ÉØ‚è‘Ö‚¦‚Ü‚µ‚½B");
+                    Debug.Log("ï¿½Aï¿½Nï¿½Vï¿½ï¿½ï¿½ï¿½ï¿½}ï¿½bï¿½vï¿½ï¿½ 'Player' ï¿½ÉØ‚ï¿½Ö‚ï¿½ï¿½Ü‚ï¿½ï¿½ï¿½ï¿½B");
                     PlayerInput.SwitchCurrentActionMap("Player");
                     select.Disable();
                     decision.Disable();
@@ -301,7 +301,7 @@ public class restArea : MonoBehaviour
                 }
                 else
                 {
-                    Debug.LogWarning("ÅŒã‚ÉG‚ê‚½‹xŒeŠ‚ª‚ ‚è‚Ü‚¹‚ñ");
+                    Debug.LogWarning("ï¿½ÅŒï¿½ÉGï¿½ê‚½ï¿½xï¿½eï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ü‚ï¿½ï¿½ï¿½");
                 }
                 
             }
@@ -321,7 +321,7 @@ public class restArea : MonoBehaviour
         CameraManager.target = FastTravelWindow.warp[FastTravelWindow.ct].transform;
         CameraManager.RestAreaZoomOut();
         WindowImage.SetActive(false);
-        Debug.Log("ƒAƒNƒVƒ‡ƒ“ƒ}ƒbƒv‚ğ 'Player' ‚ÉØ‚è‘Ö‚¦‚Ü‚µ‚½B");
+        Debug.Log("ï¿½Aï¿½Nï¿½Vï¿½ï¿½ï¿½ï¿½ï¿½}ï¿½bï¿½vï¿½ï¿½ 'Player' ï¿½ÉØ‚ï¿½Ö‚ï¿½ï¿½Ü‚ï¿½ï¿½ï¿½ï¿½B");
         PlayerInput.SwitchCurrentActionMap("Player");
         select.Disable();
         decision.Disable();
@@ -339,8 +339,8 @@ public class restArea : MonoBehaviour
     public void Onbutton()
     {
         {
-            SpownPos.RespownEnemy();
-            //‘€ì‚ğƒvƒŒƒCƒ„[‚É•ÏX‚µ‚½‚¢
+            //SpownPos.RespownEnemy();
+            //ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½vï¿½ï¿½ï¿½Cï¿½ï¿½ï¿½[ï¿½É•ÏXï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
             PlayerInput.SwitchCurrentActionMap("RestArea");
             CameraManager.target = nearestArea.transform;
             RestCheack = true;
@@ -349,7 +349,7 @@ public class restArea : MonoBehaviour
                 CameraManager.target = nearestArea.transform;
                 PlayerControler.hp = PlayerHPManager.MAXHP;
                 PlayerHPManager.player_HP.player_HP_slider.value = PlayerHPManager.MAXHP;
-                StartCoroutine(FadeOut()); //ƒtƒF[ƒhƒAƒEƒg‚Ìˆ—ŠJn
+                StartCoroutine(FadeOut()); //ï¿½tï¿½Fï¿½[ï¿½hï¿½Aï¿½Eï¿½gï¿½Ìï¿½ï¿½ï¿½ï¿½Jï¿½n
                 Invoke("CameraZoom", 0.25f);
             }
         }
