@@ -1,4 +1,4 @@
-using System.Threading.Tasks;
+﻿using System.Threading.Tasks;
 using Cysharp.Threading.Tasks;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -18,7 +18,13 @@ public class scenes : MonoBehaviour
     GameObject optionButton;
     [SerializeField]
     GameObject exitButton;
+    [SerializeField]
+    GameObject cancelButton;
 
+    [SerializeField]
+    GameObject titleCanvas;
+    [SerializeField]
+    GameObject BGMCanvas;
     
     
 
@@ -27,6 +33,8 @@ public class scenes : MonoBehaviour
     {
         playerInput = GetComponent<PlayerInput>();
         //InputActionMap UIMap = playerInput.actions.FindActionMap("UI");
+        BGMCanvas.SetActive(false);
+        titleCanvas.SetActive(true);
     }
 
     // Update is called once per frame
@@ -46,6 +54,8 @@ public class scenes : MonoBehaviour
     {
         SEManager seManager = SEManager.Instance;
         seManager.SettingSelectSE();
+        BGMCanvas.SetActive(true);
+        titleCanvas.SetActive(false);
 
     }
     public async UniTask exit()
@@ -57,6 +67,13 @@ public class scenes : MonoBehaviour
         #if UNITY_EDITOR
         UnityEditor.EditorApplication.isPlaying = false;
         #endif
+    }
+    public void cancel()
+    {
+        SEManager seManager = SEManager.Instance;
+        seManager.SettingSelectSE();
+        BGMCanvas.SetActive(false);
+        titleCanvas.SetActive(true);
     }
 
     public void Exit_Button()

@@ -1,9 +1,10 @@
-using UnityEngine;
+ï»¿using UnityEngine;
 using System.Collections;
 using Cysharp.Threading.Tasks;
 using System.Threading;
 using System;
 using System.Threading.Tasks;
+using Common;
 
 
 public class Player_SP_Manager : MonoBehaviour
@@ -11,6 +12,12 @@ public class Player_SP_Manager : MonoBehaviour
 
     public float MAXSP = 500f;
     public float SP;
+
+    public void DecrementSP(float _num){ 
+        SP -= _num;
+        ResetSPRegen();
+    }
+
 
     //private float SPchange;
 
@@ -23,9 +30,10 @@ public class Player_SP_Manager : MonoBehaviour
     public PlayerControler playerControler;
 
     public float _SP_CoolTime = 3f;
-    private float nextTime = 0f;
+    //private float nextTime = 0f;
     public float SP_Regene = 1.3f;///
 
+    private CancellationTokenSource cts;
 
     private void Awake()
     {
@@ -40,6 +48,8 @@ public class Player_SP_Manager : MonoBehaviour
     {
         main_Player_SP.main_player_SP_slider.value = MAXSP;
         player_SP.player_SP_slider.value = MAXSP;
+
+        StartSPRegen();
     }
 
     // Update is called once per frame
@@ -58,42 +68,29 @@ public class Player_SP_Manager : MonoBehaviour
         {
             SP = MAXSP;
         }
-        if (playerControler.SPchange == false)///
+        /*if (playerControler.SPchange == false)///
         {
 
 
             if (cts == null)
             {
-                _ = SPDown();  // ”ñ“¯Šúƒƒ\ƒbƒh‚ğŠJni–ß‚è’l‚ğ–³‹j
+                _ = SPDown();  // éåŒæœŸãƒ¡ã‚½ãƒƒãƒ‰ã‚’é–‹å§‹ï¼ˆæˆ»ã‚Šå€¤ã‚’ç„¡è¦–ï¼‰
             }
         }
         else
         {
 
-
+            Debug.Log("12345");
             cts?.Cancel();
+            cts?.Dispose();
             cts = null;
             playerControler.SPchange = false;///
-        }
+        }*/
 
 
     }
 
-    //‚©‚¦‚é—\’è
-    //IEnumerator WaitAndExecute()
-    //{
-
-
-    //    yield return new WaitForSeconds(1f); // 1•b‘Ò‚Â
-
-    //    // ‚±‚±‚É1•bŒã‚ÉÀs‚µ‚½‚¢ˆ—‚ğ‘‚­
-    //    if (player_SP.player_SP_slider.value > SP)
-    //    {
-
-    //        player_SP.player_SP_slider.value -= 0.05f;
-    //    }
-    //}
-
+    
     public async UniTask WaitAndExe()///
     {
         await UniTask.Yield(PlayerLoopTiming.Update);
@@ -108,111 +105,166 @@ public class Player_SP_Manager : MonoBehaviour
         await WaitAndExe();
     }
 
+    private void StartSPRegen()
+    {
+        // æ—¢ã«ã‚¿ã‚¹ã‚¯ãŒå®Ÿè¡Œä¸­ã®å ´åˆã¯ä½•ã‚‚ã—ãªã„
+        if (cts == null)
+        {
+            _ = SPHeal();
+        }
+    }
+
+
+    /// <summary>
+    /// SPã‚’æ¶ˆè²»ã—ãŸéš›ã«ã€ã“ã®ãƒ¡ã‚½ãƒƒãƒ‰ã‚’å‘¼ã³å‡ºã—ã¦SPå›å¾©ã‚’ãƒªã‚»ãƒƒãƒˆã—ã¾ã™ã€‚
+    /// </summary>
+    public void ResetSPRegen()
+    {
+        cts?.Cancel();
+        cts?.Dispose();
+        //cts = null;
+
+        // æ–°ã—ã„å›å¾©ã‚¿ã‚¹ã‚¯ã‚’å†é–‹
+        StartSPRegen();
+    }
 
 
     //CancellationTokenSource cts;
-    //UniTaskQl—p
+    //UniTaskå‚è€ƒç”¨
     //public async UniTask WaitAndExe()
     //{
-    //    //‘|œ@“¯‚¶‚à‚Ì‚ªŒÄ‚Ño‚³‚ê‚½‚ç‘O‚Éc‚Á‚Ä‚¢‚é‚à‚Ì‚ğÁ‚·
-    //    cts?.Cancel();//‚ƒ‚”‚“‚ª‚ ‚Á‚½‚çƒLƒƒƒ“ƒZƒ‹
-    //    cts?.Dispose();//”jŠü
+    //    //æƒé™¤ã€€åŒã˜ã‚‚ã®ãŒå‘¼ã³å‡ºã•ã‚ŒãŸã‚‰å‰ã«æ®‹ã£ã¦ã„ã‚‹ã‚‚ã®ã‚’æ¶ˆã™
+    //    cts?.Cancel();//ï½ƒï½”ï½“ãŒã‚ã£ãŸã‚‰ã‚­ãƒ£ãƒ³ã‚»ãƒ«
+    //    cts?.Dispose();//ç ´æ£„
     //    cts = new CancellationTokenSource();
 
-    //    //Unity‚ÌƒRƒ“ƒ|[ƒlƒ“ƒg‚ª”j‰ó‚³‚ê‚½‚ç©“®ƒLƒƒƒ“ƒZƒ‹‚·‚éƒg[ƒNƒ“iGetCancellationTokenOnDestroy()j‚ÆAæ‚Ù‚Çì‚Á‚½ cts.Token ‚ğƒŠƒ“ƒN‚³‚¹‚Ä‚¢‚éB
+    //    //Unityã®ã‚³ãƒ³ãƒãƒ¼ãƒãƒ³ãƒˆãŒç ´å£Šã•ã‚ŒãŸã‚‰è‡ªå‹•ã‚­ãƒ£ãƒ³ã‚»ãƒ«ã™ã‚‹ãƒˆãƒ¼ã‚¯ãƒ³ï¼ˆGetCancellationTokenOnDestroy()ï¼‰ã¨ã€å…ˆã»ã©ä½œã£ãŸ cts.Token ã‚’ãƒªãƒ³ã‚¯ã•ã›ã¦ã„ã‚‹ã€‚
 
-    //‚Â‚Ü‚èAu©•ª‚ÅƒLƒƒƒ“ƒZƒ‹v‚©uƒIƒuƒWƒFƒNƒg”j‰ó‚É‚æ‚éƒLƒƒƒ“ƒZƒ‹v‚Ì‚Ç‚¿‚ç‚©‚ª‹N‚«‚½‚çƒLƒƒƒ“ƒZƒ‹‚³‚ê‚éƒg[ƒNƒ“‚ğì¬B
+    //ã¤ã¾ã‚Šã€ã€Œè‡ªåˆ†ã§ã‚­ãƒ£ãƒ³ã‚»ãƒ«ã€ã‹ã€Œã‚ªãƒ–ã‚¸ã‚§ã‚¯ãƒˆç ´å£Šã«ã‚ˆã‚‹ã‚­ãƒ£ãƒ³ã‚»ãƒ«ã€ã®ã©ã¡ã‚‰ã‹ãŒèµ·ããŸã‚‰ã‚­ãƒ£ãƒ³ã‚»ãƒ«ã•ã‚Œã‚‹ãƒˆãƒ¼ã‚¯ãƒ³ã‚’ä½œæˆã€‚
 
-    //linkToken ‚ÍA‚±‚Ì•¡”‚ÌƒLƒƒƒ“ƒZƒ‹ƒg[ƒNƒ“‚Ì‚¤‚¿‚Ç‚ê‚©‚ªƒLƒƒƒ“ƒZƒ‹‚³‚ê‚é‚ÆƒLƒƒƒ“ƒZƒ‹ó‘Ô‚É‚È‚éB
+    //linkToken ã¯ã€ã“ã®è¤‡æ•°ã®ã‚­ãƒ£ãƒ³ã‚»ãƒ«ãƒˆãƒ¼ã‚¯ãƒ³ã®ã†ã¡ã©ã‚Œã‹ãŒã‚­ãƒ£ãƒ³ã‚»ãƒ«ã•ã‚Œã‚‹ã¨ã‚­ãƒ£ãƒ³ã‚»ãƒ«çŠ¶æ…‹ã«ãªã‚‹ã€‚
     //    var linked = CancellationTokenSource.CreateLinkedTokenSource(cts.Token, this.GetCancellationTokenOnDestroy());
     //    var linkToken = linked.Token;
     //    try
     //    {
-    //        //1ƒJƒEƒ“ƒg‘Ò‚Â@await‚Í‚±‚Ì•¶‚ªI‚í‚ç‚È‚¢‚ÆŸ‚Éi‚Ü‚È‚¢@await async‚ÍƒZƒbƒg‚¶‚á‚È‚¢‚Æ‚¢‚¯‚È‚¢
+    //        //1ã‚«ã‚¦ãƒ³ãƒˆå¾…ã¤ã€€awaitã¯ã“ã®æ–‡ãŒçµ‚ã‚ã‚‰ãªã„ã¨æ¬¡ã«é€²ã¾ãªã„ã€€await asyncã¯ã‚»ãƒƒãƒˆã˜ã‚ƒãªã„ã¨ã„ã‘ãªã„
     //        await UniTask.Yield(PlayerLoopTiming.Update,linkToken);
     //        Debug.Log("f");
     //    }
     //    catch(OperationCanceledException)
     //    {
-    //        Debug.Log("ƒLƒƒƒ“ƒZƒ‹‚µ‚Ü‚µ‚½");
+    //        Debug.Log("ã‚­ãƒ£ãƒ³ã‚»ãƒ«ã—ã¾ã—ãŸ");
     //    }
     //    finally 
     //    { 
-    //        //I‚í‚Á‚½‚ç‚«‚ê‚¢‚É‚·‚é
+    //        //çµ‚ã‚ã£ãŸã‚‰ãã‚Œã„ã«ã™ã‚‹
     //        cts = null;
     //    }
 
     //}
     /*
-    –ˆ‰ñ WaitAndExe ŒÄ‚Ô‚ÆAˆÈ‘O‚Ìˆ—‚ÍƒLƒƒƒ“ƒZƒ‹‚³‚ê‚éicts.Cancel()jB
+    æ¯å› WaitAndExe å‘¼ã¶ã¨ã€ä»¥å‰ã®å‡¦ç†ã¯ã‚­ãƒ£ãƒ³ã‚»ãƒ«ã•ã‚Œã‚‹ï¼ˆcts.Cancel()ï¼‰ã€‚
 
-V‚µ‚¢ CancellationTokenSource ‚ğì‚è’¼‚µAƒIƒuƒWƒFƒNƒg‚Ì”j‰ó‚Æ©•ª‚ÌƒLƒƒƒ“ƒZƒ‹—¼•û‚É‘Î‰‚Å‚«‚éƒg[ƒNƒ“‚ğì¬B
+æ–°ã—ã„ CancellationTokenSource ã‚’ä½œã‚Šç›´ã—ã€ã‚ªãƒ–ã‚¸ã‚§ã‚¯ãƒˆã®ç ´å£Šã¨è‡ªåˆ†ã®ã‚­ãƒ£ãƒ³ã‚»ãƒ«ä¸¡æ–¹ã«å¯¾å¿œã§ãã‚‹ãƒˆãƒ¼ã‚¯ãƒ³ã‚’ä½œæˆã€‚
 
-1ƒtƒŒ[ƒ€•ª‚Ì”ñ“¯Šú‘Ò‹@‚ğ‚µ‚Ä‚©‚çˆ—i‚±‚±‚Å‚ÍƒƒOj‚ğÀsB
+1ãƒ•ãƒ¬ãƒ¼ãƒ åˆ†ã®éåŒæœŸå¾…æ©Ÿã‚’ã—ã¦ã‹ã‚‰å‡¦ç†ï¼ˆã“ã“ã§ã¯ãƒ­ã‚°ï¼‰ã‚’å®Ÿè¡Œã€‚
 
-‚à‚µƒLƒƒƒ“ƒZƒ‹‚³‚ê‚ê‚Î—áŠOˆ—‚ÅƒƒO‚ğo‚·B
+ã‚‚ã—ã‚­ãƒ£ãƒ³ã‚»ãƒ«ã•ã‚Œã‚Œã°ä¾‹å¤–å‡¦ç†ã§ãƒ­ã‚°ã‚’å‡ºã™ã€‚
 
-ˆ—Œã‚ÍƒLƒƒƒ“ƒZƒ‹ƒg[ƒNƒ“‚ğ‰ğ•úB
+å‡¦ç†å¾Œã¯ã‚­ãƒ£ãƒ³ã‚»ãƒ«ãƒˆãƒ¼ã‚¯ãƒ³ã‚’è§£æ”¾ã€‚
     */
 
 
     //public void Test()
     //{
-    //    //forget ‚Å“¯ˆ—
+    //    //forget ã§åŒæ™‚å‡¦ç†
 
     //    WaitAndExe().Forget();
 
     //    WaitAndExe().Forget();
-    //    Debug.Log("Às");
+    //    Debug.Log("å®Ÿè¡Œ");
     //}
 
+    bool Reset=false;
 
-    CancellationTokenSource cts;
-
-    public async UniTask SPDown()
+    CoolTimeBuilder coolTime= new CoolTimeBuilder();
+    CoolTimeBuilder RegenTime = new CoolTimeBuilder();
+    /*
+    public void Test()
     {
-        cts?.Cancel();
-        cts?.Dispose();
-        cts = new CancellationTokenSource();
+        if (coolTime == null)
+        {
+            coolTime = new CoolTimeBuilder();
+        }
+        coolTime.LinkTo(gameObject)
+            .SetTime(TimeSpan.FromSeconds(3))
+            .OnStart(() => { RegenTime.Cancel(); })//ã‚¿ã‚¤ãƒãƒ¼ã‚¹ã‚¿ãƒ¼ãƒˆåˆæœŸå‡¦ç†
+            .OnWarning(() => { coolTime.ResetSecond(); })//ã‚¿ã‚¤ãƒãƒ¼ä¸­ã«å‡¦ç†ã‚’è¡Œã†å ´åˆ
+            .OnEnd(() => { })//ã‚¿ã‚¤ãƒãƒ¼ãŒçµ‚ã‚ã£ãŸã‚¿ã‚¤ãƒŸãƒ³ã‚°ã§å‡¦ç†ã‚’è¡Œã†å ´åˆ
+            .Run();
+    }
 
+    public void test2()
+    {
+        RegenTime.
+            LinkTo(gameObject)
+            .OnFixed(() => {
+                SP += SP_Regene*Time.deltaTime;
+                player_SP.player_SP_slider.value = SP;
+            })
+            .Endress().Run();
+    }*/
+
+    /// <summary>
+    /// spå›å¾©å‡¦ç†
+    /// </summary>
+    /// <returns></returns>
+    
+    public async UniTask SPHeal()
+    {
+        //Test();
+
+
+        /*
+        cts = new CancellationTokenSource();
 
         var linked = CancellationTokenSource.CreateLinkedTokenSource(cts.Token, this.GetCancellationTokenOnDestroy());
         var linkToken = linked.Token;
-        try
-        {
-
-
-            await UniTask.Delay(TimeSpan.FromSeconds(_SP_CoolTime), cancellationToken: linkToken);
-            while (SP <= MAXSP)
+        
+        
+            try
             {
-                // –ˆƒ‹[ƒv‚ÅŒ»İ‚ÌˆÚ“®ó‘Ô‚ğæ“¾
-                //bool isMoving = playerControler.rb.linearVelocity.magnitude > playerControler.movementThreshold;///
-
-                //if (playerControler.SPchange==false)///
-                //{
-                SP += SP_Regene;///
-                player_SP.player_SP_slider.value = SP;///
-                //}
-
-                // SP‚ªMAXSP‚ğ’´‚¦‚È‚¢‚æ‚¤‚É§ŒÀi”O‚Ì‚½‚ßj
-                if (SP > MAXSP)
-                {
-                    SP = MAXSP;
-                    break;
-                }
-                await UniTask.Delay(100, cancellationToken: linkToken);
+                Debug.Log("test");
+            if (Reset == true)
+            {
+                Debug.Log("aaaa");
+                linked.Cancel();
             }
-        }
-        catch (OperationCanceledException)
-        {
-            Debug.Log("ƒN[ƒ‹ƒ^ƒCƒ€ƒŠƒZƒbƒg");
-        }
-        finally
-        {
-            cts = null;
-        }
+            else { 
+            Reset = true;
+            }
+                await UniTask.Delay(TimeSpan.FromSeconds(_SP_CoolTime), cancellationToken: linkToken);
+            Reset = false;    
+            while (SP < MAXSP)
+                {
+                    //Whileæ–‡ä¸­ã«ã‚­ãƒ£ãƒ³ã‚»ãƒ«ã™ã‚‹ã¨è‡ªå‹•ã§Whileã‹ã‚‰æŠœã‘å‡ºã—ã¦ãã‚Œã‚‹å‡¦ç†ã€‚
+                    linkToken.ThrowIfCancellationRequested();
 
+                    SP += SP_Regene;///
+                    player_SP.player_SP_slider.value = SP;
 
+                    await UniTask.Delay(100, cancellationToken: linkToken);
+                }
+            }
+            catch (OperationCanceledException)
+            {
+                Debug.Log("ã‚¯ãƒ¼ãƒ«ã‚¿ã‚¤ãƒ ãƒªã‚»ãƒƒãƒˆ");
+            }
+            finally
+            {
+                cts?.Dispose();
+                cts = null;
+            }*/
     }
 
 
