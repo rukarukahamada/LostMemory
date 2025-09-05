@@ -4,7 +4,8 @@ using UnityEngine.InputSystem;
 
 public class PlayerAttack : MonoBehaviour
 {
-    [SerializeField, Header("与えるダメージ")] public int atc_damage = 60;
+    [SerializeField, Header("初期ダメ")] public int damage = 60;
+    [SerializeField, Header("+武器火力")] public int atc_damage;
     [SerializeField, Header("攻撃後の無防備時間")] float act_freeze;
     [SerializeField, Header("追撃の受付時間")] float atk_wait;
     [SerializeField, Header("回避切りの受付時間")] float ror_wait;
