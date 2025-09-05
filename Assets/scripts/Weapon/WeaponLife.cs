@@ -9,14 +9,16 @@ public class WeaponLife : MonoBehaviour
     [SerializeField] PlayerAttack pa;
     [SerializeField] WeaponLifeView wlv;
     [SerializeField] WeaponLifeViewSub wlvSub;
-    [SerializeField, Header("武器の最大耐久値")] int[] weaponLife ;
-    [SerializeField, Header("武器の現在耐久値")] public int[] nowLife;
-    [SerializeField, Header("回復開始までの時間")] float[] timer;
-    [SerializeField, Header("回復する数値")] int[] heal;
-    [SerializeField, Header("破損からの回復％")] int[] raise;
+    [SerializeField] public string[] weaponName = new string[2];
+    [SerializeField,Header("追加火力")]public int[] damage = new int[2];
+    [SerializeField, Header("武器の最大耐久値")] public int[] weaponLife = new int[2];
+    [SerializeField, Header("武器の現在耐久値")] public int[] nowLife = new int[2];
+    [SerializeField, Header("回復する数値")] public int[] heal = new int[2];
+    [SerializeField, Header("破損からの回復％")] public int[] raise = new int[2];
+    [SerializeField, Header("回復開始までの時間")] float[] timer=new float[2];
     float[] time = new float[2];
 
-    public int weapon = 0;
+    [Header("現在使用している武器")] public int weapon = 0;
     PlayerInput playerInput;
     [SerializeField] GameObject chang;
     bool c;
@@ -30,17 +32,18 @@ public class WeaponLife : MonoBehaviour
         chang.SetActive(false);
         playerInput = GetComponent<PlayerInput>();
         weapon = 0;
-
-        nowLife[0] = weaponLife[0];
-        nowLife[1] = weaponLife[1];
-
-        wlv.WeaponLife(nowLife[0], weaponLife[0], b[0]);
-        wlvSub.WeaponLife(nowLife[1], weaponLife[1], b[1]);
-        raisePercent[0] = raise[0] / weaponLife[0];
-        raisePercent[1] = raise[1] / weaponLife[1];
     }
 
+    public void GetWeapon()
+    {
+        nowLife[0]=weaponLife[0];
+        nowLife[1]=weaponLife[1];
 
+        raisePercent[0] = raise[0] / weaponLife[0];
+        raisePercent[1] = raise[1] / weaponLife[1];
+
+        pa.atc_damage = pa.damage + damage[0];
+    }
 
     private void Update()
     {
@@ -51,12 +54,14 @@ public class WeaponLife : MonoBehaviour
                 weapon = 1;
                 wlv.WeaponLife(nowLife[1], weaponLife[1], b[1]);
                 wlvSub.WeaponLife(nowLife[0], weaponLife[0], b[0]);
+                pa.atc_damage = pa.damage + damage[1];
             }
             else
             {
                 weapon = 0;
                 wlv.WeaponLife(nowLife[0], weaponLife[0], b[0]);
                 wlvSub.WeaponLife(nowLife[1], weaponLife[1], b[1]);
+                pa.atc_damage = pa.damage + damage[0];
             }
             c = true;
             chang.SetActive(true);
