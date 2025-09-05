@@ -1,4 +1,4 @@
-using UnityEngine;
+﻿using UnityEngine;
 using UnityEngine.InputSystem;
 using System.Collections;
 using System.Threading.Tasks;
@@ -28,15 +28,24 @@ public class PlayerControler : MonoBehaviour
     [SerializeField] PlayerInput playerinput;
 
     [SerializeField] private Player_SP_Manager playersp;//
+
+    
+
     [SerializeField] private restArea restArea;
     public float movementThreshold = 0.01f; // ����ȉ��̑��x�́u�~�܂��Ă���v�ƌ��Ȃ�//
-    public bool SPchange = false;/////
+   // public bool SPchange = false;/////
 
     public AudioClip select;
     AudioSource audioSource;
 
+    public Animator animator;
+
     //--------------------------
-    //public Animator animator;
+   // public Animator animator;
+   // public bool airAttack;
+    
+
+
 
     private void Start()
     {
@@ -44,7 +53,7 @@ public class PlayerControler : MonoBehaviour
 
         audioSource = GetComponent<AudioSource>();
 
-        //animator = GetComponent<Animator>();
+       // animator = GetComponent<Animator>();
         
     }
     private async Task startTime()
@@ -88,8 +97,8 @@ public class PlayerControler : MonoBehaviour
                 if (isDashing)
                 {
                     currentSpeed *= Dspeed;
-                    playersp.SP -= 0.04f;//
-                    SPchange = true;//////
+
+                    playersp.DecrementSP(0.04f);
                 }
                 else if (!isGround)
                 {
@@ -111,16 +120,23 @@ public class PlayerControler : MonoBehaviour
                 }
             }
             
+            if (isMoving && isGround)
+            {
+                Debug.Log("walking");
+                //animator.SetBool("isWalking", true);
+            }
+            else
+            {
+                //animator.SetBool("isWalking", false);
+            }
 
-            
 
             // �W�����v����
             if (isGround && playerinput.actions["Jump"].WasPressedThisFrame() && playersp.SP >= 0)
             {
                 rb.AddForce(Vector3.up * Pjump, ForceMode.Impulse);
                 isGround = false;
-                playersp.SP -= 25;//
-                SPchange = true;//////
+                playersp.DecrementSP(25);//
                 //animator.SetTrigger("Jump");
 
             }
@@ -128,12 +144,13 @@ public class PlayerControler : MonoBehaviour
             // ���[�����O
             if (isGround && playerinput.actions["Roll"].WasPressedThisFrame() && Time.time - lastRollTime > rollCooldown && playersp.SP >= 0)
             {
+                //animator.SetTrigger("Rolling");
                 StartInvincibility(duration);
                 float direction = Mathf.Sign(transform.localScale.x);
                 StartCoroutine(PerformRoll(direction));
                 lastRollTime = Time.time;
-                playersp.SP -= 50;//
-                SPchange = true;/////
+                playersp.DecrementSP(50);
+                //SPchange = true;/////
             }
             //���j���[
             if (playerinput.actions["Menu"].WasPressedThisFrame())
@@ -157,6 +174,13 @@ public class PlayerControler : MonoBehaviour
         {
             Debug.Log("GameOver");
         }
+
+        
+
+
+        //animator.SetBool("Attack", airAttack);
+        
+
     }
 
     private IEnumerator PerformRoll(float direction)
