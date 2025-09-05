@@ -439,7 +439,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8627410097016257513, guid: c08666a92ba1aa44481679d207318676, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0.49006623
+      value: 0.99
       objectReference: {fileID: 0}
     - target: {fileID: 8627410097016257513, guid: c08666a92ba1aa44481679d207318676, type: 3}
       propertyPath: m_LocalPosition.z
@@ -1548,8 +1548,20 @@ PrefabInstance:
       value: -52.428955
       objectReference: {fileID: 0}
     - target: {fileID: 2326182858100800293, guid: 6cc0cbb0f88e455468bf349d4d4c3cec, type: 3}
+      propertyPath: Dspeed
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 2326182858100800293, guid: 6cc0cbb0f88e455468bf349d4d4c3cec, type: 3}
+      propertyPath: Pspeed
+      value: 4
+      objectReference: {fileID: 0}
+    - target: {fileID: 2326182858100800293, guid: 6cc0cbb0f88e455468bf349d4d4c3cec, type: 3}
       propertyPath: SPchange
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2326182858100800293, guid: 6cc0cbb0f88e455468bf349d4d4c3cec, type: 3}
+      propertyPath: airSpeed
+      value: 0.8
       objectReference: {fileID: 0}
     - target: {fileID: 2326182858100800293, guid: 6cc0cbb0f88e455468bf349d4d4c3cec, type: 3}
       propertyPath: playersp
