@@ -38,6 +38,8 @@ public class PlayerControler : MonoBehaviour
     public AudioClip select;
     AudioSource audioSource;
 
+    public Animator animator;
+
     //--------------------------
    // public Animator animator;
    // public bool airAttack;
@@ -119,8 +121,16 @@ public class PlayerControler : MonoBehaviour
                 }
             }
             
+            if (isMoving && isGround)
+            {
+                Debug.Log("walking");
+                //animator.SetBool("isWalking", true);
+            }
+            else
+            {
+                //animator.SetBool("isWalking", false);
+            }
 
-            
 
             // �W�����v����
             if (isGround && playerinput.actions["Jump"].WasPressedThisFrame() && playersp.SP >= 0)

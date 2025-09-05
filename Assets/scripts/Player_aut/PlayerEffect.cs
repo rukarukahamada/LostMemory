@@ -19,11 +19,20 @@ public class PlayerEffect : MonoBehaviour
     [SerializeField, Header("ダッシュ攻撃である")] bool dash;
     [SerializeField, Header("耐久値を減らす処理")] WeaponLife wl;
     [SerializeField, Header("耐久値を減らす数値")] int damage;
+    [SerializeField, Header("SPを減らす数値")] float downSP;
 
     float timer;
 
+    Player_SP_Manager PSM;
+
+
     private void Start()
     {
+        GameObject SpMana = GameObject.Find("Player_SP_Manager");
+        Debug.Log(SpMana.name);
+        if (SpMana != null)
+            PSM = SpMana.GetComponent<Player_SP_Manager>();
+
         if (magni < 0) magni = 1;
         if (damage == 0) damage = 1;
         playeratt = transform.root.gameObject.GetComponent<PlayerAttack>();
@@ -33,6 +42,8 @@ public class PlayerEffect : MonoBehaviour
     private void OnEnable()
     {
         coll.enabled = true;
+        if (PSM != null)
+            PSM.SP -= downSP;
         if (all)
         {
             float a = 0.5f * transform.root.localScale.x;

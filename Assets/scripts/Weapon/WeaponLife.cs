@@ -9,18 +9,21 @@ public class WeaponLife : MonoBehaviour
     [SerializeField] PlayerAttack pa;
     [SerializeField] WeaponLifeView wlv;
     [SerializeField] WeaponLifeViewSub wlvSub;
-    [SerializeField, Header("•Ší‚ÌÅ‘å‘Ï‹v’l")] int[] weaponLife ;
-    [SerializeField, Header("•Ší‚ÌŒ»İ‘Ï‹v’l")] public int[] nowLife;
-    [SerializeField, Header("‰ñ•œŠJn‚Ü‚Å‚ÌŠÔ")] float[] timer;
-    [SerializeField, Header("‰ñ•œ‚·‚é”’l")] int[] heal;
-    [SerializeField, Header("”j‘¹‚©‚ç‚Ì‰ñ•œ")] int[] raise;
+    [SerializeField] public string[] weaponName = new string[2];
+    [SerializeField,Header("’Ç‰Á‰Î—Í")]public int[] damage = new int[2];
+    [SerializeField, Header("•Ší‚ÌÅ‘å‘Ï‹v’l")] public int[] weaponLife = new int[2];
+    [SerializeField, Header("•Ší‚ÌŒ»İ‘Ï‹v’l")] public int[] nowLife = new int[2];
+    [SerializeField, Header("‰ñ•œ‚·‚é”’l")] public int[] heal = new int[2];
+    [SerializeField, Header("”j‘¹‚©‚ç‚Ì‰ñ•œ“")] public int[] raise = new int[2];
+    [SerializeField, Header("‰ñ•œŠJn‚Ü‚Å‚ÌŠÔ")] float[] timer=new float[2];
     float[] time = new float[2];
 
-    public int weapon = 0;
+    [Header("Œ»İg—p‚µ‚Ä‚¢‚é•Ší")] public int weapon = 0;
     PlayerInput playerInput;
     [SerializeField] GameObject chang;
     bool c;
     bool[] b = new bool[2];
+    int[] raisePercent = new int[2];
 
     private void Start()
     {
@@ -29,15 +32,18 @@ public class WeaponLife : MonoBehaviour
         chang.SetActive(false);
         playerInput = GetComponent<PlayerInput>();
         weapon = 0;
-
-        nowLife[0] = weaponLife[0];
-        nowLife[1] = weaponLife[1];
-
-        wlv.WeaponLife(nowLife[0], weaponLife[0], b[0]);
-        wlvSub.WeaponLife(nowLife[1], weaponLife[1], b[1]);
     }
 
+    public void GetWeapon()
+    {
+        nowLife[0]=weaponLife[0];
+        nowLife[1]=weaponLife[1];
 
+        raisePercent[0] = raise[0] / weaponLife[0];
+        raisePercent[1] = raise[1] / weaponLife[1];
+
+        pa.atc_damage = pa.damage + damage[0];
+    }
 
     private void Update()
     {
@@ -48,12 +54,14 @@ public class WeaponLife : MonoBehaviour
                 weapon = 1;
                 wlv.WeaponLife(nowLife[1], weaponLife[1], b[1]);
                 wlvSub.WeaponLife(nowLife[0], weaponLife[0], b[0]);
+                pa.atc_damage = pa.damage + damage[1];
             }
             else
             {
                 weapon = 0;
                 wlv.WeaponLife(nowLife[0], weaponLife[0], b[0]);
                 wlvSub.WeaponLife(nowLife[1], weaponLife[1], b[1]);
+                pa.atc_damage = pa.damage + damage[0];
             }
             c = true;
             chang.SetActive(true);
@@ -95,7 +103,7 @@ public class WeaponLife : MonoBehaviour
             pc.enabled = true;
             wlv.WeaponLife(nowLife[set], weaponLife[set], b[set]);
         }
-        if (!pa.enabled && nowLife[set] >= raise[set])  //•Ší‚ªC•œ‚³‚ê‚½
+        if (!pa.enabled && nowLife[set] >= raisePercent[set])  //•Ší‚ªC•œ‚³‚ê‚½
         {
             pa.enabled = true;
             b[set] = false;
@@ -119,7 +127,7 @@ public class WeaponLife : MonoBehaviour
                 wlvSub.WeaponLife(nowLife[set], weaponLife[set], b[set]);
             }
         }
-        if (b[set] && nowLife[set] >= raise[set]) //•Ší‚ªC•œ‚³‚ê‚½
+        if (b[set] && nowLife[set] >= raisePercent[set]) //•Ší‚ªC•œ‚³‚ê‚½
         {
             pa.enabled = true;
             b[set] = false;
