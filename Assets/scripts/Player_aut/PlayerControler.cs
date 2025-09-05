@@ -25,7 +25,7 @@ public class PlayerControler : MonoBehaviour
     private int invincibleLayer;
     private float lastRollTime = -Mathf.Infinity;
     public Rigidbody rb;//
-    PlayerInput playerinput;
+    [SerializeField] PlayerInput playerinput;
 
     [SerializeField] private Player_SP_Manager playersp;//
     [SerializeField] private restArea restArea;
@@ -51,7 +51,6 @@ public class PlayerControler : MonoBehaviour
     {
         await UniTask.Yield(PlayerLoopTiming.Update);
         await UniTask.Yield(PlayerLoopTiming.Update);
-        playerinput = GetComponent<PlayerInput>();
         rb = GetComponent<Rigidbody>();
         normalLayer = LayerMask.NameToLayer("Player");
         invincibleLayer = LayerMask.NameToLayer("Invincible");

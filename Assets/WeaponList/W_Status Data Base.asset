@@ -14,6 +14,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   weaponList:
   - {fileID: 11400000, guid: 35a6b0ac336307545920f5af187468c1, type: 2}
-  - {fileID: 11400000, guid: 35a6b0ac336307545920f5af187468c1, type: 2}
-  - {fileID: 11400000, guid: 35a6b0ac336307545920f5af187468c1, type: 2}
-  - {fileID: 11400000, guid: 35a6b0ac336307545920f5af187468c1, type: 2}
+  - {fileID: 11400000, guid: fac780bd03e842c4b847c2049c19f39e, type: 2}
+  - {fileID: 11400000, guid: 5237062efe2a7314c84ecf9ef9cd3e41, type: 2}
+  - {fileID: 11400000, guid: aba219f35b23cf44eb1b2373bff5b75e, type: 2}

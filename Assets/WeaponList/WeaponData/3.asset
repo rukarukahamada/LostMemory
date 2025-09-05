@@ -12,9 +12,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6fed89571e31d4848af2fe30f42c7098, type: 3}
   m_Name: 3
   m_EditorClassIdentifier: 
-  name: 
-  addDamage: 0
-  maxEndurance: 0
+  id: 3
+  name: "\u6751\u6B63"
+  addDamage: 3
+  maxEndurance: 3
   nowEndurance: 0
-  heal: 0
-  percent: 0
+  heal: 3
+  percent: 3

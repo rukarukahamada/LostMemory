@@ -12,9 +12,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6fed89571e31d4848af2fe30f42c7098, type: 3}
   m_Name: 1
   m_EditorClassIdentifier: 
+  id: 1
   name: Japanese-KATANA
-  addDamage: 255
-  maxEndurance: 255
+  addDamage: 10
+  maxEndurance: 25
   nowEndurance: 0
-  heal: 10
-  percent: 15
+  heal: 1
+  percent: 25
