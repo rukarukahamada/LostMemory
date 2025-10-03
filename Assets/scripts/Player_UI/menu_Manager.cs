@@ -115,7 +115,7 @@ public class menu_Manager : MonoBehaviour
             inventoryMenu.SetActive(false);
             returnMenu.SetActive(false);
             optionMenu.SetActive(false);
-            playerInput.SwitchCurrentActionMap("Player");
+            playerInput.SwitchCurrentActionMap("UI");
             Debug.Log("アクションマップを 'Player' に切り替えました。");
 
 
@@ -133,10 +133,10 @@ public class menu_Manager : MonoBehaviour
             inventoryMenu.SetActive(false);
             returnMenu.SetActive(false);
             optionMenu.SetActive(false);
-            menuCount = 0;
+            menuCount = 0;/*
             playerInput.SwitchCurrentActionMap("Player");
             Debug.Log("アクションマップを 'Player' に切り替えました。");
-            Debug.Log("MENU:false");
+            Debug.Log("MENU:false");*/
             
         }
 
@@ -173,6 +173,7 @@ public class menu_Manager : MonoBehaviour
                 }
                 if (backAction.WasPressedThisFrame())
                 {
+                    playerInput.SwitchCurrentActionMap("Players");
                     cancelSE();
                     gearMenu.SetActive(false);
                     isSelectActive=false;
