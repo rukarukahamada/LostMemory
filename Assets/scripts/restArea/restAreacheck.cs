@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using TMPro;
 using Unity.VisualScripting;
 using UnityEngine;
@@ -14,9 +15,6 @@ public class restAreacheck : MonoBehaviour
     [Header("チェックマーク")]
     public TextMeshProUGUI check;
 
-    public string name;
-    
-
     void Update()
     {
         float distance = Vector3.Distance(transform.position, target.position);
@@ -29,5 +27,4 @@ public class restAreacheck : MonoBehaviour
             check.enabled = false;
         }
     }
-    
 }
