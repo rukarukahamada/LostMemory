@@ -5,6 +5,8 @@ using System.Threading.Tasks;
 using Cysharp.Threading.Tasks;
 using System;
 using UnityEngine.Audio;
+using static Player_SP_Manager;
+
 
 public class PlayerControler : MonoBehaviour
 {
@@ -28,8 +30,11 @@ public class PlayerControler : MonoBehaviour
     [SerializeField] PlayerInput playerinput;
 
     [SerializeField] private Player_SP_Manager playersp;//
-
     
+    private ExampleModel model;
+
+    [SerializeField, Header("SP")]
+    private float SP;
 
     [SerializeField] private restArea restArea;
     public float movementThreshold = 0.01f; // ����ȉ��̑��x�́u�~�܂��Ă���v�ƌ��Ȃ�//
@@ -53,8 +58,10 @@ public class PlayerControler : MonoBehaviour
 
         audioSource = GetComponent<AudioSource>();
 
-       // animator = GetComponent<Animator>();
-        
+        model = new ExampleModel(gameObject);
+
+        // animator = GetComponent<Animator>();
+
     }
     private async Task startTime()
     {
@@ -83,7 +90,7 @@ public class PlayerControler : MonoBehaviour
         bool isMoving = rb.linearVelocity.magnitude > movementThreshold;//
 
 
-
+        SP = model.Num;
 
         if (hp > 0)
         {
@@ -91,14 +98,14 @@ public class PlayerControler : MonoBehaviour
             if (!isRolling)
             {
                 Vector2 move = playerinput.actions["Move"].ReadValue<Vector2>();
-                bool isDashing = isGround && playerinput.actions["Sprint"].IsPressed() && isMoving == true && playersp.SP >= 0;//
+                bool isDashing = isGround && playerinput.actions["Sprint"].IsPressed() && isMoving == true && model.Num >= 0;//
                 float currentSpeed = Pspeed;
 
                 if (isDashing)
                 {
                     currentSpeed *= Dspeed;
 
-                    playersp.DecrementSP(0.04f);
+                    model.Decrement(0.04f);
                 }
                 else if (!isGround)
                 {
@@ -132,24 +139,24 @@ public class PlayerControler : MonoBehaviour
 
 
             // �W�����v����
-            if (isGround && playerinput.actions["Jump"].WasPressedThisFrame() && playersp.SP >= 0)
+            if (isGround && playerinput.actions["Jump"].WasPressedThisFrame() && model.Num >= 0)
             {
                 rb.AddForce(Vector3.up * Pjump, ForceMode.Impulse);
                 isGround = false;
-                playersp.DecrementSP(25);//
+                model.Decrement(25);//
                 //animator.SetTrigger("Jump");
 
             }
 
             // ���[�����O
-            if (isGround && playerinput.actions["Roll"].WasPressedThisFrame() && Time.time - lastRollTime > rollCooldown && playersp.SP >= 0)
+            if (isGround && playerinput.actions["Roll"].WasPressedThisFrame() && Time.time - lastRollTime > rollCooldown && model.Num >= 0)
             {
                 //animator.SetTrigger("Rolling");
                 StartInvincibility(duration);
                 float direction = Mathf.Sign(transform.localScale.x);
                 StartCoroutine(PerformRoll(direction));
                 lastRollTime = Time.time;
-                playersp.DecrementSP(50);
+                model.Decrement(50);
                 //SPchange = true;/////
             }
             //���j���[
