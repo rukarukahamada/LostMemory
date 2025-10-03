@@ -1,6 +1,7 @@
 using System.Collections;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using static Player_SP_Manager;
 
 public class PlayerAttack : MonoBehaviour
 {
@@ -40,6 +41,7 @@ public class PlayerAttack : MonoBehaviour
     //ダッシュ攻撃系
     bool dashAtt;
 
+    private ExampleModel model;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -59,6 +61,8 @@ public class PlayerAttack : MonoBehaviour
         setror = ror = falling = false;
 
         dashAtt = false;
+
+        model = new ExampleModel(gameObject);
     }
 
     // Update is called once per frame
@@ -96,7 +100,7 @@ public class PlayerAttack : MonoBehaviour
                 effect[4].SetActive(true);
                 StartCoroutine(DashAttack());
             }
-            else if ((isAttack && !firstAtt && !endAtt) && setror && playerSP.SP >= 100)  //回避行動後、一定時間内に攻撃
+            else if ((isAttack && !firstAtt && !endAtt) && setror && model.Num >= 100)  //回避行動後、一定時間内に攻撃
             {
                 ror = true;
             }
@@ -166,7 +170,7 @@ public class PlayerAttack : MonoBehaviour
 
             if (ror && gameObject.layer == playerlayer)
             {
-                playerSP.SP -= 100;
+                model.Decrement(100);
                 timer = 0;
                 firstAtt = true;
                 playerControler.enabled = false;

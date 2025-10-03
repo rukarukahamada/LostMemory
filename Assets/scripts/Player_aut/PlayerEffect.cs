@@ -1,6 +1,7 @@
 using System.Collections;
 using Unity.VisualScripting;
 using UnityEngine;
+using static Player_SP_Manager;
 
 public class PlayerEffect : MonoBehaviour
 {
@@ -25,6 +26,7 @@ public class PlayerEffect : MonoBehaviour
 
     Player_SP_Manager PSM;
 
+    private ExampleModel model;
 
     private void Start()
     {
@@ -36,14 +38,16 @@ public class PlayerEffect : MonoBehaviour
         if (magni < 0) magni = 1;
         if (damage == 0) damage = 1;
         playeratt = transform.root.gameObject.GetComponent<PlayerAttack>();
-        attack = Mathf.FloorToInt(playeratt.atc_damage * magni); 
+        attack = Mathf.FloorToInt(playeratt.atc_damage * magni);
+
+        model = new ExampleModel(gameObject);
     }
 
     private void OnEnable()
     {
         coll.enabled = true;
         if (PSM != null)
-            PSM.SP -= downSP;
+            model.Decrement(downSP);
         if (all)
         {
             float a = 0.5f * transform.root.localScale.x;
