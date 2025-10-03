@@ -41,11 +41,12 @@ public class Enemy : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        GameObject spown = (GameObject)Resources.Load("SpownPosition");
-        GameObject instance = Instantiate(spown, transform.position, Quaternion.identity);
-        SpownPos sp = instance.GetComponent<SpownPos>();
-        sp.spownTarget = gameObject;
-        sp.enemyName = gameObject.name;
+        //スポーンポイントを出現させる処理
+        //GameObject spown = (GameObject)Resources.Load("SpownPosition");
+        //GameObject instance = Instantiate(spown, transform.position, Quaternion.identity);
+        //SpownPos sp = instance.GetComponent<SpownPos>();
+        //sp.spownTarget = gameObject;
+        //sp.enemyName = gameObject.name;
 
         //攻撃系
         ct = attackCT;

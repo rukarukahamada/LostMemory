@@ -7,9 +7,12 @@ using UnityEngine.InputSystem;
 using UnityEngine.UI;
 using System.Threading.Tasks;
 using Cysharp.Threading.Tasks;
+using System.Collections.Generic;
 
 public class restArea : MonoBehaviour
 {
+    public List<Transform> SpawnList = new List<Transform>();
+
     public PlayerControler PlayerControler;
     public Player_HP_Manager PlayerHPManager;
     public FastTravelMenu FastTravelMenu;
@@ -23,7 +26,7 @@ public class restArea : MonoBehaviour
 
     public menu_Manager menuManager;
 
-    [Header("���苗��")]
+    [Header("接触範囲")]
     public float range = 3f;
     [Header("�t�F�[�h�C�����鎞��")]
     public float fadespeed = 1.0f;
@@ -90,6 +93,7 @@ public class restArea : MonoBehaviour
         FastTravelImage.SetActive(true);
         color.a = 1f; //�s����
         FadeImage.color = color;
+        RestCheack = true;
     }
     public IEnumerator FadeIn() //�t�F�[�h�C������
     {
@@ -104,8 +108,6 @@ public class restArea : MonoBehaviour
         }
         color.a = 0f; //�s����
         FadeImage.color = color;
-
-
     }
 
     private void CameraZoom() //�Y�[�������Ăяo��
@@ -117,16 +119,14 @@ public class restArea : MonoBehaviour
     {
         StartCoroutine(FadeIn());
         text.enabled = true;
-        cancel.Enable();
     }
     void Update()
     {
+        //検知
         if(!RestCheack)
         {
             nearestArea = FindNearestRestArea();
         }
-
-        //if (PlayerInput.currentActionMap.name != ("RestArea")) return;
 
         float distance = Vector3.Distance(nearestArea.transform.position, target.position);
         if (distance <= range && !triggerd)
@@ -162,7 +162,6 @@ public class restArea : MonoBehaviour
                             Debug.Log("dOk");
                         }
                         break;
-
                 }
             }
             if (Menu_window == true)
@@ -172,29 +171,24 @@ public class restArea : MonoBehaviour
                     case 0:
                         if (decision.WasPressedThisFrame())
                         {
-                            Debug.Log("0Ok");
                             Warp();
-
                         }
                         break;
                     case 1:
                         if (decision.WasPressedThisFrame())
                         {
-                            Debug.Log("1Ok");
                             Warp();
                         }
                         break;
                     case 2:
                         if (decision.WasPressedThisFrame())
                         {
-                            Debug.Log("2Ok");
                             Warp();
                         }
                         break;
                     case 3:
                         if (decision.WasPressedThisFrame())
                         {
-                            Debug.Log("3Ok");
                             Warp();
                         }
                         break;
@@ -208,11 +202,17 @@ public class restArea : MonoBehaviour
                 }
             }
 
+            //ウインドウキャンセル
             if (cancel.WasPressedThisFrame()& Menu_window == false) //Esc
             {
+                for (int i = 0; i < SpawnList.Count; i++) 
+                {
+                    GameObject spawn = (GameObject)Resources.Load("Enemy_Sol");
+                    GameObject enemy = Instantiate(spawn, SpawnList[i].position, Quaternion.Euler(0, 90, 0));
+                }
+
                 PlayerInput.SwitchCurrentActionMap("Player");
                 menuManager.Off();
-                Debug.Log("�A�N�V�����}�b�v�� 'Player' �ɐ؂�ւ��܂����B");
                 RestCheack = false;
                 text.enabled = false;
                 CameraManager.RestAreaZoomOut();
@@ -336,22 +336,29 @@ public class restArea : MonoBehaviour
     {
         Menu_window = true;
     }
+
+    //レストエリアに接触
     public void Onbutton()
     {
         {
-            //SpownPos.RespownEnemy();
-            //������v���C���[�ɕύX������
+            //敵を消す所
+            GameObject[] enemy = GameObject.FindGameObjectsWithTag("Enemy");
+            foreach (GameObject obj in enemy)
+            {
+                Destroy(obj);
+            }
+
             PlayerInput.SwitchCurrentActionMap("RestArea");
             CameraManager.target = nearestArea.transform;
-            RestCheack = true;
             if (nearestArea != null)
             {
                 CameraManager.target = nearestArea.transform;
                 PlayerControler.hp = PlayerHPManager.MAXHP;
-                PlayerHPManager.player_HP.player_HP_slider.value = PlayerHPManager.MAXHP;
-                StartCoroutine(FadeOut()); //�t�F�[�h�A�E�g�̏����J�n
+                PlayerHPManager.player_HP.player_HP_slider.value = PlayerHPManager.MAXHP; 
+                StartCoroutine(FadeOut());
                 Invoke("CameraZoom", 0.25f);
             }
+            
         }
     }
     public void UIdecision()
