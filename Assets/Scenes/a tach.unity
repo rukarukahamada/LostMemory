@@ -1557,6 +1557,10 @@ PrefabInstance:
       value: 0.8
       objectReference: {fileID: 0}
     - target: {fileID: 2326182858100800293, guid: 6cc0cbb0f88e455468bf349d4d4c3cec, type: 3}
+      propertyPath: animator
+      value: 
+      objectReference: {fileID: 2048282647}
+    - target: {fileID: 2326182858100800293, guid: 6cc0cbb0f88e455468bf349d4d4c3cec, type: 3}
       propertyPath: playersp
       value: 
       objectReference: {fileID: 674004503}
@@ -1564,6 +1568,10 @@ PrefabInstance:
       propertyPath: restArea
       value: 
       objectReference: {fileID: 1144113481}
+    - target: {fileID: 2326182858100800293, guid: 6cc0cbb0f88e455468bf349d4d4c3cec, type: 3}
+      propertyPath: playerinput
+      value: 
+      objectReference: {fileID: 1144113484}
     - target: {fileID: 2469101607796197114, guid: 6cc0cbb0f88e455468bf349d4d4c3cec, type: 3}
       propertyPath: m_SortingOrder
       value: 500
@@ -1884,7 +1892,7 @@ Animator:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1144113476}
   m_Enabled: 1
-  m_Avatar: {fileID: 0}
+  m_Avatar: {fileID: 9000000, guid: f3ddff45f0eea2e43a75c78300ec958d, type: 3}
   m_Controller: {fileID: 9100000, guid: f9e85073a5cd53e49bda3660c73df514, type: 2}
   m_CullingMode: 0
   m_UpdateMode: 0
@@ -1897,6 +1905,17 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
+--- !u!114 &1144113484 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 282045261853460779, guid: 6cc0cbb0f88e455468bf349d4d4c3cec, type: 3}
+  m_PrefabInstance: {fileID: 1144113473}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1144113476}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 62899f850307741f2a39c98a8b639597, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1001 &1194353859
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -3280,6 +3299,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: kari
       objectReference: {fileID: 0}
+    - target: {fileID: 5866666021909216657, guid: f3ddff45f0eea2e43a75c78300ec958d, type: 3}
+      propertyPath: m_Controller
+      value: 
+      objectReference: {fileID: 9100000, guid: f9e85073a5cd53e49bda3660c73df514, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -3288,6 +3311,11 @@ PrefabInstance:
 --- !u!4 &2048282646 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: f3ddff45f0eea2e43a75c78300ec958d, type: 3}
+  m_PrefabInstance: {fileID: 2048282645}
+  m_PrefabAsset: {fileID: 0}
+--- !u!95 &2048282647 stripped
+Animator:
+  m_CorrespondingSourceObject: {fileID: 5866666021909216657, guid: f3ddff45f0eea2e43a75c78300ec958d, type: 3}
   m_PrefabInstance: {fileID: 2048282645}
   m_PrefabAsset: {fileID: 0}
 --- !u!1660057539 &9223372036854775807
