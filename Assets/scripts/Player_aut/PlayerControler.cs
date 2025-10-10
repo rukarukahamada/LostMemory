@@ -33,8 +33,8 @@ public class PlayerControler : MonoBehaviour
     
     private ExampleModel model;
 
-    [SerializeField, Header("SP")]
-    private float SP;
+    [Header("SP")]
+    public float SP;
 
     [SerializeField] private restArea restArea;
     public float movementThreshold = 0.01f; // ����ȉ��̑��x�́u�~�܂��Ă���v�ƌ��Ȃ�//
