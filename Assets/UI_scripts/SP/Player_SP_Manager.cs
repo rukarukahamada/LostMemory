@@ -44,14 +44,14 @@ public class Player_SP_Manager : MonoBehaviour
 
         // 変更数-スタミナ
         [SerializeField]
-        public float Num { get; private set; } = 500;
+        public float Num  = 500;
 
         //最大スタミナ
         public float limitNum = 500;
 
         //秒間に増やす数。
         [SerializeField]
-        public float increaseRate  = 1.3f;
+        public float increaseRate  = 50f;
         /// <summary>
         /// 変更数消費-スタミナ消費
         /// </summary>

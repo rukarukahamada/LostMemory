@@ -19,6 +19,8 @@ public class PlayerControler : MonoBehaviour
     [SerializeField] float stopRollSpeed = 5f;
     [SerializeField] float walkRollSpeed = 7f;
     [SerializeField] float dashRollSpeed = 10f;
+    
+   
     float duration;
     float rollCooldown = 0.5f;
     public bool isGround;
@@ -33,8 +35,8 @@ public class PlayerControler : MonoBehaviour
     
     private ExampleModel model;
 
-    [SerializeField, Header("SP")]
-    private float SP;
+    [Header("SP")]
+    public float SP;
 
     [SerializeField] private restArea restArea;
     public float movementThreshold = 0.01f; // ����ȉ��̑��x�́u�~�܂��Ă���v�ƌ��Ȃ�//
@@ -43,12 +45,15 @@ public class PlayerControler : MonoBehaviour
     public AudioClip select;
     AudioSource audioSource;
 
-    public Animator animator;
+    [SerializeField] private Animator animator;
 
-    //--------------------------
-   // public Animator animator;
-   // public bool airAttack;
-    
+    [SerializeField] private ParticleSystem healEffect;
+    [SerializeField] private float healDuration = 2f;
+    [SerializeField] private int maxHealCount = 3;
+    private int currentHealCount = 0;
+    private bool isHealing = false;
+    // public bool airAttack;
+
 
 
 
@@ -58,9 +63,11 @@ public class PlayerControler : MonoBehaviour
 
         audioSource = GetComponent<AudioSource>();
 
+        animator = GetComponent<Animator>();
+
         model = new ExampleModel(gameObject);
 
-        // animator = GetComponent<Animator>();
+        
 
     }
     private async Task startTime()
@@ -126,32 +133,37 @@ public class PlayerControler : MonoBehaviour
                     transform.localScale = new Vector3(-1, transform.localScale.y, transform.localScale.z); // ������
                 }
             }
-            
-            if (isMoving && isGround)
+
+            //アニメーション
+            animator.SetFloat("Speed", Mathf.Abs(rb.linearVelocity.x));
+            animator.SetBool("isGround", isGround);
+            //animator.SetBool("isMoving", isMoving);
+            animator.SetBool("isRolling", isRolling);
+
+            if (isMoving && isGround && !isRolling)
             {
-                Debug.Log("walking");
-                //animator.SetBool("isWalking", true);
+                animator.SetFloat("Speed", Mathf.Abs(rb.linearVelocity.x));
+                Debug.Log("Speed = " + animator.GetFloat("Speed"));
             }
             else
             {
-                //animator.SetBool("isWalking", false);
+                animator.SetFloat("Speed", 0f);
             }
 
-
-            // �W�����v����
+            // ジャンプ開始
             if (isGround && playerinput.actions["Jump"].WasPressedThisFrame() && model.Num >= 0)
             {
                 rb.AddForce(Vector3.up * Pjump, ForceMode.Impulse);
                 isGround = false;
                 model.Decrement(25);//
-                //animator.SetTrigger("Jump");
 
+                animator.SetTrigger("Jump");
             }
 
-            // ���[�����O
+            // ローリング
             if (isGround && playerinput.actions["Roll"].WasPressedThisFrame() && Time.time - lastRollTime > rollCooldown && model.Num >= 0)
             {
-                //animator.SetTrigger("Rolling");
+                animator.SetTrigger("Roll");
                 StartInvincibility(duration);
                 float direction = Mathf.Sign(transform.localScale.x);
                 StartCoroutine(PerformRoll(direction));
@@ -183,10 +195,20 @@ public class PlayerControler : MonoBehaviour
         }
 
         
+        if (isHealing)
+        {
+            rb.linearVelocity = Vector3.zero;
+            animator.SetFloat("Speed", 0);
+            return;
+        }
+        if (currentHealCount < maxHealCount && playerinput.actions["Heal"].WasPressedThisFrame())
+        {
 
+            StartCoroutine(HealRoutine());
+        }
 
         //animator.SetBool("Attack", airAttack);
-        
+
 
     }
 
@@ -238,6 +260,21 @@ public class PlayerControler : MonoBehaviour
 
         rb.MovePosition(new Vector3(targetPos.x, rb.position.y, rb.position.z));
         isRolling = false;
+    }
+
+    private IEnumerator HealRoutine()
+    {
+        isHealing = true;
+        currentHealCount++;
+
+        Debug.Log($"回復開始 {currentHealCount}/{maxHealCount} 回目");
+
+        if (healEffect != null) healEffect.Play();
+
+        rb.linearVelocity = Vector3.zero;
+        yield return new WaitForSeconds(healDuration);
+
+        isHealing = false;
     }
 
     private void OnCollisionEnter(Collision collision)
