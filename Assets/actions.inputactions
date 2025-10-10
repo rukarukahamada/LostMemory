@@ -72,7 +72,7 @@
                     "name": "Previous",
                     "type": "Button",
                     "id": "2776c80d-3c14-4091-8c56-d04ced07a2b0",
-                    "expectedControlType": "Button",
+                    "expectedControlType": "",
                     "processors": "",
                     "interactions": "",
                     "initialStateCheck": false
@@ -1312,6 +1312,17 @@
                 },
                 {
                     "name": "",
+                    "id": "9085ac49-096c-46e3-99a5-1b896837cd3c",
+                    "path": "<Keyboard>/w",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "Up",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
                     "id": "69c026fe-234f-483e-920b-3a9ba8a85cc8",
                     "path": "<Keyboard>/downArrow",
                     "interactions": "",
@@ -1336,6 +1347,17 @@
                     "name": "",
                     "id": "e5a843ba-9c24-4d20-95fe-4e8e47bdc86d",
                     "path": "<Gamepad>/leftStick/down",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "Down",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "567215f9-aa76-4750-8a3a-da62d6372b67",
+                    "path": "<Keyboard>/s",
                     "interactions": "",
                     "processors": "",
                     "groups": "",

@@ -83,20 +83,24 @@ public class menu_Manager : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        if (playerInput.currentActionMap.name!=("UI"))  return;
+        if (playerInput.currentActionMap.name != ("UI"))
+        {
+            menuScreen.SetActive(false);
+            return;
+        }
 
 
-        /*if (audioSource == null) { Debug.Log("オーディションなし"); }
+            /*if (audioSource == null) { Debug.Log("オーディションなし"); }
 
-        if (select == null) { Debug.Log("SEなし"); }*/
-        
-        menuScreen.SetActive(true);
+            if (select == null) { Debug.Log("SEなし"); }*/
+
+            menuScreen.SetActive(true);
 
         //if (restArea.RestCheack == false)
         //{
 
         //}
-        if (menuAction.WasPressedThisFrame())
+        if (menuAction.WasPressedThisFrame()) 
         {
             /*isMenuActive = !isMenuActive;
             menuScreen.SetActive(isMenuActive);
@@ -110,12 +114,12 @@ public class menu_Manager : MonoBehaviour
 
             cancelSE();
 
-            menuScreen.SetActive(false);
             gearMenu.SetActive(false);
             inventoryMenu.SetActive(false);
             returnMenu.SetActive(false);
             optionMenu.SetActive(false);
-            playerInput.SwitchCurrentActionMap("UI");
+            menuScreen.SetActive(false);
+            playerInput.SwitchCurrentActionMap("Player");
             Debug.Log("アクションマップを 'Player' に切り替えました。");
 
 
@@ -123,22 +127,39 @@ public class menu_Manager : MonoBehaviour
             menuCount = 0;
         }
 
-        if (backAction.WasPressedThisFrame()&&isSelectActive==false)
+        if (isSelectActive)
         {
+            if (backAction.WasPressedThisFrame())
+            {
+                cancelSE();
+                optionMenu.SetActive(false);
+                returnMenu.SetActive(false);
+                inventoryMenu.SetActive(false);
+                gearMenu.SetActive(false);
+                isSelectActive = false;
+            }
+        }
+        else
+        {
+            if (backAction.WasPressedThisFrame())
+            {
 
-            cancelSE();
-            
-            menuScreen.SetActive(false);
-            gearMenu.SetActive(false);
-            inventoryMenu.SetActive(false);
-            returnMenu.SetActive(false);
-            optionMenu.SetActive(false);
-            menuCount = 0;/*
-            playerInput.SwitchCurrentActionMap("Player");
+                cancelSE();
+
+                gearMenu.SetActive(false);
+                inventoryMenu.SetActive(false);
+                returnMenu.SetActive(false);
+                optionMenu.SetActive(false);
+                menuScreen.SetActive(false);
+                menuCount = 0;
+                playerInput.SwitchCurrentActionMap("Player");/*
             Debug.Log("アクションマップを 'Player' に切り替えました。");
             Debug.Log("MENU:false");*/
-            
+
+            }
         }
+
+
 
         if (rightAction.WasPressedThisFrame())
         {
@@ -170,14 +191,13 @@ public class menu_Manager : MonoBehaviour
                     returnMenu.SetActive(false);
                     optionMenu.SetActive(false);
                     isSelectActive = true;
-                }
+                }/*
                 if (backAction.WasPressedThisFrame())
                 {
-                    playerInput.SwitchCurrentActionMap("Players");
                     cancelSE();
                     gearMenu.SetActive(false);
                     isSelectActive=false;
-                }
+                }*/
                 break;
             case 1:
                 menuSelect.transform.localPosition = inventory.transform.localPosition;
@@ -190,13 +210,13 @@ public class menu_Manager : MonoBehaviour
                     optionMenu.SetActive(false);
                     isSelectActive = true;
 
-                }
+                }/*
                 if (backAction.WasPressedThisFrame())
                 {
                     cancelSE();
                     inventoryMenu.SetActive(false);
                     isSelectActive = false;
-                }
+                }*/
                 break;
             case 2:
                 menuSelect.transform.localPosition = Return.transform.localPosition;
@@ -210,13 +230,13 @@ public class menu_Manager : MonoBehaviour
                     inventoryMenu.SetActive(false);
                     optionMenu.SetActive(false);
                     isSelectActive = true;
-                }
+                }/*
                 if (backAction.WasPressedThisFrame())
                 {
                     cancelSE();
                     returnMenu .SetActive(false);
                     isSelectActive = false;
-                }
+                }*/
                 break;
             case 3:
                 menuSelect.transform.localPosition = option.transform.localPosition;
@@ -230,19 +250,18 @@ public class menu_Manager : MonoBehaviour
                     isSelectActive = true;
 
                     SceneManager.LoadScene("title");
-                }
+                }/*
                 if (backAction.WasPressedThisFrame())
                 {
                     cancelSE();
                     optionMenu.SetActive(false);
                     isSelectActive = false;
-                }
+                }*/
                 break;
             default:
+
                 break;
         }
-        
-
     }
 
     void changeSE()
