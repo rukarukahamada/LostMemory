@@ -19,6 +19,8 @@ public class PlayerControler : MonoBehaviour
     [SerializeField] float stopRollSpeed = 5f;
     [SerializeField] float walkRollSpeed = 7f;
     [SerializeField] float dashRollSpeed = 10f;
+    
+   
     float duration;
     float rollCooldown = 0.5f;
     public bool isGround;
@@ -45,9 +47,13 @@ public class PlayerControler : MonoBehaviour
 
     [SerializeField] private Animator animator;
 
-    
-   // public bool airAttack;
-    
+    [SerializeField] private ParticleSystem healEffect;
+    [SerializeField] private float healDuration = 2f;
+    [SerializeField] private int maxHealCount = 3;
+    private int currentHealCount = 0;
+    private bool isHealing = false;
+    // public bool airAttack;
+
 
 
 
@@ -131,7 +137,7 @@ public class PlayerControler : MonoBehaviour
             //アニメーション
             animator.SetFloat("Speed", Mathf.Abs(rb.linearVelocity.x));
             animator.SetBool("isGround", isGround);
-            animator.SetBool("isMoving", isMoving);
+            //animator.SetBool("isMoving", isMoving);
             animator.SetBool("isRolling", isRolling);
 
             if (isMoving && isGround && !isRolling)
@@ -189,10 +195,20 @@ public class PlayerControler : MonoBehaviour
         }
 
         
+        if (isHealing)
+        {
+            rb.linearVelocity = Vector3.zero;
+            animator.SetFloat("Speed", 0);
+            return;
+        }
+        if (currentHealCount < maxHealCount && playerinput.actions["Heal"].WasPressedThisFrame())
+        {
 
+            StartCoroutine(HealRoutine());
+        }
 
         //animator.SetBool("Attack", airAttack);
-        
+
 
     }
 
@@ -244,6 +260,21 @@ public class PlayerControler : MonoBehaviour
 
         rb.MovePosition(new Vector3(targetPos.x, rb.position.y, rb.position.z));
         isRolling = false;
+    }
+
+    private IEnumerator HealRoutine()
+    {
+        isHealing = true;
+        currentHealCount++;
+
+        Debug.Log($"回復開始 {currentHealCount}/{maxHealCount} 回目");
+
+        if (healEffect != null) healEffect.Play();
+
+        rb.linearVelocity = Vector3.zero;
+        yield return new WaitForSeconds(healDuration);
+
+        isHealing = false;
     }
 
     private void OnCollisionEnter(Collision collision)
