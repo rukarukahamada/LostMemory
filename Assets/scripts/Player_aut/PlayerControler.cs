@@ -43,10 +43,9 @@ public class PlayerControler : MonoBehaviour
     public AudioClip select;
     AudioSource audioSource;
 
-    public Animator animator;
+    [SerializeField] private Animator animator;
 
-    //--------------------------
-   // public Animator animator;
+    
    // public bool airAttack;
     
 
@@ -58,9 +57,11 @@ public class PlayerControler : MonoBehaviour
 
         audioSource = GetComponent<AudioSource>();
 
+        animator = GetComponent<Animator>();
+
         model = new ExampleModel(gameObject);
 
-        // animator = GetComponent<Animator>();
+        
 
     }
     private async Task startTime()
@@ -126,32 +127,37 @@ public class PlayerControler : MonoBehaviour
                     transform.localScale = new Vector3(-1, transform.localScale.y, transform.localScale.z); // ������
                 }
             }
-            
-            if (isMoving && isGround)
+
+            //アニメーション
+            animator.SetFloat("Speed", Mathf.Abs(rb.linearVelocity.x));
+            animator.SetBool("isGround", isGround);
+            animator.SetBool("isMoving", isMoving);
+            animator.SetBool("isRolling", isRolling);
+
+            if (isMoving && isGround && !isRolling)
             {
-                Debug.Log("walking");
-                //animator.SetBool("isWalking", true);
+                animator.SetFloat("Speed", Mathf.Abs(rb.linearVelocity.x));
+                Debug.Log("Speed = " + animator.GetFloat("Speed"));
             }
             else
             {
-                //animator.SetBool("isWalking", false);
+                animator.SetFloat("Speed", 0f);
             }
 
-
-            // �W�����v����
+            // ジャンプ開始
             if (isGround && playerinput.actions["Jump"].WasPressedThisFrame() && model.Num >= 0)
             {
                 rb.AddForce(Vector3.up * Pjump, ForceMode.Impulse);
                 isGround = false;
                 model.Decrement(25);//
-                //animator.SetTrigger("Jump");
 
+                animator.SetTrigger("Jump");
             }
 
-            // ���[�����O
+            // ローリング
             if (isGround && playerinput.actions["Roll"].WasPressedThisFrame() && Time.time - lastRollTime > rollCooldown && model.Num >= 0)
             {
-                //animator.SetTrigger("Rolling");
+                animator.SetTrigger("Roll");
                 StartInvincibility(duration);
                 float direction = Mathf.Sign(transform.localScale.x);
                 StartCoroutine(PerformRoll(direction));
