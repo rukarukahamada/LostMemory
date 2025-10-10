@@ -1,27 +1,30 @@
-using UnityEngine;
+ï»¿using UnityEngine;
 
 public class Enemy : MonoBehaviour
 {
-    [SerializeField,Header("‹–ì")] float angle = 45f;
+    [SerializeField,Header("è¦–é‡")] float angle = 45f;
     [SerializeField] float maxDi = 5f;
-    [SerializeField,Header("‹ŠE‚©‚çŠO‚ê‚½‚Ì’ÇÕŠÔ")] float lockOn = 5f;
-    [SerializeField,Header("U‚èŒü‚«ŠÔ")] float rortetTime;
-    [SerializeField,Header("ˆÚ“®‘¬“x")] float moveSpee;
+    [SerializeField,Header("è¦–ç•Œã‹ã‚‰å¤–ã‚ŒãŸæ™‚ã®è¿½è·¡æ™‚é–“")] float lockOn = 5f;
+    [SerializeField,Header("æŒ¯ã‚Šå‘ãæ™‚é–“")] float rortetTime;
+    [SerializeField,Header("ç§»å‹•é€Ÿåº¦")] float moveSpee;
     [SerializeField,Header("HP")] public float hp;
-    [SerializeField, Header("Å‘åHP")] public float MAXhp;
-    [SerializeField,Header("UŒ‚—Í")]public int damage;
-    [SerializeField,Header("UŒ‚”»’è”ÍˆÍ")] float distance;
-    [SerializeField, Header("UŒ‚—\ŠÔ")] float atk_delay;
-    [SerializeField,Header("UŒ‚‚Å‚«‚È‚¢ŠÔ")] float attackCT;
-    [SerializeField, Header("UŒ‚ƒGƒŠƒA‚ªÁ‚¦‚éŠÔ")] public float areaTimer;
-    [SerializeField, Header("œpœj‚·‚é‚©")] bool wandering;
-    [SerializeField, Header("œpœj‚·‚é‹——£")] int wanArea;
+    [SerializeField, Header("æœ€å¤§HP")] public float MAXhp;
+    [SerializeField,Header("æ”»æ’ƒåŠ›")]public int damage;
+    [SerializeField,Header("æ”»æ’ƒåˆ¤å®šç¯„å›²")] float distance;
+    [SerializeField, Header("æ”»æ’ƒäºˆå‘Šæ™‚é–“")] float atk_delay;
+    [SerializeField,Header("æ”»æ’ƒã§ããªã„æ™‚é–“")] float attackCT;
+    [SerializeField, Header("æ”»æ’ƒã‚¨ãƒªã‚¢ãŒæ¶ˆãˆã‚‹æ™‚é–“")] public float areaTimer;
+    [SerializeField, Header("å¾˜å¾Šã™ã‚‹ã‹")] bool wandering;
+    [SerializeField, Header("å¾˜å¾Šã™ã‚‹è·é›¢")] int wanArea;
 
-    //õ“GŒn
+    [Header("animator")]
+    [SerializeField] private Animator n_Animator;
+
+    //ç´¢æ•µç³»
     bool serch, hunt;
     float loseSerchTime = 0;
 
-    //UŒ‚Œn
+    //æ”»æ’ƒç³»
     [HideInInspector] public bool attack = false;
     [HideInInspector] public GameObject targetObj;
     float rortTimer;
@@ -31,7 +34,7 @@ public class Enemy : MonoBehaviour
     float atk_timer;
     [SerializeField] GameObject effect;
 
-    //œpœjŒn
+    //å¾˜å¾Šç³»
     Vector3 setPos;
     float wanTime;
     int wanMode;
@@ -41,14 +44,14 @@ public class Enemy : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        //ƒXƒ|[ƒ“ƒ|ƒCƒ“ƒg‚ğoŒ»‚³‚¹‚éˆ—
+        //ã‚¹ãƒãƒ¼ãƒ³ãƒã‚¤ãƒ³ãƒˆã‚’å‡ºç¾ã•ã›ã‚‹å‡¦ç†
         //GameObject spown = (GameObject)Resources.Load("SpownPosition");
         //GameObject instance = Instantiate(spown, transform.position, Quaternion.identity);
         //SpownPos sp = instance.GetComponent<SpownPos>();
         //sp.spownTarget = gameObject;
         //sp.enemyName = gameObject.name;
 
-        //UŒ‚Œn
+        //æ”»æ’ƒç³»
         ct = attackCT;
         attackArea = transform.Find("AttackArea").gameObject;
         attackArea.SetActive(false);
@@ -58,7 +61,7 @@ public class Enemy : MonoBehaviour
         mark.SetActive(false);
         atk_timer = atk_delay;
         
-        //œpœjŒn
+        //å¾˜å¾Šç³»
         setPos = transform.position;
         wanMode = 1;
     }
@@ -66,57 +69,57 @@ public class Enemy : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        if (hp > 0) //HP‚Ìc—Ê
+        if (hp > 0) //HPã®æ®‹é‡
         {
-            if (hunt && !serch) //ƒvƒŒƒCƒ„[‚ğŒ©¸‚Á‚½
+            if (hunt && !serch) //ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼ã‚’è¦‹å¤±ã£ãŸæ™‚
             {
-                loseSerchTime += Time.deltaTime; //Œ©¸‚Á‚½ŠÔ‚ğŒv‘ª
-                if (loseSerchTime > lockOn) //ˆê’èŠÔŒo‰ß
+                loseSerchTime += Time.deltaTime; //è¦‹å¤±ã£ãŸæ™‚é–“ã‚’è¨ˆæ¸¬
+                if (loseSerchTime > lockOn) //ä¸€å®šæ™‚é–“çµŒé
                 {
-                    loseSerchTime = 0; //’ÇÕ‚ğ‚â‚ß‚é
+                    loseSerchTime = 0; //è¿½è·¡ã‚’ã‚„ã‚ã‚‹
                     targetObj = null;
                     hunt = false;
                 }
             }
-            if (hunt) //ƒvƒŒƒCƒ„[‚ğ’ÇÕ
+            if (hunt) //ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼ã‚’è¿½è·¡
             {
-                var tarPos = targetObj.transform.position; //ƒvƒŒƒCƒ„[‚ÌˆÊ’u‚ğ‹L‰¯AXV
-                tarPos.y = transform.position.y; //©g‚Ì‚‚³‚ğŒÅ’è 
+                var tarPos = targetObj.transform.position; //ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼ã®ä½ç½®ã‚’è¨˜æ†¶ã€æ›´æ–°
+                tarPos.y = transform.position.y; //è‡ªèº«ã®é«˜ã•ã‚’å›ºå®š 
                 wanTime = 0;
-                ct += Time.deltaTime; //UŒ‚‚µ‚Ä‚©‚ç‚ÌŠÔ‚ğ‹L‰¯
+                ct += Time.deltaTime; //æ”»æ’ƒã—ã¦ã‹ã‚‰ã®æ™‚é–“ã‚’è¨˜æ†¶
 
-                if (Vector3.Dot((tarPos - transform.position).normalized, transform.forward) < 0) //ƒvƒŒƒCƒ„[‚ªŒã‚ë‚É‰ñ‚Á‚½
+                if (Vector3.Dot((tarPos - transform.position).normalized, transform.forward) < 0) //ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼ãŒå¾Œã‚ã«å›ã£ãŸæ™‚
                 {
                     rortTimer += Time.deltaTime;
                     if (rortTimer > rortetTime)
                     {
-                        transform.Rotate(new Vector3(0, 180, 0)); //U‚èŒü‚«ˆ—
+                        transform.Rotate(new Vector3(0, 180, 0)); //æŒ¯ã‚Šå‘ãå‡¦ç†
                         rortTimer = 0;
                         effect.transform.localPosition = new Vector3(effect.transform.localPosition.x * -1, effect.transform.localPosition.y, effect.transform.localPosition.z );
                     }
                 }
-                else if (Vector3.Distance(tarPos, transform.position) < distance / 2 && ct > attackCT)  //ƒvƒŒƒCƒ„[‚ªUŒ‚”ÍˆÍ‚ÉN“ü‚Ä‘O‰ñ‚ÌUŒ‚‚©‚ç‚µ‚Î‚ç‚­Œo‰ß
+                else if (Vector3.Distance(tarPos, transform.position) < distance / 2 && ct > attackCT)  //ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼ãŒæ”»æ’ƒç¯„å›²ã«ä¾µå…¥ã¦å‰å›ã®æ”»æ’ƒã‹ã‚‰ã—ã°ã‚‰ãçµŒé
                 {
-                    mark.SetActive(true); //ƒ}[ƒNuIv‚ğo‚·
+                    mark.SetActive(true); //ãƒãƒ¼ã‚¯ã€Œï¼ã€ã‚’å‡ºã™
                     effect.SetActive(false);
                     attack = true;
                 }
-                else //ƒvƒŒƒCƒ„[‚ÌˆÊ’u‚ÉˆÚ“®
+                else //ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼ã®ä½ç½®ã«ç§»å‹•
                 {
                     transform.position = Vector3.MoveTowards(transform.position, tarPos, moveSpee * Time.deltaTime); 
                 }
             }
-            else //ƒvƒŒƒCƒ„[‚ğ’ÇÕ‚µ‚Ä‚¢‚È‚¢
+            else //ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼ã‚’è¿½è·¡ã—ã¦ã„ãªã„æ™‚
             {
                 var wanPos = setPos;
-                if (wandering) //œpœjƒ‚[ƒh‚ªON
+                if (wandering) //å¾˜å¾Šãƒ¢ãƒ¼ãƒ‰ãŒON
                 {
                     wanTime += Time.deltaTime;
-                    if (wanTime > 2) //–Ú“I’n‚É“’…‚©‚ç“®‚­‚Ü‚Å
+                    if (wanTime > 2) //ç›®çš„åœ°ã«åˆ°ç€ã‹ã‚‰å‹•ãã¾ã§
                     {
-                        switch (wanMode) //œpœjè‡ 1 2 1 0 1 ...
+                        switch (wanMode) //å¾˜å¾Šæ‰‹é † 1 2 1 0 1 ...
                         {
-                            case 0: //‰Šú’n‚æ‚è¶‘¤
+                            case 0: //åˆæœŸåœ°ã‚ˆã‚Šå·¦å´
                                 wanPos.x = setPos.x - wanArea;
                                 transform.position = Vector3.MoveTowards(transform.position, wanPos, moveSpee / 3 * Time.deltaTime);
                                 if (transform.position.x - wanPos.x < 0.5f && transform.position.x - wanPos.x > -0.5f)
@@ -125,7 +128,7 @@ public class Enemy : MonoBehaviour
                                     wandir = true;
                                 }
                                 break;
-                            case 1: //‰Šú’n“_
+                            case 1: //åˆæœŸåœ°ç‚¹
                                 wanPos.x = setPos.x;
                                 transform.position = Vector3.MoveTowards(transform.position, wanPos, moveSpee / 3 * Time.deltaTime);
                                 if (transform.position.x - wanPos.x < 0.5f && transform.position.x - wanPos.x > -0.5f)
@@ -133,54 +136,56 @@ public class Enemy : MonoBehaviour
                                     if (wandir)
                                     {
                                         wanMode = 2;
-                                        wanTime = 0; //–Ú“I’n‚É“’…
+                                        wanTime = 0; //ç›®çš„åœ°ã«åˆ°ç€
                                     }
                                     else
                                     {
                                         wanMode = 0;
-                                        wanTime = 0; //–Ú“I’n‚É“’…
+                                        wanTime = 0; //ç›®çš„åœ°ã«åˆ°ç€
                                     }
                                 }
                                 break;
-                            case 2: //‰Šú’n‚æ‚è‰E‘¤
+                            case 2: //åˆæœŸåœ°ã‚ˆã‚Šå³å´
                                 wanPos.x = setPos.x + wanArea;
                                 transform.position = Vector3.MoveTowards(transform.position, wanPos, moveSpee / 3 * Time.deltaTime);
                                 if (transform.position.x - wanPos.x < 0.5f && transform.position.x - wanPos.x > -0.5f)
                                 {
                                     wanMode = 1;
-                                    wanTime = 0; //–Ú“I’n‚É“’…
+                                    wanTime = 0; //ç›®çš„åœ°ã«åˆ°ç€
                                     wandir = false;
                                 }
                                 break;
                         }
                     }
-                    if (Vector3.Dot((wanPos - transform.position).normalized, transform.forward) < 0) //Ÿ‚Ì–Ú“I’n‚ğŒü‚­
+                    if (Vector3.Dot((wanPos - transform.position).normalized, transform.forward) < 0) //æ¬¡ã®ç›®çš„åœ°ã‚’å‘ã
                     {
-                            transform.Rotate(new Vector3(0, 180, 0)); //U‚èŒü‚«ˆ—
+                            transform.Rotate(new Vector3(0, 180, 0)); //æŒ¯ã‚Šå‘ãå‡¦ç†
                     }
                 }
             }
-            if (attack) //UŒ‚ƒ‚[ƒhˆÚs
+            if (attack) //æ”»æ’ƒãƒ¢ãƒ¼ãƒ‰ç§»è¡Œ
             {
                 atk_timer -= Time.deltaTime;
-                if (atk_timer <= 0) //UŒ‚Às
+                if (atk_timer <= 0) //æ”»æ’ƒå®Ÿè¡Œ
                 {
+                    n_Animator.SetTrigger("Attack");
                     ct = 0;
                     mark.SetActive(false);
                     atk_timer = atk_delay;
-                    attackArea.SetActive(true); //UŒ‚”»’è‚Ì—L‚éƒGƒŠƒA‚ğoŒ»
+                    attackArea.SetActive(true); //æ”»æ’ƒåˆ¤å®šã®æœ‰ã‚‹ã‚¨ãƒªã‚¢ã‚’å‡ºç¾
                     effect.SetActive(true);
                 }
             }
         }
-        else //©g‚ª€–S‚µ‚½
+        else //è‡ªèº«ãŒæ­»äº¡ã—ãŸæ™‚
         {
             hp = 0;
+            n_Animator.SetBool("Death",true);
             Debug.Log("death");
         }
     }
 
-    public void Serch() //ƒvƒŒƒCƒ„[‚ÌˆÊ’u‚ğo—Í
+    public void Serch() //ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼ã®ä½ç½®ã‚’å‡ºåŠ›
     {
         var selfPos = transform.position;
         var target = targetObj.transform.position;
