@@ -16,7 +16,7 @@ public class menu_Manager : MonoBehaviour
     private GameObject gearMenu;
     [SerializeField, Header("menu_Inventory‚ð“ü‚ê‚é")]
     private GameObject inventoryMenu;
-    [SerializeField, Header("menu_Return‚ð“ü‚ê‚é")]
+    [SerializeField, Header("RestWindow‚ð“ü‚ê‚é")]
     private GameObject returnMenu;
     [SerializeField, Header("menu_Option‚ð“ü‚ê‚é")]
     private GameObject optionMenu;
@@ -54,7 +54,21 @@ public class menu_Manager : MonoBehaviour
     AudioSource audioSource;
 
 
+    private void Awake()
+    {
+        menuScreen = GameObject.Find("menuScreen");
+        menuSelect = GameObject.Find("menuSelect");
+        gearMenu = GameObject.Find("menu_Gear");
+        inventoryMenu = GameObject.Find("menu_Inventory");
+        returnMenu = GameObject.Find("RestWindow");
+        optionMenu = GameObject.Find("menu_Option");
+        gear = GameObject.Find("Gear");
+        inventory = GameObject.Find("Inventory");
+        Return = GameObject.Find("Return");
+        option = GameObject.Find("Option");
 
+
+    }
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()

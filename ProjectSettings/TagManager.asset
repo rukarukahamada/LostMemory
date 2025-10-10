@@ -9,6 +9,9 @@ TagManager:
   - Ground
   - RestArea
   - Inventory
+  - AnchorR
+  - AnchorL
+  - CameraPoint
   layers:
   - Default
   - TransparentFX
