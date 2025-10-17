@@ -3,8 +3,8 @@ using UnityEngine;
 
 public class W_GetStatusData : MonoBehaviour
 {
-    [SerializeField] int main = 0;
-    [SerializeField] int sub = 1;
+    [SerializeField] public int main = 0;
+    [SerializeField] public int sub = 1;
     int backMain;
     int backSub;
     [SerializeField] W_StatusDataStore data;
@@ -17,17 +17,19 @@ public class W_GetStatusData : MonoBehaviour
         main = backMain = 1;
         sub = backSub = 2;
 
-        weaponData[0] = data.FindWithID(main);
-        weaponData[1] = data.FindWithID(sub);
-
         SetData(0);
         SetData(1);
 
         weaponLife.GetWeapon();
     }
 
-    void SetData(int i)
+    public void SetData(int i)
     {
+        if (i == 0)
+            weaponData[0] = data.FindWithID(main);
+        else
+            weaponData[1] = data.FindWithID(sub);
+
         weaponLife.weaponName[i] = weaponData[i].Name;
         weaponLife.damage[i] = weaponData[i].addDamage;
         weaponLife.weaponLife[i] = weaponData[i].maxEndurance;

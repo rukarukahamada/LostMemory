@@ -15,6 +15,7 @@ GameObject:
   - component: {fileID: 7446050759655537155}
   - component: {fileID: 5289449749696949565}
   - component: {fileID: 114010438657614448}
+  - component: {fileID: -5184900651294206972}
   m_Layer: 8
   m_Name: Enemy_Sol
   m_TagString: Enemy
@@ -91,8 +92,8 @@ MonoBehaviour:
   enemy_HP: {fileID: 0}
   Main_enemy_HP: {fileID: 0}
   Enemy_HP: {fileID: 775737572140192307, guid: 0b0a0d555ad442347a89c88559a0350d, type: 3}
-  MainEnemyHP_Prefab: {fileID: 0}
-  EnemyHP_Prefab: {fileID: 0}
+  MainEnemyHP_Prefab: {fileID: 6040300734414386350, guid: f33d15befa7d3f14eb18eadec7420e1b, type: 3}
+  EnemyHP_Prefab: {fileID: 7718946237028423204, guid: f4889740e92804a4d9d029240e756ce8, type: 3}
   hpBarAnchor: {fileID: 4432034810043440328}
 --- !u!33 &434716298758643924
 MeshFilter:
@@ -195,6 +196,19 @@ Rigidbody:
   m_Interpolate: 0
   m_Constraints: 112
   m_CollisionDetection: 0
+--- !u!114 &-5184900651294206972
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2998631368552947229}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 37b89d9853c620b48a7bc16094e25068, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  ct: 0
 --- !u!1 &4668084566606703785
 GameObject:
   m_ObjectHideFlags: 0
