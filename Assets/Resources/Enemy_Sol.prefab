@@ -15,7 +15,7 @@ GameObject:
   - component: {fileID: 7446050759655537155}
   - component: {fileID: 5289449749696949565}
   - component: {fileID: 114010438657614448}
-  m_Layer: 8
+  m_Layer: 7
   m_Name: Enemy_Sol
   m_TagString: Enemy
   m_Icon: {fileID: 0}
@@ -94,6 +94,7 @@ MonoBehaviour:
   MainEnemyHP_Prefab: {fileID: 0}
   EnemyHP_Prefab: {fileID: 0}
   hpBarAnchor: {fileID: 4432034810043440328}
+  enemy: {fileID: 0}
 --- !u!33 &434716298758643924
 MeshFilter:
   m_ObjectHideFlags: 0
@@ -435,7 +436,7 @@ BoxCollider:
   m_LayerOverridePriority: 0
   m_IsTrigger: 0
   m_ProvidesContacts: 0
-  m_Enabled: 1
+  m_Enabled: 0
   serializedVersion: 3
   m_Size: {x: 1, y: 1, z: 1}
   m_Center: {x: 0, y: 0, z: 0}
@@ -483,7 +484,7 @@ GameObject:
   - component: {fileID: 412602905766883886}
   - component: {fileID: 5207271097332793539}
   - component: {fileID: 1062230221439097145}
-  m_Layer: 11
+  m_Layer: 8
   m_Name: AttackArea
   m_TagString: Untagged
   m_Icon: {fileID: 0}
