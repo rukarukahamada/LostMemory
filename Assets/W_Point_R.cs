@@ -11,6 +11,12 @@ public class W_Point_R : MonoBehaviour
     Rigidbody rb;
 
     [SerializeField]
+    private Enemy_HP_Manager Enemy_hp_Manager;
+
+    [SerializeField]
+    private restArea restarea;
+
+    [SerializeField]
     private GameObject player;
 
     [SerializeField]
@@ -87,6 +93,22 @@ public class W_Point_R : MonoBehaviour
     public IEnumerator TeleportAndFade(Vector3 targetPlayerPos, Vector3 targetCameraPos)
     {
         // プレイヤーの入力を無効化しているのはOnTriggerEnter直後
+
+        GameObject[] enemy = GameObject.FindGameObjectsWithTag("Enemy");
+        foreach (GameObject obj in enemy)
+        {
+            Enemy_hp_Manager = obj.GetComponent<Enemy_HP_Manager>();
+            Enemy_hp_Manager.HPdestroy();
+            Destroy(obj);
+        }
+
+        restarea = player.GetComponent<restArea>();
+
+        for (int i = 0; i < restarea.SpawnList.Count; i++)
+        {
+            GameObject spawn = (GameObject)Resources.Load("Enemy_Sol");
+            GameObject enem = Instantiate(spawn, restarea.SpawnList[i].position, Quaternion.Euler(0, 90, 0));
+        }
 
         // 1. フェードアウト
         yield return StartCoroutine(FadeOut());
