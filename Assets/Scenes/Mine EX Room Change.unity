@@ -4279,9 +4279,21 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 1975550361}
     - target: {fileID: 5129340839975783202, guid: a0497cebe3ee5c046a9eda7d89025ae0, type: 3}
+      propertyPath: fadespeed
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 5129340839975783202, guid: a0497cebe3ee5c046a9eda7d89025ae0, type: 3}
+      propertyPath: playerInput
+      value: 
+      objectReference: {fileID: 1144113483}
+    - target: {fileID: 5129340839975783202, guid: a0497cebe3ee5c046a9eda7d89025ae0, type: 3}
       propertyPath: closeAnchorR
       value: 
       objectReference: {fileID: 0}
+    - target: {fileID: 5129340839975783202, guid: a0497cebe3ee5c046a9eda7d89025ae0, type: 3}
+      propertyPath: inputActionAsset
+      value: 
+      objectReference: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
     - target: {fileID: 8369602571899299425, guid: a0497cebe3ee5c046a9eda7d89025ae0, type: 3}
       propertyPath: m_Name
       value: Warp_Point_R
@@ -4355,6 +4367,18 @@ PrefabInstance:
       propertyPath: FadeImage
       value: 
       objectReference: {fileID: 1975550361}
+    - target: {fileID: 9106689598814226801, guid: 65626806077d36142ab4e470cf1abe9e, type: 3}
+      propertyPath: fadespeed
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 9106689598814226801, guid: 65626806077d36142ab4e470cf1abe9e, type: 3}
+      propertyPath: playerInput
+      value: 
+      objectReference: {fileID: 1144113483}
+    - target: {fileID: 9106689598814226801, guid: 65626806077d36142ab4e470cf1abe9e, type: 3}
+      propertyPath: inputActionAsset
+      value: 
+      objectReference: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []

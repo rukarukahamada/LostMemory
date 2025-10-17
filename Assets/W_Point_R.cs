@@ -2,6 +2,7 @@ using System.Collections;
 using System.Threading.Tasks;
 using Unity.VisualScripting;
 using UnityEngine;
+using UnityEngine.InputSystem;
 using UnityEngine.Rendering.Universal;
 using UnityEngine.UI;
 
@@ -25,15 +26,29 @@ public class W_Point_R : MonoBehaviour
 
     public GameObject closeCameraPoint = null;
 
-    public float fadespeed = 8.0f;
+    public float fadespeed = 0.5f;
 
-    
 
+    [SerializeField]
+    private PlayerInput playerInput;
+
+    private void Awake()
+    {
+        player = GameObject.FindWithTag("Player");
+        mCamera = GameObject.FindWithTag("MainCamera");
+
+        GameObject imageObject = GameObject.Find("FadeInOut");
+
+        FadeImage = imageObject.GetComponent<Image>();
+
+        playerInput=GetComponent<PlayerInput>();
+    }
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
         rb = GetComponent<Rigidbody>();
 
+        
     }
 
     // Update is called once per frame
@@ -46,11 +61,50 @@ public class W_Point_R : MonoBehaviour
     {
         if (other.CompareTag("Player"))
         {
-            player.transform.position = closeL.transform.position;
-            StartCoroutine(FadeOut());
-            mCamera.transform.position = closeCameraPoint.transform.position;
-            StartCoroutine(FadeIn());
-            
+            //player.transform.position = closeL.transform.position;
+            //StartCoroutine(FadeOut());
+            //Vector3 newPosition = mCamera.transform.position;
+            //newPosition.x = closeCameraPoint.transform.position.x;
+            //newPosition.y = closeCameraPoint.transform.position.y;
+            //mCamera.transform.position = newPosition;
+            //StartCoroutine(FadeIn());
+
+
+            if (playerInput != null)
+            {
+                playerInput.DeactivateInput();
+            }
+
+            // プレイヤーとカメラの瞬間移動処理をFadeOutの完了を待つように変更（推奨）
+            // または、FadeOutのコルーチン内の一番暗い部分に移動させる
+
+            // 修正されたFadeInOutのコルーチンを順番に実行
+            StartCoroutine(TeleportAndFade(closeL.transform.position, closeCameraPoint.transform.position));
+        }
+    }
+
+
+    public IEnumerator TeleportAndFade(Vector3 targetPlayerPos, Vector3 targetCameraPos)
+    {
+        // プレイヤーの入力を無効化しているのはOnTriggerEnter直後
+
+        // 1. フェードアウト
+        yield return StartCoroutine(FadeOut());
+
+        // 2. 画面が完全に暗くなっている間にテレポート
+        player.transform.position = targetPlayerPos;
+        Vector3 newPosition = mCamera.transform.position;
+        newPosition.x = targetCameraPos.x;
+        newPosition.y = targetCameraPos.y;
+        mCamera.transform.position = newPosition;
+
+        // 3. フェードイン
+        yield return StartCoroutine(FadeIn());
+
+        // 4. フェードインが完了した後でプレイヤーの入力を有効化
+        if (playerInput != null)
+        {
+            playerInput.ActivateInput();
         }
     }
     public IEnumerator FadeOut() 
@@ -66,6 +120,8 @@ public class W_Point_R : MonoBehaviour
         }
         color.a = 1f; 
         FadeImage.color = color;
+
+
         
     }
     public IEnumerator FadeIn() 
@@ -81,6 +137,8 @@ public class W_Point_R : MonoBehaviour
         }
         color.a = 0f; 
         FadeImage.color = color;
+
+        
     }
 
     private GameObject FindRAnchor()
@@ -106,6 +164,7 @@ public class W_Point_R : MonoBehaviour
                     closeL = anchorL;
                 }
             }
+
         }
 
         return closeL;

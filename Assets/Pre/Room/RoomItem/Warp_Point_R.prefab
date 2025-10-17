@@ -121,5 +121,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e1ef7e0be5fc3514da71296f95cbbe99, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  closeAnchorR: {fileID: 0}
   player: {fileID: 0}
+  mCamera: {fileID: 0}
+  FadeImage: {fileID: 0}
+  closeAnchorR: {fileID: 0}
+  closeCameraPoint: {fileID: 0}
+  fadespeed: 0.5
+  playerInput: {fileID: 1195971824065897147, guid: 6f1f68b575dd2d84e89d6ad5c0b4b95a, type: 3}
