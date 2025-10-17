@@ -12,7 +12,8 @@ public class Inventory : MonoBehaviour
     int itemListNo = 0;
     PlayerInput input;
 
-    [SerializeField] TextMeshProUGUI text;
+    [SerializeField] Text itemName;
+    [SerializeField] Text itemData;
     InputActionMap UIMap;
 
     [SerializeField] ScrollRect scrollRect;
@@ -20,7 +21,7 @@ public class Inventory : MonoBehaviour
     [SerializeField] RectTransform viewRect;
     [SerializeField] RectTransform nodeRect;
     float scroll;
-    [SerializeField] int mieteru = 13;
+    [SerializeField] int mieteru = 10;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -36,6 +37,7 @@ public class Inventory : MonoBehaviour
     }
     private void OnEnable()
     {
+        Debug.Log("Ç®ÇŒÇ©Ç≥ÇÒ");
         InList = new GameObject[transform.childCount];
         for (int i = 0; i < InList.Length; i++)
             InList[i] = transform.GetChild(i).gameObject;
@@ -48,16 +50,24 @@ public class Inventory : MonoBehaviour
             Image image = InList[itemListNo].GetComponent<Image>();
             image.color = new Color(0.4f, 0.4f, 0.4f, 0.78f);
 
-            ItemDetail detail = InList[itemListNo].GetComponent<ItemDetail>();
-            text.text = detail.ItemName;
+            ItemDetail itemDetail = InList[itemListNo].GetComponent<ItemDetail>();
+            itemName.text = itemDetail.ItemName;
+            itemData.text = itemDetail.ItemData;
+
+
             Scroll();
         }
+    }
+
+    private void OnDisable()
+    {
+        InList = null;
     }
 
     // Update is called once per frame
     void Update()
     {
-        if (InList != null)
+        if (InList.Length >= 2) 
         {
             if (up.WasPressedThisFrame())
             {
@@ -94,8 +104,9 @@ public class Inventory : MonoBehaviour
     {
         Image image = InList[itemListNo].GetComponent<Image>();
         image.color = new Color(0.4f, 0.4f, 0.4f, 0.78f);
-        ItemDetail detail = InList[itemListNo].GetComponent<ItemDetail>();
-        text.text = detail.ItemName;
+        ItemDetail itemDetail = InList[itemListNo].GetComponent<ItemDetail>();
+        itemName.text = itemDetail.ItemName;
+        itemData.text = itemDetail.ItemData;
     }
 
     void Scroll() //ÉXÉNÉçÅ[Éã

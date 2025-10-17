@@ -53,7 +53,7 @@ public class menu_Manager : MonoBehaviour
 
     AudioSource audioSource;
 
-
+    /*煩わしいアタッチを自動でする。  稀に参照できず、アタッチできない。
     private void Awake()
     {
         menuScreen = GameObject.Find("menuScreen");
@@ -67,9 +67,9 @@ public class menu_Manager : MonoBehaviour
         Return = GameObject.Find("Return");
         option = GameObject.Find("Option");
 
-
+        
     }
-
+    */
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
