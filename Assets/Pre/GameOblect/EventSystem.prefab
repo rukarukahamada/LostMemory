@@ -11,6 +11,7 @@ GameObject:
   - component: {fileID: 8326404554500253543}
   - component: {fileID: 2067343282034867581}
   - component: {fileID: 1965990758927766460}
+  - component: {fileID: 4953745778737093360}
   m_Layer: 0
   m_Name: EventSystem
   m_TagString: Untagged
@@ -79,3 +80,18 @@ MonoBehaviour:
   m_PointerBehavior: 0
   m_CursorLockBehavior: 0
   m_ScrollDeltaPerTick: 6
+--- !u!114 &4953745778737093360
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8573350528550531007}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e65971e95731e104fb013d49b11e6cbf, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  audioMixer: {fileID: 24100000, guid: 070136147f70e324484fa955cb197885, type: 2}
+  BGMSlider: {fileID: 0}
+  SESlider: {fileID: 0}

@@ -42,9 +42,9 @@ AudioSource:
   m_GameObject: {fileID: 4126074852636969566}
   m_Enabled: 1
   serializedVersion: 4
-  OutputAudioMixerGroup: {fileID: 0}
-  m_audioClip: {fileID: 8300000, guid: 23735a12da9c3af419ccce183044d418, type: 3}
-  m_Resource: {fileID: 8300000, guid: 23735a12da9c3af419ccce183044d418, type: 3}
+  OutputAudioMixerGroup: {fileID: -3988013250373375856, guid: 070136147f70e324484fa955cb197885, type: 2}
+  m_audioClip: {fileID: 8300000, guid: 169ccbed6d1587346bc6c16e89a2a52d, type: 3}
+  m_Resource: {fileID: 8300000, guid: 169ccbed6d1587346bc6c16e89a2a52d, type: 3}
   m_PlayOnAwake: 1
   m_Volume: 1
   m_Pitch: 1
@@ -142,8 +142,5 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3399c681966724e4e85fec34e5698905, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  sounds:
-  - {fileID: 8300000, guid: 23735a12da9c3af419ccce183044d418, type: 3}
-  - {fileID: 8300000, guid: 88addf4494fea794bbb2394f788d9cf1, type: 3}
-  - {fileID: 8300000, guid: 169ccbed6d1587346bc6c16e89a2a52d, type: 3}
+  sounds: []
   audioSource: {fileID: 7100232358459927043}

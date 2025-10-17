@@ -18,7 +18,7 @@ public class menu_Manager : MonoBehaviour
     private GameObject inventoryMenu;
     [SerializeField, Header("RestWindow‚ð“ü‚ê‚é")]
     private GameObject returnMenu;
-    [SerializeField, Header("menu_Option‚ð“ü‚ê‚é")]
+    [SerializeField, Header("BGMOption‚ð“ü‚ê‚é")]
     private GameObject optionMenu;
     [SerializeField, Header("Gear‚ð“ü‚ê‚é")] 
     private GameObject gear;
@@ -61,7 +61,7 @@ public class menu_Manager : MonoBehaviour
         gearMenu = GameObject.Find("menu_Gear");
         inventoryMenu = GameObject.Find("menu_Inventory");
         returnMenu = GameObject.Find("RestWindow");
-        optionMenu = GameObject.Find("menu_Option");
+        optionMenu = GameObject.Find("BGMOption");
         gear = GameObject.Find("Gear");
         inventory = GameObject.Find("Inventory");
         Return = GameObject.Find("Return");
@@ -263,7 +263,7 @@ public class menu_Manager : MonoBehaviour
                     inventoryMenu.SetActive(false);
                     isSelectActive = true;
 
-                    SceneManager.LoadScene("title");
+                
                 }/*
                 if (backAction.WasPressedThisFrame())
                 {
@@ -295,6 +295,13 @@ public class menu_Manager : MonoBehaviour
     public void Off()
     {
         menuScreen.SetActive(false);
+    }
+
+    public void titleBack(string title)
+    {
+        SEManager seManager = SEManager.Instance;
+        seManager.SettingSelectSE();
+        SceneManager.LoadScene(title);
     }
 }
 
