@@ -8,6 +8,10 @@ public class WeaponLifeView : MonoBehaviour
     [SerializeField] Image image;
     [SerializeField] GameObject breakCheck;
     [SerializeField] TextMeshProUGUI text;
+    private void Start()
+    {
+        breakCheck.SetActive(false);
+    }
 
     public void WeaponLife(int view,int weaponHP,bool bre) //武器の耐久値をゲージで表す
     {

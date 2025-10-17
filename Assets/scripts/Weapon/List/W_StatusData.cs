@@ -12,5 +12,6 @@ public class W_StatusData : W_BaseData
     [Header("現在耐久値")] public int nowEndurance;
     [Header("回復量")] public int heal;
     [Header("復元割合(％)")] public int percent;
+    [Header("ゲームオブジェクト")] public GameObject gameObject;
 }
 
