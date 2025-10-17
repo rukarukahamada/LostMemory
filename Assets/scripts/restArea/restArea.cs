@@ -13,6 +13,8 @@ public class restArea : MonoBehaviour
 {
     public List<Transform> SpawnList = new List<Transform>();
 
+    public Enemy_HP_Manager Enemy_hp_Manager;
+    public EnemyRespawn EnemyRespawn;
     public PlayerControler PlayerControler;
     public Player_HP_Manager PlayerHPManager;
     public FastTravelMenu FastTravelMenu;
@@ -202,7 +204,7 @@ public class restArea : MonoBehaviour
                 }
             }
 
-            //ウインドウキャンセル
+            //ウインドウキャンセル&敵生成
             if (cancel.WasPressedThisFrame()& Menu_window == false) //Esc
             {
                 for (int i = 0; i < SpawnList.Count; i++) 
@@ -345,6 +347,8 @@ public class restArea : MonoBehaviour
             GameObject[] enemy = GameObject.FindGameObjectsWithTag("Enemy");
             foreach (GameObject obj in enemy)
             {
+                Enemy_hp_Manager = obj.GetComponent<Enemy_HP_Manager>();
+                Enemy_hp_Manager.HPdestroy();
                 Destroy(obj);
             }
 
