@@ -752,6 +752,14 @@ PrefabInstance:
       propertyPath: MainEnemyHP_Prefab
       value: 
       objectReference: {fileID: 464495595}
+    - target: {fileID: 4843625998561065359, guid: 1e493656405dd194cbcdbe5290ee4513, type: 3}
+      propertyPath: wandering
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4843625998561065359, guid: 1e493656405dd194cbcdbe5290ee4513, type: 3}
+      propertyPath: n_Animator
+      value: 
+      objectReference: {fileID: 1994041055}
     - target: {fileID: 8076743413016076241, guid: 1e493656405dd194cbcdbe5290ee4513, type: 3}
       propertyPath: m_Name
       value: Enemy_Sil
