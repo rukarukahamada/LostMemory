@@ -6,11 +6,13 @@ using Cysharp.Threading.Tasks;
 using System;
 using UnityEngine.Audio;
 using static Player_SP_Manager;
+using UnityEngine.UI;
 
 
 public class PlayerControler : MonoBehaviour
 {
     [SerializeField] public int hp;
+    [SerializeField] public int maxhp = 500;
     [SerializeField] float Pspeed = 10.0f;
     [SerializeField] float Dspeed = 1.5f;
     [SerializeField] float Pjump = 5.0f;
@@ -50,6 +52,9 @@ public class PlayerControler : MonoBehaviour
     [SerializeField] private ParticleSystem healEffect;
     [SerializeField] private float healDuration = 2f;
     [SerializeField] private int maxHealCount = 3;
+    [SerializeField] private Text healCountText;
+    [SerializeField] private float healCoolTime = 1.0f;
+    private float lastHealTime = -Mathf.Infinity;
     private int currentHealCount = 0;
     private bool isHealing = false;
     // public bool airAttack;
@@ -67,7 +72,7 @@ public class PlayerControler : MonoBehaviour
 
         model = new ExampleModel(gameObject);
 
-        
+        UpdateHealCountUI();
 
     }
     private async Task startTime()
@@ -93,7 +98,7 @@ public class PlayerControler : MonoBehaviour
 
     private void Update()
     {
-
+        
         bool isMoving = rb.linearVelocity.magnitude > movementThreshold;//
 
 
@@ -101,6 +106,16 @@ public class PlayerControler : MonoBehaviour
 
         if (hp > 0)
         {
+            //回復
+            var healAction = playerinput.actions["Heal"];
+            bool canHeal = (Time.time - lastHealTime) >= healCoolTime;
+
+            if (!isHealing && canHeal && !isRolling && isGround && currentHealCount < maxHealCount && healAction.WasPressedThisFrame())
+            {
+                Debug.Log("🟢 Heal 発動！");
+                StartCoroutine(HealRoutine());
+            }
+
             //if (isRolling) return;
             if (!isRolling)
             {
@@ -118,6 +133,10 @@ public class PlayerControler : MonoBehaviour
                 {
                     currentSpeed *= airSpeed;
                 }
+                if (isHealing)
+                {
+                    currentSpeed *= 0.25f;
+                }
 
 
                 Vector3 velocity = rb.linearVelocity;
@@ -134,6 +153,7 @@ public class PlayerControler : MonoBehaviour
                 }
             }
 
+           
             //アニメーション
             animator.SetFloat("Speed", Mathf.Abs(rb.linearVelocity.x));
             animator.SetBool("isGround", isGround);
@@ -151,7 +171,7 @@ public class PlayerControler : MonoBehaviour
             }
 
             // ジャンプ開始
-            if (isGround && playerinput.actions["Jump"].WasPressedThisFrame() && model.Num >= 0)
+            if (!isHealing && isGround && playerinput.actions["Jump"].WasPressedThisFrame() && model.Num >= 0)
             {
                 rb.AddForce(Vector3.up * Pjump, ForceMode.Impulse);
                 isGround = false;
@@ -161,7 +181,7 @@ public class PlayerControler : MonoBehaviour
             }
 
             // ローリング
-            if (isGround && playerinput.actions["Roll"].WasPressedThisFrame() && Time.time - lastRollTime > rollCooldown && model.Num >= 0)
+            if (!isHealing && isGround && playerinput.actions["Roll"].WasPressedThisFrame() && Time.time - lastRollTime > rollCooldown && model.Num >= 0)
             {
                 animator.SetTrigger("Roll");
                 StartInvincibility(duration);
@@ -187,7 +207,6 @@ public class PlayerControler : MonoBehaviour
                 restArea.Onbutton();
             }
 
-
         }
         else
         {
@@ -195,17 +214,6 @@ public class PlayerControler : MonoBehaviour
         }
 
         
-        if (isHealing)
-        {
-            rb.linearVelocity = Vector3.zero;
-            animator.SetFloat("Speed", 0);
-            return;
-        }
-        if (currentHealCount < maxHealCount && playerinput.actions["Heal"].WasPressedThisFrame())
-        {
-
-            StartCoroutine(HealRoutine());
-        }
 
         //animator.SetBool("Attack", airAttack);
 
@@ -269,14 +277,36 @@ public class PlayerControler : MonoBehaviour
 
         Debug.Log($"回復開始 {currentHealCount}/{maxHealCount} 回目");
 
-        if (healEffect != null) healEffect.Play();
+        //Attack入力を無効化
+        playerinput.actions["Attack"].Disable();
 
+        if (healEffect != null)
+        {
+            healEffect.Play();
+        }
+
+        float waitTime = healEffect != null ? healEffect.main.duration : healDuration;
+        yield return new WaitForSeconds(waitTime);
+        int healAmount = Mathf.RoundToInt(maxhp * 0.4f);
+        hp = Mathf.Min(hp + healAmount, maxhp);
         rb.linearVelocity = Vector3.zero;
-        yield return new WaitForSeconds(healDuration);
+        UpdateHealCountUI();
+
+        //Attack入力を有効化
+        playerinput.actions["Attack"].Enable();
 
         isHealing = false;
+        lastHealTime = Time.time;
     }
 
+    private void UpdateHealCountUI()
+    {
+        if (healCountText != null)
+        {
+            int remaining = maxHealCount - currentHealCount;
+            healCountText.text = $"回復残り : {remaining} / {maxHealCount}";
+        }
+    }
     private void OnCollisionEnter(Collision collision)
     {
         if (collision.gameObject.CompareTag("Ground"))

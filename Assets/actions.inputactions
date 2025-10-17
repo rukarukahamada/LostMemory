@@ -24,6 +24,15 @@
                     "initialStateCheck": false
                 },
                 {
+                    "name": "Heal",
+                    "type": "Button",
+                    "id": "dcf5ed7f-2a51-489d-9810-09dd4ef12a46",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false
+                },
+                {
                     "name": "Look",
                     "type": "Value",
                     "id": "6b444451-8a00-4d00-a97e-f47457f736a8",
@@ -108,15 +117,6 @@
                     "name": "Menu",
                     "type": "Button",
                     "id": "1370f89c-1ca3-4ec8-8dcc-da850df92ab4",
-                    "expectedControlType": "",
-                    "processors": "",
-                    "interactions": "",
-                    "initialStateCheck": false
-                },
-                {
-                    "name": "Heal",
-                    "type": "Button",
-                    "id": "9816ff8c-f5d8-4179-b389-5fd687ed219a",
                     "expectedControlType": "",
                     "processors": "",
                     "interactions": "",
@@ -577,8 +577,8 @@
                 },
                 {
                     "name": "",
-                    "id": "5998634d-3816-4f17-a3d5-60609b0583e1",
-                    "path": "<Keyboard>/tab",
+                    "id": "5bf27140-40c4-440e-95f2-1a17c97f525d",
+                    "path": "<Keyboard>/h",
                     "interactions": "",
                     "processors": "",
                     "groups": "",
