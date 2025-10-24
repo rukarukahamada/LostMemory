@@ -527,7 +527,6 @@ MonoBehaviour:
   areaTimer: 0.1
   wandering: 1
   wanArea: 0
-  n_Animator: {fileID: 8481989767924616632}
   attack: 0
   targetObj: {fileID: 0}
   effect: {fileID: 6306796217531897587}
@@ -550,10 +549,9 @@ MonoBehaviour:
   enemy_HP: {fileID: 0}
   Main_enemy_HP: {fileID: 0}
   Enemy_HP: {fileID: 0}
-  MainEnemyHP_Prefab: {fileID: 0}
-  EnemyHP_Prefab: {fileID: 0}
+  MainEnemyHP_Prefab: {fileID: 6040300734414386350, guid: f33d15befa7d3f14eb18eadec7420e1b, type: 3}
+  EnemyHP_Prefab: {fileID: 7718946237028423204, guid: f4889740e92804a4d9d029240e756ce8, type: 3}
   hpBarAnchor: {fileID: 8516949069804495312}
-  enemy: {fileID: 8076743413016076241}
 --- !u!33 &900387342279920069
 MeshFilter:
   m_ObjectHideFlags: 0
