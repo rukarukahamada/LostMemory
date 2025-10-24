@@ -37,7 +37,6 @@ public class Inventory : MonoBehaviour
     }
     private void OnEnable()
     {
-        Debug.Log("‚¨‚Î‚©‚³‚ñ");
         InList = new GameObject[transform.childCount];
         for (int i = 0; i < InList.Length; i++)
             InList[i] = transform.GetChild(i).gameObject;

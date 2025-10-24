@@ -1,7 +1,9 @@
 using NUnit.Framework.Interfaces;
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.UI;
+using static UnityEngine.UIElements.UxmlAttributeDescription;
 
 public class Gear : MonoBehaviour
 {
@@ -9,212 +11,311 @@ public class Gear : MonoBehaviour
     InputActionMap UIMap;
     InputAction up;
     InputAction dw;
-    InputAction ri;
-    InputAction lf;
     InputAction ok;
-     GameObject[,] weaponList;
-    int[] weaponListNo = new int[2];
-    int lr; //ç∂âE
 
-    int useL, useR; //ëïîı
+    [SerializeField] GameObject mainQeui;
+    [SerializeField] GameObject subQeui;
+    Text mainWeaponName, subWeaponName;
 
-    [SerializeField] GameObject[] content;
-    int count;
+    [SerializeField] Text[] qeuiStatus=new Text[4];
+    [SerializeField] Text[] status = new Text[4];
 
-    [SerializeField] ScrollRect[] scrollRect;
-    [SerializeField] VerticalLayoutGroup[] verticalLayoutGroup;
-    [SerializeField] RectTransform[] viewRect;
-    [SerializeField] RectTransform[] nodeRect;
-    float scroll;
-    [SerializeField] int mieteru = 13;
+    Image[] qeuiImage = new Image[2];
+    [SerializeField] GameObject list;
+    [SerializeField] GameObject content;
+    GameObject[] weaponList;
+    int useMain, useSub;
+    bool mainORsub;
+    bool openList;
+    int listNumber;
 
     W_GetStatusData statusData;
-
-    Image[] useImage = new Image[2];
-
     bool stop;
 
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    [SerializeField] ScrollRect scrollRect;
+    [SerializeField] VerticalLayoutGroup verticalLayoutGroup;
+    [SerializeField] RectTransform viewRect;
+    [SerializeField] RectTransform nodeRect;
+
+    Image useImage;
+
+    W_StatusDataStore dataStore;
+    private void Start()
     {
-        input = GameObject.Find("player ex").GetComponent<PlayerInput>();
-        UIMap = input.actions.FindActionMap("UI");
-        if (input == null)
+        var player = GameObject.Find("player ex").gameObject;
+        if (player == null)
             Debug.Log("PlayerÇÃñºëOÇ™ïœçXÇ≥ÇÍÇƒÇ¢Ç‹Ç∑ÅAópèCê≥");
+        input = player.GetComponent<PlayerInput>();
+        UIMap = input.actions.FindActionMap("UI");
+        statusData = input.GetComponent<W_GetStatusData>();
 
         up = UIMap.FindAction("Up");
         dw = UIMap.FindAction("Down");
-        ri = UIMap.FindAction("R2");
-        lf = UIMap.FindAction("L2");
         ok = UIMap.FindAction("Decision");
-        useL = 0;
-        useR = 1;
 
-        statusData = input.GetComponent<W_GetStatusData>();
+        qeuiImage[0] = mainQeui.transform.GetChild(0).GetComponent<Image>();
+        qeuiImage[1] = subQeui.transform.GetChild(0).GetComponent<Image>();
+        mainWeaponName = mainQeui.transform.GetChild(1).GetComponent<Text>();
+        subWeaponName = subQeui.transform.GetChild(1).GetComponent<Text>();
+        dataStore = player.GetComponent<W_StatusDataStore>();
 
+        list.SetActive(false);
+        openList = false;
+
+        useMain = 0;
+        useSub = 1;
+        W_StatusData data = dataStore.FindWithID((useMain + 1));
+        mainWeaponName.text = data.Name;
+
+        qeuiStatus[0].text = "çUåÇóÕ:" + data.addDamage.ToString();
+        qeuiStatus[1].text = "ëœãvíl:" + data.maxEndurance.ToString();
+        qeuiStatus[2].text = "âÒïúó :" + data.heal.ToString();
+        qeuiStatus[3].text = "äàäÑçá:" + data.percent.ToString();
+
+        data = dataStore.FindWithID((useSub + 1));
+        subWeaponName.text = data.Name;
     }
 
     private void OnEnable()
     {
         stop = true;
-        count = content[0].transform.childCount;
-        if(count > 0)
-        {
-            weaponList = new GameObject[2, count];
-            for (int two = 0; two < 2; two++)
-                for (int i = 0; i < count; i++)
-                    weaponList[two, i] = content[two].transform.GetChild(i).gameObject;
+        int cont = content.transform.childCount;
+        weaponList = new GameObject[cont];
+        for (int i = 0; i < cont; i++)
+            weaponList[i] = content.transform.GetChild(i).gameObject;
+        mainORsub = true;
 
-            lr = 0;
-            weaponListNo[0] = 0;
-            weaponListNo[1] = 0;
+        listNumber = 0;
 
-            Debug.Log(weaponList[lr, weaponListNo[0]].name);
-
-            Image image = weaponList[0,weaponListNo[lr]].GetComponent<Image>();
-            image.color = new Color(0.4f, 0.4f, 0.4f, 0.78f);
-
-            scrollRect[0].verticalNormalizedPosition = 1f;
-            scrollRect[1].verticalNormalizedPosition = 1f;
-
-            useImage[0] = weaponList[0,useL].GetComponent<Image>();
-            useImage[0].color = new Color(0.8f, 0.8f, 0.8f, 0.78f);
-
-            useImage[1] = weaponList[1,useR].GetComponent<Image>();
-            useImage[1].color = new Color(0.8f, 0.8f, 0.8f, 0.78f);
-        }
         stop = false;
     }
 
     private void OnDisable()
     {
-        Image image = weaponList[1, weaponListNo[lr]].GetComponent<Image>();
-        image.color = new Color(0f, 0f, 0f, 0.78f);
-        weaponList = null;
+        list.SetActive(false);
+        openList = false;
     }
 
-    // Update is called once per frame
-    void Update()
+    private void Update()
     {
-        if(ri.WasPressedThisFrame())
+        if (stop) return;
+
+        if (!openList) //ç∂ë§
         {
-            Image image = weaponList[lr, weaponListNo[lr]].GetComponent<Image>();
-            image.color = new Color(0f, 0f, 0f, 0.78f);
-            lr++;
-            if (lr > 1)
-                lr = 0;
-            Detail();
-            Scroll();
+            if (up.WasPressedThisFrame()|| dw.WasPressedThisFrame())
+            {
+                mainORsub = !mainORsub;
+                Debug.Log("gagaga");
+                if (mainORsub)
+                {
+                    W_StatusData data = dataStore.FindWithID((useMain + 1));
+
+                    qeuiStatus[0].text = "çUåÇóÕ:" + data.addDamage.ToString();
+                    qeuiStatus[1].text = "ëœãvíl:" + data.maxEndurance.ToString();
+                    qeuiStatus[2].text = "âÒïúó :" + data.heal.ToString();
+                    qeuiStatus[3].text = "äàäÑçá:" + data.percent.ToString();
+                }
+                else
+                {
+                    W_StatusData data = dataStore.FindWithID((useSub + 1));
+
+                    qeuiStatus[0].text = "çUåÇóÕ:" + data.addDamage.ToString();
+                    qeuiStatus[1].text = "ëœãvíl:" + data.maxEndurance.ToString();
+                    qeuiStatus[2].text = "âÒïúó :" + data.heal.ToString();
+                    qeuiStatus[3].text = "äàäÑçá:" + data.percent.ToString();
+                }
+            }
+            if (ok.WasPressedThisFrame())
+            {
+                list.SetActive(true);
+                openList = true;
+                ListColorChange(0.7f);
+                if (mainORsub)
+                    useImage = weaponList[useSub].GetComponent<Image>();
+                else
+                    useImage = weaponList[useMain].GetComponent<Image>();
+                UseColor();
+                ListColorChange(0.7f);
+                GetStatus();
+            }
+            QeuiListColor();
         }
-        if(lf.WasPressedThisFrame())
-        {
-            Image image = weaponList[lr, weaponListNo[lr]].GetComponent<Image>();
-            lr--;
-            if (lr < 0)
-                lr = 1;
-            Detail();
-            Scroll();
-        }
-        if (count >= 2) 
+        else           //âEë§
         {
             if (up.WasPressedThisFrame())
             {
-                Image image = weaponList[lr, weaponListNo[lr]].GetComponent<Image>();
-                image.color = new Color(0f, 0f, 0f, 0.78f);
-                weaponListNo[lr]--;
-                if (weaponListNo[lr] < 0) 
+                ListColorChange(0);
+                UseColor();
+                listNumber--;
+                if(listNumber < 0)
                 {
-                    weaponListNo[lr] = count - 1;
-                    scrollRect[lr].verticalNormalizedPosition = 0f;
+                    listNumber = weaponList.Length - 1;
+                    scrollRect.verticalNormalizedPosition = 0f;
                 }
-                Detail();
-                if (weaponListNo[lr] != count - 1) 
-                    Scroll();
+                ListColorChange(0.7f);
+                Scroll();
+                GetStatus();
             }
             if (dw.WasPressedThisFrame())
             {
-                Image image = weaponList[lr, weaponListNo[lr]].GetComponent<Image>();
-                image.color = new Color(0f, 0f, 0f, 0.78f);
-                weaponListNo[lr]++;
-                if (weaponListNo[lr] >= count) 
+                ListColorChange(0);
+                UseColor();
+                listNumber++;
+                if (listNumber >=weaponList.Length)
                 {
-                    weaponListNo[lr] = 0;
-                    scrollRect[lr].verticalNormalizedPosition = 1.0f;
+                    listNumber = 0;
+                    scrollRect.verticalNormalizedPosition = 1f;
                 }
-                Detail();
-                if (weaponListNo[lr] != 0)
-                    Scroll();
+                ListColorChange(0.7f);
+                Scroll();
+                GetStatus();
+            }
+
+            if (ok.WasPressedThisFrame())
+            {
+                if (mainORsub) //main
+                {
+                    Image image = weaponList[useSub].GetComponent<Image>();
+                    image.color = new Color(0, 0, 0, 0.5f);
+                    if (listNumber == useSub)
+                        Chang();
+                    else
+                        useMain = listNumber;
+
+                    W_StatusData setData = dataStore.FindWithID((useMain + 1));
+                    mainWeaponName.text = setData.Name;
+
+                    qeuiStatus[0].text = "çUåÇóÕ:" + setData.addDamage.ToString();
+                    qeuiStatus[1].text = "ëœãvíl:" + setData.maxEndurance.ToString();
+                    qeuiStatus[2].text = "âÒïúó :" + setData.heal.ToString();
+                    qeuiStatus[3].text = "äàäÑçá:" + setData.percent.ToString();
+                }
+                else           //sub
+                {
+                    Image image = weaponList[useMain].GetComponent<Image>();
+                    image.color = new Color(0, 0, 0, 0.5f);
+                    if (listNumber == useMain)
+                        Chang();
+                    else
+                        useSub = listNumber;
+
+                    W_StatusData setData = dataStore.FindWithID((useSub + 1));
+                    mainWeaponName.text = setData.Name;
+
+                    qeuiStatus[0].text = "çUåÇóÕ:" + setData.addDamage.ToString();
+                    qeuiStatus[1].text = "ëœãvíl:" + setData.maxEndurance.ToString();
+                    qeuiStatus[2].text = "âÒïúó :" + setData.heal.ToString();
+                    qeuiStatus[3].text = "äàäÑçá:" + setData.percent.ToString();
+                }
+
+                var mainID = weaponList[useMain].GetComponent<WeapoData>().ID;
+                var subID = weaponList[useSub].GetComponent<WeapoData>().ID;
+                statusData.main = mainID;
+                statusData.sub = subID;
+                statusData.SetData(0);
+                statusData.SetData(1);
+
+                W_StatusData data = dataStore.FindWithID(useMain + 1);
+                mainWeaponName.text = data.Name;
+                data = dataStore.FindWithID(useSub + 1);
+                subWeaponName.text = data.Name;
+
+                list.SetActive(false);
+                openList = false;
             }
         }
-        if (!stop && ok.WasCompletedThisFrame()) 
-        {
-            if(lr== 0)
-            {
-                if (weaponListNo[0] == useR)
-                    Chang();
-                else
-                    useL = weaponListNo[0];
-            }
-            if (lr == 1)
-            {
-                if (weaponListNo[1] == useL)
-                    Chang();
-                else
-                    useR = weaponListNo[1];
-            }
-            var mainID = weaponList[0, useL].GetComponent<WeapoData>().ID;
-            var subID = weaponList[0, useR].GetComponent<WeapoData>().ID;
-            statusData.main = mainID;
-            statusData.sub = subID;
-            statusData.SetData(0);
-            statusData.SetData(1);
-
-            Image owari = useImage[0];
-            useImage[0] = weaponList[0, useL].GetComponent<Image>();
-            owari.color = new Color(0, 0, 0, 0.78f);
-
-            owari = useImage[1];
-            useImage[1] = weaponList[1, useR].GetComponent<Image>();
-            owari.color = new Color(0, 0, 0, 0.78f);
-        }
-
-        useImage[0].color = new Color(0.8f, 0.8f, 0.8f, 0.78f);
-        useImage[1].color = new Color(0.8f, 0.8f, 0.8f, 0.78f);
     }
 
-    void Detail()
+    /// <summary>
+    /// ëIëÇµÇƒÇ¢ÇÈïêäÌÇÃèÓïÒÇì¸éË
+    /// </summary>
+    void GetStatus()
     {
-        Image image = weaponList[lr, weaponListNo[lr]].GetComponent<Image>();
-        image.color = new Color(0.4f, 0.4f, 0.4f, 0.78f);
+        WeapoData data = weaponList[listNumber].GetComponent<WeapoData>();    
+
+        status[0].text = "Å® çUåÇóÕ:" + data.attack.ToString();
+        status[1].text = "Å® ëœãvíl:" + data.max.ToString();
+        status[2].text = "Å® âÒïúó :" + data.heal.ToString();
+        status[3].text = "Å® äàäÑçá:" + data.healP.ToString();
     }
 
+    /// <summary>
+    /// ÉÅÉCÉìë§ÅAÉTÉuë§ÇÃëïîıóì
+    /// </summary>
+    void QeuiListColor()
+    {
+        if (mainORsub)
+        {
+            qeuiImage[0].color = new Color(0.7f, 0.7f, 0.7f, 0.5f);
+            qeuiImage[1].color = new Color(0f, 0f, 0f, 0.5f);
+        }
+        else
+        {
+            qeuiImage[1].color = new Color(0.7f, 0.7f, 0.7f, 0.5f);
+            qeuiImage[0].color = new Color(0f, 0f, 0f, 0.5f);
+        }
+    }
+
+    /// <summary>
+    /// ListÇÃëïîıóì
+    /// </summary>
+    /// <param name="v"></param>
+    void ListColorChange(float v)
+    {
+        Image selictImage = weaponList[listNumber].GetComponent<Image>();
+        selictImage.color = new Color(v, v, v, 0.5f);
+    }
+
+    /// <summary>
+    /// åªç›ÇÃëïîıÇÃêFÇïœÇ¶ÇÈ
+    /// </summary>
+    void UseColor()
+    {
+        if (mainORsub)
+        {
+            useImage = weaponList[useSub].GetComponent<Image>();
+            useImage.color = new Color(0.3f, 0.3f, 0.3f, 0.5f);
+        }
+        else
+        {
+            useImage = weaponList[useMain].GetComponent<Image>();
+            useImage.color = new Color(0.3f, 0.3f, 0.3f, 0.5f);
+        }
+    }
+
+    /// <summary>
+    /// åä∑
+    /// </summary>
+    void Chang()
+    {
+        int kariokiba = useMain;
+        useMain = useSub;
+        useSub = kariokiba;
+    }
+
+    /// <summary>
+    /// ListÇÃÉXÉNÉçÅ[Éã
+    /// </summary>
     void Scroll()
     {
-        var spacing = verticalLayoutGroup[lr].spacing;
-        var p = 1f - scrollRect[lr].verticalNormalizedPosition;
-        var viewportSize = viewRect[lr].sizeDelta.y;
+        var spacing = verticalLayoutGroup.spacing;
+        var p = 1f - scrollRect.verticalNormalizedPosition;
+        var viewportSize = viewRect.sizeDelta.y;
         var harlViewport = viewportSize * 0.5f;
-        var nodeSize = nodeRect[lr].sizeDelta.y + spacing;
-        var centerPos = (nodeSize * count - viewportSize) * p + harlViewport;
+        var nodeSize = nodeRect.sizeDelta.y + spacing;
+        var centerPos = (nodeSize * weaponList.Length - viewportSize) * p + harlViewport;
         var topPos = centerPos - harlViewport;
         var bottomPos = centerPos + harlViewport;
-        var nodeConterPosition = nodeSize * weaponListNo[lr] + nodeSize / 2f;
+        var nodeConterPosition = nodeSize * listNumber + nodeSize / 2f;
         if (topPos > nodeConterPosition)
         {
-            var newP = (nodeSize * weaponListNo[lr]) / (nodeSize * count - viewportSize);
-            scrollRect[lr].verticalNormalizedPosition = 1f - newP;
+            var newP = (nodeSize * listNumber) / (nodeSize * weaponList.Length - viewportSize);
+            scrollRect.verticalNormalizedPosition = 1f - newP;
         }
         if (nodeConterPosition > bottomPos)
         {
-            var newP = (nodeSize * (weaponListNo[lr] + 1) + spacing - viewportSize) / (nodeSize * count - viewportSize);
-            scrollRect[lr].verticalNormalizedPosition = 1f - newP;
+            var newP = (nodeSize * (listNumber + 1) + spacing - viewportSize) / (nodeSize * weaponList.Length - viewportSize);
+            scrollRect.verticalNormalizedPosition = 1f - newP;
         }
-    }
-
-    void Chang()
-    {
-        int kariokiba = useL;
-        useL = useR;
-        useR = kariokiba;
     }
 }
