@@ -208,4 +208,13 @@ public class Enemy_HP_Manager : MonoBehaviour
         if (Main_Enemy_HP != null && Main_Enemy_HP.main_Enemy_HP_Slider != null)
         {
             Main_Enemy_HP.main_Enemy_HP_Slider.maxValue = MAXHP;
-            Main_Enemy_HP.main_Enemy_HP_Slider
+            Main_Enemy_HP.main_Enemy_HP_Slider.value = HP;  // ここで値を更新
+        }
+
+        if (enemy_HP != null && enemy_HP.enemy_HP_slider != null)
+        {
+            enemy_HP.enemy_HP_slider.maxValue = MAXHP;
+            enemy_HP.enemy_HP_slider.value = HP;  // ここで値を更新
+        }
+    }
+}
