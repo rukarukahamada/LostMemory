@@ -11,8 +11,7 @@ using System.Collections.Generic;
 
 public class restArea : MonoBehaviour
 {
-    public List<Transform> SpawnList = new List<Transform>();
-
+    public List<Transform> spawnpos = new List<Transform>();    
     public Enemy_HP_Manager Enemy_hp_Manager;
     public EnemyRespawn EnemyRespawn;
     public PlayerControler PlayerControler;
@@ -207,11 +206,10 @@ public class restArea : MonoBehaviour
             //ウインドウキャンセル&敵生成
             if (cancel.WasPressedThisFrame()& Menu_window == false) //Esc
             {
-                for (int i = 0; i < SpawnList.Count; i++) 
-                {
-                    GameObject spawn = (GameObject)Resources.Load("Enemy_Sol");
-                    GameObject enemy = Instantiate(spawn, SpawnList[i].position, Quaternion.Euler(0, 90, 0));
-                }
+                //----------------------------------------------
+                var obj = GameObject.FindWithTag("Spawn");
+                SpawnPoint spawnPoint = obj.GetComponent<SpawnPoint>();
+                spawnPoint.Spawn();
 
                 PlayerInput.SwitchCurrentActionMap("Player");
                 menuManager.Off();

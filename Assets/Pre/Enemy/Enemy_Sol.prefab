@@ -13,7 +13,7 @@ GameObject:
   - component: {fileID: 1338478650698515407}
   - component: {fileID: 5289449749696949565}
   - component: {fileID: 114010438657614448}
-  m_Layer: 8
+  m_Layer: 7
   m_Name: Enemy_Sol
   m_TagString: Enemy
   m_Icon: {fileID: 0}
@@ -28,7 +28,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2998631368552947229}
   serializedVersion: 2
-  m_LocalRotation: {x: -0, y: 0.7071068, z: -0, w: 0.7071068}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0.020239804, y: 1.3299999, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
@@ -42,7 +42,7 @@ Transform:
   - {fileID: 6801587543922775821}
   - {fileID: 7924870876546360680}
   m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 90, z: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &6774416634033761314
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -69,6 +69,7 @@ MonoBehaviour:
   areaTimer: 0.1
   wandering: 1
   wanArea: 5
+  n_Animator: {fileID: 4258963545252675346}
   attack: 0
   targetObj: {fileID: 0}
   effect: {fileID: 165582282219324082}
@@ -430,7 +431,7 @@ GameObject:
   - component: {fileID: 412602905766883886}
   - component: {fileID: 5207271097332793539}
   - component: {fileID: 1062230221439097145}
-  m_Layer: 11
+  m_Layer: 8
   m_Name: AttackArea
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -775,6 +776,11 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: fcc7e72ef9922724c9dbe91fe1141293, type: 3}
+--- !u!95 &4258963545252675346 stripped
+Animator:
+  m_CorrespondingSourceObject: {fileID: 8881890470304338478, guid: fcc7e72ef9922724c9dbe91fe1141293, type: 3}
+  m_PrefabInstance: {fileID: 4636509231182605628}
+  m_PrefabAsset: {fileID: 0}
 --- !u!4 &7924870876546360680 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 3288468337185982548, guid: fcc7e72ef9922724c9dbe91fe1141293, type: 3}

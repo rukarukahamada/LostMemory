@@ -348,7 +348,7 @@ GameObject:
   - component: {fileID: 4374444189360264533}
   - component: {fileID: 8133192440019216866}
   - component: {fileID: 5814937875364140494}
-  m_Layer: 11
+  m_Layer: 8
   m_Name: AttackArea
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -471,7 +471,7 @@ GameObject:
   - component: {fileID: 3996724724516294919}
   - component: {fileID: 7482891070228822167}
   - component: {fileID: 5451677010389227392}
-  m_Layer: 8
+  m_Layer: 7
   m_Name: Enemy_Sli
   m_TagString: Enemy
   m_Icon: {fileID: 0}
@@ -486,7 +486,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 8076743413016076241}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0.7071068, z: 0, w: 0.7071068}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 8.16, y: 0.16, z: -0}
   m_LocalScale: {x: 1, y: 1.02, z: 1}
   m_ConstrainProportionsScale: 0
@@ -500,7 +500,7 @@ Transform:
   - {fileID: 841731531850449740}
   - {fileID: 263352476004301582}
   m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 90, z: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &4843625998561065359
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -527,6 +527,7 @@ MonoBehaviour:
   areaTimer: 0.1
   wandering: 1
   wanArea: 0
+  n_Animator: {fileID: 8481989767924616632}
   attack: 0
   targetObj: {fileID: 0}
   effect: {fileID: 6306796217531897587}

@@ -103,11 +103,10 @@ public class W_Point_L : MonoBehaviour
 
         restarea = player.GetComponent<restArea>();
 
-        for (int i = 0; i < restarea.SpawnList.Count; i++)
-        {
-            GameObject spawn = (GameObject)Resources.Load("Enemy_Sol");
-            GameObject enem = Instantiate(spawn, restarea.SpawnList[i].position, Quaternion.Euler(0, 90, 0));
-        }
+        //-------------------------------------------------
+        var spawnobj = GameObject.FindWithTag("Spawn");
+        SpawnPoint spawnPoint = spawnobj.GetComponent<SpawnPoint>();
+        spawnPoint.Spawn();
 
         // 1. フェードアウト
         yield return StartCoroutine(FadeOut());
