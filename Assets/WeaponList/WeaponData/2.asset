@@ -19,3 +19,4 @@ MonoBehaviour:
   nowEndurance: 0
   heal: 2
   percent: 25
+  gameObject: {fileID: 0}
