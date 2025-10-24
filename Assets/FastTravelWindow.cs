@@ -37,7 +37,7 @@ public class FastTravelWindow : MonoBehaviour
         ct++;
         if (ct > 3)
         {
-            ct = 3;
+            ct = 1;
         }
         else
         {
