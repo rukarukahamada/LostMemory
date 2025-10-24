@@ -173,7 +173,8 @@ TextureImporter:
     secondaryTextures: []
     spriteCustomMetadata:
       entries: []
-    nameFileIdTable: {}
+    nameFileIdTable:
+      standardSurface4_Metallic_0: -2994468061535080686
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

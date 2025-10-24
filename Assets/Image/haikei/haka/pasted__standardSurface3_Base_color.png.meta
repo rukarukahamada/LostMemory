@@ -173,7 +173,8 @@ TextureImporter:
     secondaryTextures: []
     spriteCustomMetadata:
       entries: []
-    nameFileIdTable: {}
+    nameFileIdTable:
+      pasted__standardSurface3_Base_color_0: -5758698944142374230
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
