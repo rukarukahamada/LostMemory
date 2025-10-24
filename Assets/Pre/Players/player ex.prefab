@@ -292,6 +292,7 @@ MonoBehaviour:
   maxSize: 5
   offset: {x: 0, y: 1, z: -10}
   cancelset: {x: 0, y: 3, z: -10}
+  obj: {fileID: 0}
 --- !u!114 &6740823892768811162
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -688,7 +689,8 @@ Transform:
   m_LocalPosition: {x: -0.12, y: 0, z: -1.7}
   m_LocalScale: {x: 0.25, y: 0.5, z: 0.5}
   m_ConstrainProportionsScale: 0
-  m_Children: []
+  m_Children:
+  - {fileID: 5562665446516247895}
   m_Father: {fileID: 6718081269650592314}
   m_LocalEulerAnglesHint: {x: 0, y: -90, z: 0}
 --- !u!198 &86896695513433672
@@ -5575,12 +5577,12 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2112983057359480263}
   serializedVersion: 2
-  m_LocalRotation: {x: 0.7071068, y: 0, z: 0, w: 0.7071068}
-  m_LocalPosition: {x: -0, y: 0, z: -1.71}
-  m_LocalScale: {x: 0.5, y: 0.25, z: 0.5}
+  m_LocalRotation: {x: 0.5, y: 0.5, z: -0.5, w: 0.5}
+  m_LocalPosition: {x: -0.040001933, y: 0, z: -0.24000001}
+  m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 6718081269650592314}
+  m_Father: {fileID: 3127295789588045217}
   m_LocalEulerAnglesHint: {x: 90, y: 0, z: 0}
 --- !u!198 &6683052358691652731
 ParticleSystem:
@@ -10569,12 +10571,12 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2411391069149699541}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -0.206, y: 0, z: -3.76}
-  m_LocalScale: {x: 0.5, y: 0.5, z: 0.5}
+  m_LocalRotation: {x: -0, y: -1, z: -0, w: 0}
+  m_LocalPosition: {x: 0.45200017, y: 0, z: 8.884002}
+  m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 1
   m_Children: []
-  m_Father: {fileID: 6718081269650592314}
+  m_Father: {fileID: 3019187007992284988}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!198 &8056676636152684975
 ParticleSystem:
@@ -15541,9 +15543,7 @@ Transform:
   m_LocalScale: {x: 0.5, y: 0.5, z: 0.5}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 7139509876739565877}
   - {fileID: 3019187007992284988}
-  - {fileID: 5562665446516247895}
   - {fileID: 3127295789588045217}
   - {fileID: 3686671219333993187}
   m_Father: {fileID: 5153438351424163776}
@@ -40841,6 +40841,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   hp: -4600
+  maxhp: 500
   Pspeed: 6
   Dspeed: 1.5
   Pjump: 7
@@ -40858,6 +40859,11 @@ MonoBehaviour:
   movementThreshold: 0.01
   select: {fileID: 8300000, guid: 411c92d5f98f83d4b83f7b00a8c82d70, type: 3}
   animator: {fileID: -5257045785528065629}
+  healEffect: {fileID: 0}
+  healDuration: 2
+  maxHealCount: 3
+  healCountText: {fileID: 0}
+  healCoolTime: 1
 --- !u!114 &4653753776783720948
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -40995,6 +41001,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   SpawnList: []
+  Enemy_hp_Manager: {fileID: 0}
+  EnemyRespawn: {fileID: 0}
   PlayerControler: {fileID: 524153630199825453}
   PlayerHPManager: {fileID: 0}
   FastTravelMenu: {fileID: 0}
@@ -41175,7 +41183,8 @@ Transform:
   m_LocalPosition: {x: 0.02, y: 0, z: 0.682}
   m_LocalScale: {x: 0.5, y: 0.5, z: 0.5}
   m_ConstrainProportionsScale: 1
-  m_Children: []
+  m_Children:
+  - {fileID: 7139509876739565877}
   m_Father: {fileID: 6718081269650592314}
   m_LocalEulerAnglesHint: {x: 0, y: 180, z: 0}
 --- !u!198 &5901767706726637985
@@ -55974,7 +55983,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 5153438351424163776}
-  m_Layer: 7
+  m_Layer: 0
   m_Name: AttackEffect
   m_TagString: Untagged
   m_Icon: {fileID: 0}
