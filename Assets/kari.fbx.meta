@@ -80,7 +80,7 @@ ModelImporter:
       name: jump
       takeName: Take 001
       internalID: 9067093048684652814
-      firstFrame: 31
+      firstFrame: 49
       lastFrame: 60
       wrapMode: 0
       orientationOffsetY: 0
@@ -110,14 +110,14 @@ ModelImporter:
       takeName: Take 001
       internalID: -8481709605947105597
       firstFrame: 60
-      lastFrame: 100
+      lastFrame: 62
       wrapMode: 0
       orientationOffsetY: 0
       level: 0
-      cycleOffset: 0
+      cycleOffset: 5
       loop: 0
       hasAdditiveReferencePose: 0
-      loopTime: 0
+      loopTime: 1
       loopBlend: 0
       loopBlendOrientation: 0
       loopBlendPositionY: 0
@@ -139,7 +139,7 @@ ModelImporter:
       takeName: Take 001
       internalID: 1178167638873134046
       firstFrame: 61
-      lastFrame: 75
+      lastFrame: 73
       wrapMode: 0
       orientationOffsetY: 0
       level: 0

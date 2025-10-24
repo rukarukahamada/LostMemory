@@ -47,18 +47,26 @@ public class Enemy_HP_Manager : MonoBehaviour
         // HPバーを表示するUIキャンバスを探す
         GameObject canvas = GameObject.Find("Enemy_HP_Canvas");
 
-        Destroy(Main_enemy_HP); // 赤バー削除
-        Destroy(Enemy_HP); // 灰バー削除
+        // Main_enemy_HPとEnemy_HPがすでに存在している場合は削除
+        if (Main_enemy_HP != null)
+        {
+            Destroy(Main_enemy_HP); // 赤バー削除
+        }
+        if (Enemy_HP != null)
+        {
+            Destroy(Enemy_HP); // 灰バー削除
+        }
+
         //------------------------------------------------------------
         if (canvas != null)
         {
-            // 灰色HPバーの生成と初期化
-            Enemy_HP = Instantiate(EnemyHP_Prefab, canvas.transform);
-            enemy_HP = Enemy_HP.GetComponent<Enemy_HP>();
-
             // 赤色HPバーの生成と初期化
             Main_enemy_HP = Instantiate(MainEnemyHP_Prefab, canvas.transform);
             Main_Enemy_HP = Main_enemy_HP.GetComponent<Main_Enemy_HP>();
+
+            // 灰色HPバーの生成と初期化（現在不要であればコメントアウト）
+            Enemy_HP = Instantiate(EnemyHP_Prefab, canvas.transform);
+            enemy_HP = Enemy_HP.GetComponent<Enemy_HP>();
         }
         else
         {
@@ -74,8 +82,15 @@ public class Enemy_HP_Manager : MonoBehaviour
 
     public void HPdestroy()
     {
-        Destroy(Main_enemy_HP); // 赤バー削除
-        Destroy(Enemy_HP); // 灰バー削除
+        // HPバーの削除
+        if (Main_enemy_HP != null)
+        {
+            Destroy(Main_enemy_HP); // 赤バー削除
+        }
+        if (Enemy_HP != null)
+        {
+            Destroy(Enemy_HP); // 灰バー削除
+        }
     }
 
     // 毎フレーム実行される更新処理
@@ -193,13 +208,13 @@ public class Enemy_HP_Manager : MonoBehaviour
         if (Main_Enemy_HP != null && Main_Enemy_HP.main_Enemy_HP_Slider != null)
         {
             Main_Enemy_HP.main_Enemy_HP_Slider.maxValue = MAXHP;
-            Main_Enemy_HP.main_Enemy_HP_Slider.value = HP;
+            Main_Enemy_HP.main_Enemy_HP_Slider.value = HP;  // ここで値を更新
         }
 
         if (enemy_HP != null && enemy_HP.enemy_HP_slider != null)
         {
             enemy_HP.enemy_HP_slider.maxValue = MAXHP;
-            enemy_HP.enemy_HP_slider.value = HP;
+            enemy_HP.enemy_HP_slider.value = HP;  // ここで値を更新
         }
     }
 }

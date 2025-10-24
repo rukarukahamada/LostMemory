@@ -16,7 +16,7 @@ GameObject:
   - component: {fileID: 5289449749696949565}
   - component: {fileID: 114010438657614448}
   - component: {fileID: -5184900651294206972}
-  m_Layer: 8
+  m_Layer: 7
   m_Name: Enemy_Sol
   m_TagString: Enemy
   m_Icon: {fileID: 0}
@@ -357,7 +357,7 @@ GameObject:
   - component: {fileID: 1932593672921724947}
   - component: {fileID: 2551481483594596679}
   - component: {fileID: 972106491295942184}
-  m_Layer: 8
+  m_Layer: 7
   m_Name: Front
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -497,7 +497,7 @@ GameObject:
   - component: {fileID: 412602905766883886}
   - component: {fileID: 5207271097332793539}
   - component: {fileID: 1062230221439097145}
-  m_Layer: 11
+  m_Layer: 8
   m_Name: AttackArea
   m_TagString: Untagged
   m_Icon: {fileID: 0}
