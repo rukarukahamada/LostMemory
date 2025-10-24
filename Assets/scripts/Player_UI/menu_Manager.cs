@@ -17,7 +17,7 @@ public class menu_Manager : MonoBehaviour
     [SerializeField, Header("menu_Inventory‚ð“ü‚ê‚é")]
     private GameObject inventoryMenu;
     [SerializeField, Header("RestWindow‚ð“ü‚ê‚é")]
-    private GameObject returnMenu;
+    public GameObject returnMenu;
     [SerializeField, Header("BGMOption‚ð“ü‚ê‚é")]
     private GameObject optionMenu;
     [SerializeField, Header("Gear‚ð“ü‚ê‚é")] 

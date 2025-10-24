@@ -302,6 +302,10 @@ public class restArea : MonoBehaviour
                 else
                 {
                     Debug.LogWarning("�Ō�ɐG�ꂽ�x�e��������܂���");
+                    menuManager.returnMenu.SetActive(false);
+                    PlayerInput.SwitchCurrentActionMap("Player");
+                    WindowCheck = false;
+                    RestCheack = false;
                 }
                 
             }
