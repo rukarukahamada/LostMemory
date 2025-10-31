@@ -18,7 +18,7 @@ EditorBuildSettings:
     path: Assets/Scenes/test/Main1.unity
     guid: fa49fbe5d8b992242b08a234c2657cb1
   - enabled: 1
-    path: Assets/Scenes/Mine EX Room Change.unity
+    path: Assets/Scenes/UI_Scenes/Mine EX Room Change.unity
     guid: 6a0bb98d0ed616c429e0887f57f89d6d
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}

@@ -304,7 +304,7 @@ public class PlayerControler : MonoBehaviour
         if (healCountText != null)
         {
             int remaining = maxHealCount - currentHealCount;
-            healCountText.text = $"回復残り : {remaining} / {maxHealCount}";
+            healCountText.text = $"H:回復 : {remaining} / {maxHealCount}";
         }
     }
     private void OnCollisionEnter(Collision collision)
