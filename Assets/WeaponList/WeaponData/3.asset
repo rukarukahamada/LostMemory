@@ -13,9 +13,10 @@ MonoBehaviour:
   m_Name: 3
   m_EditorClassIdentifier: 
   id: 3
-  name: "\u6751\u6B63"
-  addDamage: 3
+  name: "\u6298\u308C\u305F\u76F4\u5263"
+  addDamage: -50
   maxEndurance: 3
   nowEndurance: 0
-  heal: 3
+  heal: 1
   percent: 3
+  gameObject: {fileID: 0}

@@ -13,9 +13,9 @@ MonoBehaviour:
   m_Name: 1
   m_EditorClassIdentifier: 
   id: 1
-  name: Japanese-KATANA
+  name: "\u30AF\u30EC\u30A4\u30E2\u30A2"
   addDamage: 10
-  maxEndurance: 25
+  maxEndurance: 20
   nowEndurance: 0
   heal: 1
   percent: 25

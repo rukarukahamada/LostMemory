@@ -13,9 +13,10 @@ MonoBehaviour:
   m_Name: 4
   m_EditorClassIdentifier: 
   id: 4
-  name: "\u6625\u96E8"
-  addDamage: 4
-  maxEndurance: 4
+  name: "debag\uFF1Asword"
+  addDamage: 999
+  maxEndurance: 1
   nowEndurance: 0
-  heal: 4
-  percent: 4
+  heal: 1
+  percent: 1
+  gameObject: {fileID: 0}
