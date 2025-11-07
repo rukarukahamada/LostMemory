@@ -43,6 +43,7 @@ public class WeaponLife : MonoBehaviour
         raisePercent[1] = raise[1] / weaponLife[1];
 
         pa.atc_damage = pa.damage + damage[0];
+        wlv.WeaponLife(nowLife[weapon], weaponLife[weapon], b[weapon]);
     }
 
     private void Update()
