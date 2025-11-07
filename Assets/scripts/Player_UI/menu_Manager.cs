@@ -5,6 +5,7 @@ using UnityEngine.InputSystem;
 using UnityEngine.UI;
 using UnityEngine.Windows;
 using UnityEngine.SceneManagement;
+using System.Collections;
 
 public class menu_Manager : MonoBehaviour
 {
@@ -77,6 +78,7 @@ public class menu_Manager : MonoBehaviour
         InputActionMap UIMap = playerInput.actions.FindActionMap("UI");
         menuScreen.SetActive(false);
 
+
         audioSource = GetComponent<AudioSource>();
 
         menuAction = UIMap.FindAction("Menu");
@@ -100,6 +102,7 @@ public class menu_Manager : MonoBehaviour
         if (playerInput.currentActionMap.name != ("UI"))
         {
             menuScreen.SetActive(false);
+            isMenuActive=false;
             return;
         }
 
@@ -108,13 +111,16 @@ public class menu_Manager : MonoBehaviour
 
             if (select == null) { Debug.Log("SEなし"); }*/
 
-            menuScreen.SetActive(true);
 
+        
+        
+
+        StartCoroutine(Wait());
         //if (restArea.RestCheack == false)
         //{
 
         //}
-        if (menuAction.WasPressedThisFrame()) 
+        if (menuAction.WasPressedThisFrame()&&isMenuActive==true) 
         {
             /*isMenuActive = !isMenuActive;
             menuScreen.SetActive(isMenuActive);
@@ -133,6 +139,7 @@ public class menu_Manager : MonoBehaviour
             returnMenu.SetActive(false);
             optionMenu.SetActive(false);
             menuScreen.SetActive(false);
+            isMenuActive = false;
             playerInput.SwitchCurrentActionMap("Player");
             Debug.Log("アクションマップを 'Player' に切り替えました。");
 
@@ -165,6 +172,7 @@ public class menu_Manager : MonoBehaviour
                 returnMenu.SetActive(false);
                 optionMenu.SetActive(false);
                 menuScreen.SetActive(false);
+                isMenuActive=false;
                 menuCount = 0;
                 playerInput.SwitchCurrentActionMap("Player");/*
             Debug.Log("アクションマップを 'Player' に切り替えました。");
@@ -278,6 +286,20 @@ public class menu_Manager : MonoBehaviour
         }
     }
 
+    private IEnumerator Wait()
+    {
+
+        
+
+        menuScreen.SetActive(true);
+        
+
+        yield return new WaitForSeconds(1f);
+
+        isMenuActive = true;
+
+    }
+
     void changeSE()
     {
         audioSource.PlayOneShot(change);
@@ -295,6 +317,7 @@ public class menu_Manager : MonoBehaviour
     public void Off()
     {
         menuScreen.SetActive(false);
+        isMenuActive=false;
     }
 
     public void titleBack(string title)
