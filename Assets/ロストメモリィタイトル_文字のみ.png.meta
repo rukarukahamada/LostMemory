@@ -120,6 +120,45 @@ TextureImporter:
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: iOS
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
   spriteSheet:
     serializedVersion: 2
     sprites:
@@ -334,7 +373,16 @@ TextureImporter:
     secondaryTextures: []
     spriteCustomMetadata:
       entries: []
-    nameFileIdTable: {}
+    nameFileIdTable:
+      "\u30ED\u30B9\u30C8\u30E1\u30E2\u30EA\u30A3\u30BF\u30A4\u30C8\u30EB_\u6587\u5B57\u306E\u307F_0": 1094424935734620010
+      "\u30ED\u30B9\u30C8\u30E1\u30E2\u30EA\u30A3\u30BF\u30A4\u30C8\u30EB_\u6587\u5B57\u306E\u307F_1": 284220195365204530
+      "\u30ED\u30B9\u30C8\u30E1\u30E2\u30EA\u30A3\u30BF\u30A4\u30C8\u30EB_\u6587\u5B57\u306E\u307F_2": 7783382926722624695
+      "\u30ED\u30B9\u30C8\u30E1\u30E2\u30EA\u30A3\u30BF\u30A4\u30C8\u30EB_\u6587\u5B57\u306E\u307F_3": 9188587515678290641
+      "\u30ED\u30B9\u30C8\u30E1\u30E2\u30EA\u30A3\u30BF\u30A4\u30C8\u30EB_\u6587\u5B57\u306E\u307F_4": 2797562298488098340
+      "\u30ED\u30B9\u30C8\u30E1\u30E2\u30EA\u30A3\u30BF\u30A4\u30C8\u30EB_\u6587\u5B57\u306E\u307F_5": 2324086151027393143
+      "\u30ED\u30B9\u30C8\u30E1\u30E2\u30EA\u30A3\u30BF\u30A4\u30C8\u30EB_\u6587\u5B57\u306E\u307F_6": 943521615023242428
+      "\u30ED\u30B9\u30C8\u30E1\u30E2\u30EA\u30A3\u30BF\u30A4\u30C8\u30EB_\u6587\u5B57\u306E\u307F_7": -6577047692090374449
+      "\u30ED\u30B9\u30C8\u30E1\u30E2\u30EA\u30A3\u30BF\u30A4\u30C8\u30EB_\u6587\u5B57\u306E\u307F_8": 982640467580216981
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
