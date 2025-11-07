@@ -19,7 +19,7 @@ public class restArea : MonoBehaviour
     public FastTravelMenu FastTravelMenu;
     public FastTravelWindow FastTravelWindow;
     //public SpownPos SpownPos;
-    public CameraManager CameraManager;
+    public CameraManager cameraManager;
     public Transform lastRestArea;
 
     [SerializeField, Header("�v���C���[������")]
@@ -113,7 +113,7 @@ public class restArea : MonoBehaviour
 
     private void CameraZoom() //�Y�[�������Ăяo��
     {
-        CameraManager.RestAreaZoom();
+        cameraManager.RestAreaZoom();
         Invoke("Fade", 0.15f);
     }
     private void Fade() //�t�F�[�h�C��
@@ -215,7 +215,7 @@ public class restArea : MonoBehaviour
                 menuManager.Off();
                 RestCheack = false;
                 text.enabled = false;
-                CameraManager.RestAreaZoomOut();
+                cameraManager.RestAreaZoomOut();
                 lastRestArea = nearestArea.transform;
                 WindowImage.SetActive(false);
                 WindowCheck = false;
@@ -289,8 +289,8 @@ public class restArea : MonoBehaviour
                     WindowCheck = false;
                     RestCheack = false;
                     target.position = offset + lastRestArea.transform.position;
-                    CameraManager.target = lastRestArea.transform;
-                    CameraManager.RestAreaZoomOut();
+                    //cameraManager.target = lastRestArea.transform;
+                    cameraManager.RestAreaZoomOut();
                     WindowImage.SetActive(false);
                     Debug.Log("�A�N�V�����}�b�v�� 'Player' �ɐ؂�ւ��܂����B");
                     PlayerInput.SwitchCurrentActionMap("Player");
@@ -319,11 +319,13 @@ public class restArea : MonoBehaviour
         var offset = new Vector3(-3f, -0.2f, 0f);
         target.position = offset + FastTravelWindow.warp[FastTravelWindow.ct].transform.position;
         rest.Enable();
+
+        StartCoroutine(cameraW());
         text.enabled = false;
         WindowCheck = false;
         RestCheack = false;
-        CameraManager.target = FastTravelWindow.warp[FastTravelWindow.ct].transform;
-        CameraManager.RestAreaZoomOut();
+        cameraManager.target = FastTravelWindow.warp[FastTravelWindow.ct].transform;
+        cameraManager.RestAreaZoomOut();
         WindowImage.SetActive(false);
         Debug.Log("�A�N�V�����}�b�v�� 'Player' �ɐ؂�ւ��܂����B");
         PlayerInput.SwitchCurrentActionMap("Player");
@@ -331,6 +333,13 @@ public class restArea : MonoBehaviour
         decision.Disable();
         menuManager.Off();
         menuManager.decisionAction.Enable();
+    }
+
+    private IEnumerator cameraW()
+    {
+        yield return new WaitForSeconds(0.5f);
+
+        cameraManager.CameraWarp();
     }
     public void MenuWindowCheckfalse()
     {
@@ -355,10 +364,10 @@ public class restArea : MonoBehaviour
             }
 
             PlayerInput.SwitchCurrentActionMap("RestArea");
-            CameraManager.target = nearestArea.transform;
+            cameraManager.target = nearestArea.transform;
             if (nearestArea != null)
             {
-                CameraManager.target = nearestArea.transform;
+                cameraManager.target = nearestArea.transform;
                 PlayerControler.hp = PlayerHPManager.MAXHP;
                 PlayerHPManager.player_HP.player_HP_slider.value = PlayerHPManager.MAXHP; 
                 StartCoroutine(FadeOut());

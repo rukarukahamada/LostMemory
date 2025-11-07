@@ -428,31 +428,31 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2735261529408996480, guid: aa79957872ffd0344b53cea2dfa8686c, type: 3}
       propertyPath: m_AnchorMax.x
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 2735261529408996480, guid: aa79957872ffd0344b53cea2dfa8686c, type: 3}
       propertyPath: m_AnchorMax.y
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 2735261529408996480, guid: aa79957872ffd0344b53cea2dfa8686c, type: 3}
       propertyPath: m_AnchorMin.x
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 3174234416377922520, guid: aa79957872ffd0344b53cea2dfa8686c, type: 3}
       propertyPath: m_AnchorMax.x
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 3174234416377922520, guid: aa79957872ffd0344b53cea2dfa8686c, type: 3}
       propertyPath: m_AnchorMax.y
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 3645533703252071001, guid: aa79957872ffd0344b53cea2dfa8686c, type: 3}
       propertyPath: m_AnchorMax.x
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 3645533703252071001, guid: aa79957872ffd0344b53cea2dfa8686c, type: 3}
       propertyPath: m_AnchorMax.y
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 3897929706618508582, guid: aa79957872ffd0344b53cea2dfa8686c, type: 3}
       propertyPath: m_Name
@@ -460,19 +460,19 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3897929706618508582, guid: aa79957872ffd0344b53cea2dfa8686c, type: 3}
       propertyPath: m_IsActive
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 5046803112941766698, guid: aa79957872ffd0344b53cea2dfa8686c, type: 3}
       propertyPath: m_AnchorMax.x
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5046803112941766698, guid: aa79957872ffd0344b53cea2dfa8686c, type: 3}
       propertyPath: m_AnchorMax.y
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5046803112941766698, guid: aa79957872ffd0344b53cea2dfa8686c, type: 3}
       propertyPath: m_AnchorMin.x
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5697179547208938825, guid: aa79957872ffd0344b53cea2dfa8686c, type: 3}
       propertyPath: m_OnValueChanged.m_PersistentCalls.m_Calls.Array.data[0].m_Target
