@@ -64,7 +64,7 @@ public class Gear : MonoBehaviour
 
         useMain = 0;
         useSub = 1;
-        W_StatusData data = dataStore.FindWithID((useMain + 1));
+        W_StatusData data = dataStore.FindWithID(useMain + 1);
         mainWeaponName.text = data.Name;
 
         qeuiStatus[0].text = "UŒ‚—Í:" + data.addDamage.ToString();
@@ -72,7 +72,7 @@ public class Gear : MonoBehaviour
         qeuiStatus[2].text = "‰ñ•œ—Ê:" + data.heal.ToString();
         qeuiStatus[3].text = "ŠˆŠ„‡:" + data.percent.ToString();
 
-        data = dataStore.FindWithID((useSub + 1));
+        data = dataStore.FindWithID(useSub + 1);
         subWeaponName.text = data.Name;
     }
 

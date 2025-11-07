@@ -20,7 +20,6 @@ public class W_GetStatusData : MonoBehaviour
         SetData(0);
         SetData(1);
 
-        weaponLife.GetWeapon();
     }
 
     public void SetData(int i)
@@ -35,5 +34,6 @@ public class W_GetStatusData : MonoBehaviour
         weaponLife.weaponLife[i] = weaponData[i].maxEndurance;
         weaponLife.heal[i] = weaponData[i].heal;
         weaponLife.raise[i] = weaponData[i].percent;
+        weaponLife.GetWeapon();
     }
 }
