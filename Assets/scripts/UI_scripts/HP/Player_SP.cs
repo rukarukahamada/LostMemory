@@ -1,7 +1,6 @@
 using Cysharp.Threading.Tasks;
 using UnityEngine;
 using UnityEngine.UI;
-using static Player_SP_Manager;
 
 public class Player_SP : MonoBehaviour
 {
