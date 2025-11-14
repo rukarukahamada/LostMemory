@@ -26,8 +26,6 @@ public class PlayerAttack : MonoBehaviour
     //âÒîçUåÇån
     int invincibleLayer;
 
-    Player_SP_Manager playerSP;
-
     //óéâ∫çUåÇån
     bool falling;
     [SerializeField] Vector3 localG;
@@ -40,17 +38,11 @@ public class PlayerAttack : MonoBehaviour
     bool nowAttack;
     float timer;
 
-    float rtime;
     bool ror;
-    bool first;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        var sp = GameObject.Find("Player_SP_Manager");
-        if (sp != null)
-            playerSP = sp.GetComponent<Player_SP_Manager>();
-
         foreach (var effect in effect)
             effect.SetActive(false);
         firstAtt = false;
@@ -64,19 +56,19 @@ public class PlayerAttack : MonoBehaviour
         nowAttack = false;
         timer = 0;
         ror = false;
-        first = false;
     }
 
     // Update is called once per frame
     void Update()
     {
+
         Vector2 v2 = pinp.actions["Move"].ReadValue<Vector2>();
         bool isAttack = pinp.actions["Attack"].WasPressedThisFrame(); //çUåÇÉLÅ[ì¸óÕÇÃåüím
 
-        if (!nowAttack && !ror) 
-        {   
+        if (!nowAttack && !ror)
+        {
             //É_ÉbÉVÉÖ
-            if (v2.x != 0 && pinp.actions["Sprint"].IsPressed()) 
+            if (v2.x != 0 && pinp.actions["Sprint"].IsPressed())
                 condition = 3;
             else
                 condition = 1;
@@ -171,8 +163,12 @@ public class PlayerAttack : MonoBehaviour
             }
         }
 
+        PlayerEffect sp;
         //çUåÇ
         if (isAttack)
+        {
+            playerControler.SP = model.Num; 
+            nowAttack = true;
             switch (condition)
             {
                 //çUåÇÇ≥ÇπÇ»Ç¢
@@ -181,27 +177,26 @@ public class PlayerAttack : MonoBehaviour
 
                 //í èÌèÛë‘
                 case 1:
-                    nowAttack = true;
                     condition = 0;
-                    playerControler.enabled = false;
                     effect[0].SetActive(true);
                     rb.AddForce(Vector3.right * transform.localScale.x * takkuru, ForceMode.Impulse);
                     StartCoroutine(FirstAttack());
+                    sp = effect[0].GetComponent<PlayerEffect>();
+                    model.Decrement(sp.DownSp);
                     break;
 
                 //ìÒâÒñ⁄çUåÇ
                 case 2:
                     condition = 0;
-                    playerControler.enabled = false;
                     effect[1].SetActive(true);
                     StartCoroutine(SecondAttack());
+                    sp = effect[1].GetComponent<PlayerEffect>();
+                    model.Decrement(sp.DownSp);
                     break;
 
                 //É_ÉbÉVÉÖçUåÇ
                 case 3:
-                    nowAttack = true;
                     condition = 0;
-                    playerControler.enabled = false;
 
                     rb.constraints = RigidbodyConstraints.FreezeRotation | RigidbodyConstraints.FreezePositionY;
                     rb.useGravity = false;
@@ -209,13 +204,13 @@ public class PlayerAttack : MonoBehaviour
 
                     effect[4].SetActive(true);
                     StartCoroutine(DashAttack());
+                    sp = effect[4].GetComponent<PlayerEffect>();
+                    model.Decrement(sp.DownSp);
                     break;
 
                 //óéâ∫çUåÇ
                 case 4:
-                    nowAttack = true;
                     condition = 0;
-                    playerControler.enabled = false;
 
                     rb.useGravity = false;
                     rb.constraints = RigidbodyConstraints.FreezePositionX | RigidbodyConstraints.FreezeRotation;
@@ -227,20 +222,23 @@ public class PlayerAttack : MonoBehaviour
                     effect[4].SetActive(false);
                     falling = true;
 
+                    sp = effect[3].GetComponent<PlayerEffect>();
+                    model.Decrement(sp.DownSp);
                     break;
 
                 //âÒîçUåÇ
                 case 5:
-                    nowAttack = true;
                     condition = 0;
-                    playerControler.enabled = false;
                     effect[2].SetActive(true);
                     timer = 0;
                     ror = false;
                     StartCoroutine(FirstAttack());
-                    //model.Decrement(100);
+                    sp = effect[2].GetComponent<PlayerEffect>();
+                    model.Decrement(sp.DownSp);
                     break;
             }
+            playerControler.enabled = false;
+        }
     }
 
     /// <summary>
@@ -298,180 +296,3 @@ public class PlayerAttack : MonoBehaviour
         condition = 1;
     }
 }
-/*
-
-
-if (gameObject.layer == invincibleLayer) //âÒîçsìÆÇçsÇ¡ÇΩÇ©ÇÃämîF
-{
-    setror = true;
-}
-if (!falling) //óéâ∫çUåÇÇçsÇ¡ÇƒÇ¢Ç»Ç¢éû
-{
-
-    if (!playerControler.isGround && isAttack && !falling) //óéâ∫çUåÇÇçsÇ§
-    {
-        falling = true;
-        rb.useGravity = false;
-        rb.constraints = RigidbodyConstraints.FreezePositionX | RigidbodyConstraints.FreezeRotation;
-        firstAtt = false;
-        secondAtt = false;
-        effect[0].SetActive(false);
-    }
-    else if (move != 0 && pinp.actions["Sprint"].IsPressed() && isAttack && !dashAtt && !endAtt)   //É_ÉbÉVÉÖçUåÇÇçsÇ§
-    {
-        dashAtt = true;
-        rb.constraints = RigidbodyConstraints.FreezeRotation | RigidbodyConstraints.FreezePositionY;
-        rb.useGravity = false;
-        playerControler.enabled = false;
-
-        rb.linearVelocity = new Vector3(transform.localScale.x * dashmove, 0, 0);
-
-        effect[4].SetActive(true);
-        StartCoroutine(DashAttack());
-    }
-    else if ((isAttack && !firstAtt && !endAtt) && setror && model.Num >= 100)  //âÒîçsìÆå„ÅAàÍíËéûä‘ì‡Ç…çUåÇ
-    {
-        ror = true;
-    }
-    else if (isAttack && !firstAtt && !endAtt && !ror && playerControler.enabled) //ïÅí Ç…çUåÇ
-    {
-        NormalAttack();
-    }
-
-    if (firstAtt) //ëÊàÍíiäKçUåÇÇÃèIóπ
-    {
-        timer += Time.deltaTime;
-        if (timer > act_freeze)
-        {
-            rb.constraints = RigidbodyConstraints.FreezeRotation | RigidbodyConstraints.FreezePositionZ;
-            playerControler.enabled = true;
-            secondAtt = true;
-            rb.useGravity = true;
-            if (timer > atk_wait)
-            {
-                effect[0].SetActive(false);
-                effect[2].SetActive(false);
-                effect[4].SetActive(false);
-                firstAtt = false;
-                secondAtt = false;
-                dashAtt = false;
-            }
-        }
-    }
-
-    if ((secondAtt && isAttack) && !endAtt) //ëÊìÒíiäKÇÃçUåÇ
-    {
-        timer = 0;
-        playerControler.enabled = false;
-        secondAtt = false;
-        endAtt = true;
-        effect[0].SetActive(false);
-        effect[2].SetActive(false);
-        effect[4].SetActive(false);
-        effect[1].SetActive(true);
-    }
-
-    if (endAtt) //ëÊìÒíiäKçUåÇÇÃèIóπ
-    {
-        timer += Time.deltaTime;
-        if (timer > atk_wait)
-        {
-            timer = 0;
-            timer = 0;
-            playerControler.enabled = true;
-            effect[1].SetActive(false);
-            firstAtt = false;
-            secondAtt = false;
-            endAtt = false;
-            dashAtt = false;
-        }
-    }
-
-    if (setror) //
-    {
-        rtime += Time.deltaTime;
-        if (rtime > ror_wait)
-        {
-            setror = false;
-            rtime = 0;
-        }
-    }
-
-    if (ror && gameObject.layer == playerlayer)
-    {
-        model.Decrement(100);
-        timer = 0;
-        firstAtt = true;
-        playerControler.enabled = false;
-        effect[2].SetActive(true);
-        ror = false;
-    }
-}
-
-if (falling ) 
-{
-    if (!effect[3].activeSelf)
-        effect[3].SetActive(true);
-    rb.AddForce(localG, ForceMode.Acceleration);
-
-    if (playerControler.isGround)
-    {
-        playerControler.enabled = false;
-
-        effect[3].SetActive(false);
-        rb.useGravity = true;
-        falling = false;
-
-        var smokePos = transform.position;
-        smokePos.x += 0.75f * transform.localScale.x;
-        smokePos.y -= 0.25f;
-        Instantiate(smoke, smokePos, Quaternion.identity);
-
-        rb.constraints = RigidbodyConstraints.FreezeAll;
-
-        StartCoroutine(DropAttack());
-    }
-}
-
-}
-
-/// <summary>
-/// í èÌçUåÇÇÃàÍî≠ñ⁄
-/// </summary>
-void NormalAttack()
-{
-timer = 0;
-firstAtt = true;
-playerControler.enabled = false;
-effect[0].SetActive(true);
-rb.AddForce(Vector3.right * transform.localScale.x * 3, ForceMode.Impulse);
-}
-
-
-/// <summary>
-/// óéâ∫çUåÇÇµÇƒíÖínéûÇ…é¿çs
-/// </summary>
-/// <returns>act_freezeïbå„Ç…ìÆÇØÇÈÇÊÇ§Ç…Ç»ÇÈ</returns>
-IEnumerator DropAttack()
-{
-yield return new WaitForSeconds(act_freeze);
-
-playerControler.enabled = true;
-playerControler.isGround = true;
-rb.constraints = RigidbodyConstraints.FreezeRotation;
-}
-/// <summary>
-/// É_ÉbÉVÉÖçUåÇÇçsÇ¡ÇΩ
-/// </summary>
-/// <returns></returns>
-IEnumerator DashAttack()
-{
-yield return new WaitForSeconds(dashtime / 10);
-
-rb.constraints = RigidbodyConstraints.FreezeAll;
-playerControler.enabled = false;
-timer = 0;
-firstAtt = true;        
-}
-
-}*/

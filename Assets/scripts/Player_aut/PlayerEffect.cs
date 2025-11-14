@@ -1,7 +1,6 @@
 using System.Collections;
 using Unity.VisualScripting;
 using UnityEngine;
-using static Player_SP_Manager;
 
 public class PlayerEffect : MonoBehaviour
 {
@@ -21,33 +20,24 @@ public class PlayerEffect : MonoBehaviour
     [SerializeField, Header("‘Ï‹v’l‚ðŒ¸‚ç‚·ˆ—")] WeaponLife wl;
     [SerializeField, Header("‘Ï‹v’l‚ðŒ¸‚ç‚·”’l")] int damage;
     [SerializeField, Header("SP‚ðŒ¸‚ç‚·”’l")] float downSP;
+    public float DownSp => downSP;
 
     float timer;
-
-    Player_SP_Manager PSM;
-
-    private ExampleModel model;
 
     private void Start()
     {
         GameObject SpMana = GameObject.Find("Player_SP_Manager");
         Debug.Log(SpMana.name);
-        if (SpMana != null)
-            PSM = SpMana.GetComponent<Player_SP_Manager>();
 
         if (magni < 0) magni = 1;
         if (damage == 0) damage = 1;
         playeratt = transform.root.gameObject.GetComponent<PlayerAttack>();
         attack = Mathf.FloorToInt(playeratt.atc_damage * magni);
-
-        model = new ExampleModel(gameObject);
     }
 
     private void OnEnable()
     {
         coll.enabled = true;
-        if (PSM != null)
-            model.Decrement(downSP);
         if (all)
         {
             float a = 0.5f * transform.root.localScale.x;

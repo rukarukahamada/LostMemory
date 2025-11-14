@@ -101,7 +101,6 @@ public class PlayerControler : MonoBehaviour
         
         bool isMoving = rb.linearVelocity.magnitude > movementThreshold;//
 
-
         SP = model.Num;
 
         if (hp > 0)
