@@ -1,6 +1,7 @@
 using Cysharp.Threading.Tasks;
 using UnityEngine;
 using UnityEngine.UI;
+using static Player_SP_Manager;
 
 public class Player_SP : MonoBehaviour
 {
@@ -18,7 +19,7 @@ public class Player_SP : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        if (player_SP_slider.value > PC.SP)
+        if (player_SP_slider.value > PC.SP) 
         {
             _ = Exe();///
         }

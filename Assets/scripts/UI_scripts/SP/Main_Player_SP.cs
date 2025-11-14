@@ -22,7 +22,7 @@ public class Main_Player_SP : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        main_player_SP_slider.value = PC.SP;
+       // main_player_SP_slider.value = PC.SP;
 
     }
 }

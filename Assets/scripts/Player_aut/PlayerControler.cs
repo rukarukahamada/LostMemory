@@ -5,7 +5,6 @@ using System.Threading.Tasks;
 using Cysharp.Threading.Tasks;
 using System;
 using UnityEngine.Audio;
-using static Player_SP_Manager;
 using UnityEngine.UI;
 
 
@@ -33,9 +32,9 @@ public class PlayerControler : MonoBehaviour
     public Rigidbody rb;//
     [SerializeField] PlayerInput playerinput;
 
-    [SerializeField] private Player_SP_Manager playersp;//
-    
-    private ExampleModel model;
+    //[SerializeField] private Player_SP_Manager playersp;//
+
+    PlayerSPdata spData;
 
     [Header("SP")]
     public float SP;
@@ -70,7 +69,7 @@ public class PlayerControler : MonoBehaviour
 
         animator = GetComponent<Animator>();
 
-        model = new ExampleModel(gameObject);
+        spData = GetComponent<PlayerSPdata>();
 
         UpdateHealCountUI();
 
@@ -101,8 +100,6 @@ public class PlayerControler : MonoBehaviour
         
         bool isMoving = rb.linearVelocity.magnitude > movementThreshold;//
 
-        SP = model.Num;
-
         if (hp > 0)
         {
             //回復
@@ -119,14 +116,14 @@ public class PlayerControler : MonoBehaviour
             if (!isRolling)
             {
                 Vector2 move = playerinput.actions["Move"].ReadValue<Vector2>();
-                bool isDashing = isGround && playerinput.actions["Sprint"].IsPressed() && isMoving == true && model.Num >= 0;//
+                bool isDashing = isGround && playerinput.actions["Sprint"].IsPressed() && isMoving == true && spData.spData >= 0;//
                 float currentSpeed = Pspeed;
 
                 if (isDashing)
                 {
                     currentSpeed *= Dspeed;
 
-                    model.Decrement(0.04f);
+                    
                 }
                 else if (!isGround)
                 {
@@ -170,24 +167,24 @@ public class PlayerControler : MonoBehaviour
             }
 
             // ジャンプ開始
-            if (!isHealing && isGround && playerinput.actions["Jump"].WasPressedThisFrame() && model.Num >= 0)
+            if (!isHealing && isGround && playerinput.actions["Jump"].WasPressedThisFrame()/* && model.Num >= 0*/)
             {
                 rb.AddForce(Vector3.up * Pjump, ForceMode.Impulse);
                 isGround = false;
-                model.Decrement(25);//
+                spData.Stamina(25);//
 
                 animator.SetTrigger("Jump");
             }
 
             // ローリング
-            if (!isHealing && isGround && playerinput.actions["Roll"].WasPressedThisFrame() && Time.time - lastRollTime > rollCooldown && model.Num >= 0)
+            if (!isHealing && isGround && playerinput.actions["Roll"].WasPressedThisFrame() && Time.time - lastRollTime > rollCooldown /*&& model.Num >= 0*/)
             {
                 animator.SetTrigger("Roll");
                 StartInvincibility(duration);
                 float direction = Mathf.Sign(transform.localScale.x);
                 StartCoroutine(PerformRoll(direction));
                 lastRollTime = Time.time;
-                model.Decrement(50);
+                spData.Stamina(50);
                 //SPchange = true;/////
             }
             //���j���[
