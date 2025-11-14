@@ -1,7 +1,6 @@
 using System.Collections;
 using UnityEngine;
 using UnityEngine.InputSystem;
-using static Player_SP_Manager;
 
 public class PlayerAttack : MonoBehaviour
 {
@@ -30,7 +29,7 @@ public class PlayerAttack : MonoBehaviour
     bool falling;
     [SerializeField] Vector3 localG;
 
-    private ExampleModel model;
+    PlayerSPData spData;
 
     //åªç›ÇÃèÛë‘
     int condition;
@@ -50,7 +49,7 @@ public class PlayerAttack : MonoBehaviour
         invincibleLayer = LayerMask.NameToLayer("Invincible");
         falling = false;
 
-        model = new ExampleModel(gameObject);
+        spData = GetComponent<PlayerSPData>();
 
         condition = 1;
         nowAttack = false;
@@ -165,9 +164,8 @@ public class PlayerAttack : MonoBehaviour
 
         PlayerEffect sp;
         //çUåÇ
-        if (isAttack)
+        if (isAttack && spData.sp > 0) 
         {
-            playerControler.SP = model.Num; 
             nowAttack = true;
             switch (condition)
             {
@@ -182,7 +180,7 @@ public class PlayerAttack : MonoBehaviour
                     rb.AddForce(Vector3.right * transform.localScale.x * takkuru, ForceMode.Impulse);
                     StartCoroutine(FirstAttack());
                     sp = effect[0].GetComponent<PlayerEffect>();
-                    model.Decrement(sp.DownSp);
+                    spData.Prosess(sp.DownSp);
                     break;
 
                 //ìÒâÒñ⁄çUåÇ
@@ -191,7 +189,7 @@ public class PlayerAttack : MonoBehaviour
                     effect[1].SetActive(true);
                     StartCoroutine(SecondAttack());
                     sp = effect[1].GetComponent<PlayerEffect>();
-                    model.Decrement(sp.DownSp);
+                    spData.Prosess(sp.DownSp);
                     break;
 
                 //É_ÉbÉVÉÖçUåÇ
@@ -205,7 +203,7 @@ public class PlayerAttack : MonoBehaviour
                     effect[4].SetActive(true);
                     StartCoroutine(DashAttack());
                     sp = effect[4].GetComponent<PlayerEffect>();
-                    model.Decrement(sp.DownSp);
+                    spData.Prosess(sp.DownSp);
                     break;
 
                 //óéâ∫çUåÇ
@@ -223,7 +221,7 @@ public class PlayerAttack : MonoBehaviour
                     falling = true;
 
                     sp = effect[3].GetComponent<PlayerEffect>();
-                    model.Decrement(sp.DownSp);
+                    spData.Prosess(sp.DownSp);
                     break;
 
                 //âÒîçUåÇ
@@ -234,7 +232,7 @@ public class PlayerAttack : MonoBehaviour
                     ror = false;
                     StartCoroutine(FirstAttack());
                     sp = effect[2].GetComponent<PlayerEffect>();
-                    model.Decrement(sp.DownSp);
+                    spData.Prosess(sp.DownSp);
                     break;
             }
             playerControler.enabled = false;
