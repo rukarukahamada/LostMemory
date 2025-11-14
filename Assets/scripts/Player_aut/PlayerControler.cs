@@ -21,6 +21,7 @@ public class PlayerControler : MonoBehaviour
     [SerializeField] float stopRollSpeed = 5f;
     [SerializeField] float walkRollSpeed = 7f;
     [SerializeField] float dashRollSpeed = 10f;
+    [SerializeField] float extraInvincibleTime = 0.3f;
     
    
     float duration;
@@ -82,17 +83,6 @@ public class PlayerControler : MonoBehaviour
         rb = GetComponent<Rigidbody>();
         normalLayer = LayerMask.NameToLayer("Player");
         invincibleLayer = LayerMask.NameToLayer("Invincible");
-    }
-
-    public void StartInvincibility(float duration)
-    {
-        StartCoroutine(InvincibilityCoroutine(duration));
-    }
-    private IEnumerator InvincibilityCoroutine(float duration)
-    {
-        gameObject.layer = invincibleLayer;
-        yield return new WaitForSeconds(duration);
-        gameObject.layer = normalLayer;
     }
 
 
@@ -184,7 +174,6 @@ public class PlayerControler : MonoBehaviour
             if (!isHealing && isGround && playerinput.actions["Roll"].WasPressedThisFrame() && Time.time - lastRollTime > rollCooldown && model.Num >= 0)
             {
                 animator.SetTrigger("Roll");
-                StartInvincibility(duration);
                 float direction = Mathf.Sign(transform.localScale.x);
                 StartCoroutine(PerformRoll(direction));
                 lastRollTime = Time.time;
@@ -224,50 +213,74 @@ public class PlayerControler : MonoBehaviour
     {
         isRolling = true;
 
+        gameObject.layer = invincibleLayer;
+
+        // ローリング開始位置
         Vector3 startPos = transform.position;
-        float rollDist = Mathf.Abs(_rolling); // �v���C���[2�l���̋����i�X�P�[���~2�j
+        // ローリングの移動距離
+        float rollDist = Mathf.Abs(_rolling);
+        // ローリングの目標位置
         Vector3 targetPos = startPos + new Vector3(direction * rollDist, 0, 0);
 
-        // ���݂̑��x���擾
+        // 現在の移動速度を取得
         float currentMoveSpeed = Mathf.Abs(rb.linearVelocity.x);
 
-        // �ړ����x���x������ƈُ�ɒ����Ȃ�̂�h��
+        // ローリング速度の決定
         float effectiveSpeed;
 
-        if(currentMoveSpeed < movementThreshold)
+        if (currentMoveSpeed < movementThreshold)
         {
             effectiveSpeed = stopRollSpeed;
         }
-
         else if (playerinput.actions["Sprint"].IsPressed())
         {
             effectiveSpeed = dashRollSpeed;
         }
         else
         {
-            // ������
             effectiveSpeed = walkRollSpeed;
         }
-      
 
-        // ���� �� ���x �œ��쎞�Ԃ�����
+        // ローリングの所要時間
         float duration = rollDist / effectiveSpeed;
 
-        StartInvincibility(duration);
 
         float elapsed = 0f;
+        Vector3 rollDirection = new Vector3(direction, 0, 0); // X軸方向の移動
 
         while (elapsed < duration)
         {
-            float t = elapsed / duration;
-            Vector3 newPos = Vector3.Lerp(startPos, targetPos, t);
-            rb.MovePosition(new Vector3(newPos.x, rb.position.y, rb.position.z)); // Y��Z�͌Œ�
+            // 衝突判定を行いながら進行
+            RaycastHit hit;
+            Vector3 newPos = Vector3.Lerp(startPos, targetPos, elapsed / duration);
+
+            // 前方に障害物がある場合、ローリングを停止
+            int wallMask = LayerMask.GetMask("wall");
+            if (Physics.Raycast(newPos, rollDirection, out hit, 0.5f, wallMask)) // 衝突判定距離を調整
+            {
+                // 衝突した場合、ローリングを停止
+                rb.linearVelocity = Vector3.zero;
+                break;
+            }
+
+            // 衝突しなければ移動
+            rb.linearVelocity = new Vector3(rollDirection.x * effectiveSpeed, rb.linearVelocity.y, rb.linearVelocity.z);
             elapsed += Time.deltaTime;
+
             yield return null;
         }
 
-        rb.MovePosition(new Vector3(targetPos.x, rb.position.y, rb.position.z));
+        // 最終的な位置に移動
+        rb.linearVelocity = new Vector3(0, rb.linearVelocity.y, 0); // Y軸の速度はそのままでX軸の速度だけをリセット
         isRolling = false;
+
+        StartCoroutine(DelayReturnLayer(extraInvincibleTime));
+    }
+
+    private IEnumerator DelayReturnLayer(float delay)
+    {
+        yield return new WaitForSeconds(delay);
+        gameObject.layer = normalLayer;
     }
 
     private IEnumerator HealRoutine()
