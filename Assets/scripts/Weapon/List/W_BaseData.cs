@@ -11,7 +11,6 @@ using UnityEngine;
     public string Name
     {
         get => name;
-        set => name = value;
     }
     [SerializeField, Header("–¼‘O")] private new string name;
     }

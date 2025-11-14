@@ -38,7 +38,7 @@ public class Player_SP_Manager : MonoBehaviour
         /// 秒数
         /// </summary>
         [SerializeField]
-        private float limitSecond = 3;
+        private float limitSecond = 2;
         //現在の残り秒数
         public float currentSecond  = 0;
 
@@ -51,7 +51,7 @@ public class Player_SP_Manager : MonoBehaviour
 
         //秒間に増やす数。
         [SerializeField]
-        public float increaseRate  = 50f;
+        public float increaseRate  = 100f;
         /// <summary>
         /// 変更数消費-スタミナ消費
         /// </summary>
