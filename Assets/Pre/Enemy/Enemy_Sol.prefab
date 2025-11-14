@@ -85,9 +85,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0c3066050290e0640aa342e27218be76, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  MAXHP: 500
+  MAXHP: 1200
   HPspeed: 0.05
-  HP: 500
+  HP: 1
   Main_Enemy_HP: {fileID: 0}
   enemy_HP: {fileID: 0}
   Main_enemy_HP: {fileID: 0}
