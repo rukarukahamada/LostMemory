@@ -9,9 +9,6 @@ public class W_GetStatusData : MonoBehaviour
     [SerializeField] WeaponLife weaponLife;
 
     W_StatusData[] weaponData = new W_StatusData[2];
-
-    [SerializeField] GameObject[] effect=new GameObject[5];
-
     private void Start()
     {
         main  = 1;
@@ -35,6 +32,7 @@ public class W_GetStatusData : MonoBehaviour
         weaponLife.heal[i] = weaponData[i].Heal;
         weaponLife.raise[i] = weaponData[i].Percent;
         weaponLife.color[i] = weaponData[i].Color;
-        weaponLife.GetWeapon();
+        weaponLife.weaponImage[i] = weaponData[i].Image;
+        weaponLife.GetWeapon(i);
     }
 }

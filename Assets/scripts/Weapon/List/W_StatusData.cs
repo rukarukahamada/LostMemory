@@ -28,6 +28,9 @@ public class W_StatusData : W_BaseData
     [Header("エフェクトカラー"), SerializeField] Color color;
     public Color Color => color;
 
+    [Header("武器アイコン"), SerializeField] Sprite image;
+    public Sprite Image => image;
+
 }
 
 
