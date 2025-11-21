@@ -39,7 +39,7 @@ public class restArea : MonoBehaviour
     public GameObject FastTravelImage;
     [Header("FastTravel_Window������")]
     public GameObject FastTravelWindowImage;
-
+    
     public bool triggerd = false; //In Out����
     public Text text;
     public bool RestCheack; //�G�ꂽ���ǂ���
@@ -110,6 +110,9 @@ public class restArea : MonoBehaviour
         color.a = 0f; //�s����
         FadeImage.color = color;
     }
+
+   
+
 
     private void CameraZoom() //�Y�[�������Ăяo��
     {
@@ -363,7 +366,7 @@ public class restArea : MonoBehaviour
                 Destroy(obj);
             }
 
-            PlayerInput.SwitchCurrentActionMap("RestArea");
+            PlayerInput.SwitchCurrentActionMap("RestArea");Debug.Log("resutooseteru");
             cameraManager.target = nearestArea.transform;
             if (nearestArea != null)
             {

@@ -34,8 +34,8 @@ public class W_Point_L : MonoBehaviour
     
     public float fadespeed = 0.5f;
 
-    [SerializeField]
-    private PlayerInput playerInput;
+    //[SerializeField]
+   // private PlayerInput playerInput;
 
 
     private void Awake()
@@ -77,10 +77,10 @@ public class W_Point_L : MonoBehaviour
             //StartCoroutine(FadeIn());
 
 
-            if (playerInput != null)
-            {
-                playerInput.DeactivateInput();
-            }
+            //if (playerInput != null)
+            //{
+           //     playerInput.DeactivateInput();
+           // }
 
             // プレイヤーとカメラの瞬間移動処理をFadeOutの完了を待つように変更（推奨）
             // または、FadeOutのコルーチン内の一番暗い部分に移動させる
@@ -122,10 +122,10 @@ public class W_Point_L : MonoBehaviour
         yield return StartCoroutine(FadeIn());
 
         // 4. フェードインが完了した後でプレイヤーの入力を有効化
-        if (playerInput != null)
-        {
-            playerInput.ActivateInput();
-        }
+        //if (playerInput != null)
+        //{
+       //     playerInput.ActivateInput();
+       // }
     }
     public IEnumerator FadeOut()
     {

@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using Unity.VisualScripting.Antlr3.Runtime;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -12,6 +13,12 @@ public class FastTravelWindow : MonoBehaviour
 
     [SerializeField]
     public List<GameObject> warp = new List<GameObject>();
+
+    [SerializeField]
+    public List<GameObject> chack = new List<GameObject>();
+
+    [SerializeField]
+    public int limitCt = -1;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
 
@@ -35,7 +42,7 @@ public class FastTravelWindow : MonoBehaviour
     public void OnDown()
     {
         ct++;
-        if (ct > 3)
+        if (ct > limitCt)
         {
             ct = 1;
         }
@@ -44,6 +51,17 @@ public class FastTravelWindow : MonoBehaviour
             Change();
         }
     }
+    public void nameSarch(string name)
+    {
+        for(int n=0;n<point.Count;n++)
+        {
+            if (warp[n].name==name)
+            {
+                point[n].SetActive(true);
+            }
+        }
+    }
+
     public void Change()
     {
         Outline outline = point[ct].GetComponent<Outline>();
