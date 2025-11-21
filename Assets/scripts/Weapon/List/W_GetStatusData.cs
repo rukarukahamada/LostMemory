@@ -9,9 +9,6 @@ public class W_GetStatusData : MonoBehaviour
     [SerializeField] WeaponLife weaponLife;
 
     W_StatusData[] weaponData = new W_StatusData[2];
-
-    [SerializeField] GameObject[] effect=new GameObject[5];
-
     private void Start()
     {
         main  = 1;
@@ -30,11 +27,12 @@ public class W_GetStatusData : MonoBehaviour
         else
             weaponData[1] = data.FindWithID(sub);
 
-        weaponLife.damage[i] = weaponData[i].addDamage;
-        weaponLife.weaponLife[i] = weaponData[i].maxEndurance;
-        weaponLife.heal[i] = weaponData[i].heal;
-        weaponLife.raise[i] = weaponData[i].percent;
-        weaponLife.color[i] = weaponData[i].color;
-        weaponLife.GetWeapon();
+        weaponLife.damage[i] = weaponData[i].AddDamage;
+        weaponLife.weaponLife[i] = weaponData[i].MaxEndurance;
+        weaponLife.heal[i] = weaponData[i].Heal;
+        weaponLife.raise[i] = weaponData[i].Percent;
+        weaponLife.color[i] = weaponData[i].Color;
+        weaponLife.weaponImage[i] = weaponData[i].Image;
+        weaponLife.GetWeapon(i);
     }
 }

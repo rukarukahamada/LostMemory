@@ -9,15 +9,27 @@ using UnityEngine;
 
 public class W_StatusData : W_BaseData
 {
-    [Header("攻撃力の追加値")] public int addDamage;
-    [Header("最大耐久値")] public int maxEndurance;
-    [Header("現在耐久値")] public int nowEndurance;
-    [Header("回復量")] public int heal;
-    [Header("復元割合(％)")] public int percent;
-    [Header("ゲームオブジェクト")] public GameObject gameObject;
-    [Header("エフェクトカラー")] public Color color;
+    [Header("攻撃力の追加値"),SerializeField] int addDamage;
+    public int AddDamage => addDamage;
 
+    [Header("最大耐久値"), SerializeField] int maxEndurance;
+    public int MaxEndurance => maxEndurance;
 
+    [Header("現在耐久値"), SerializeField] int nowEndurance;
+
+    [Header("回復量")] int heal;
+    public int Heal => heal;
+
+    [Header("復元割合(％)"), SerializeField] int percent;
+    public int Percent => percent;
+
+    [Header("ゲームオブジェクト"), SerializeField] public GameObject gameObject;
+
+    [Header("エフェクトカラー"), SerializeField] Color color;
+    public Color Color => color;
+
+    [Header("武器アイコン"), SerializeField] Sprite image;
+    public Sprite Image => image;
 
 }
 

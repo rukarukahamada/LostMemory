@@ -16,10 +16,12 @@ public class WeaponLife : MonoBehaviour
     [SerializeField, Header("破損からの回復％")] public int[] raise = new int[2];
     [SerializeField, Header("回復開始までの時間")] float[] timer=new float[2];
     public Color[] color = new Color[2];
-    public ParticleSystem[] par=new ParticleSystem[5];
+    public ParticleSystem[] par = new ParticleSystem[5];
     float[] time = new float[2];
 
-    [Header("現在使用している武器")] public int weapon = 0;
+    public Sprite[] weaponImage = new Sprite[2];
+
+    [Header("現在使用している武器")] public uint weapon = 0;
     PlayerInput playerInput;
     [SerializeField] GameObject chang;
     bool c;
@@ -35,18 +37,24 @@ public class WeaponLife : MonoBehaviour
         weapon = 0;
     }
 
-    public void GetWeapon()
+    public void GetWeapon(int i)
     {
-        nowLife[0] = weaponLife[0];
-        nowLife[1] = weaponLife[1];
+        nowLife[i] = weaponLife[i];
 
-        raisePercent[0] = raise[0] / weaponLife[0];
-        raisePercent[1] = raise[1] / weaponLife[1];
+        raisePercent[i] = raise[i] / weaponLife[i];
 
-        pa.atc_damage = pa.damage + damage[0];
-        wlv.WeaponLife(nowLife[weapon], weaponLife[weapon], b[weapon]);
-        foreach (var eff in par)
-            eff.startColor = color[0];
+        pa.atc_damage = pa.damage + damage[i];
+        if (i == 0)
+        {
+            wlv.WeaponLife(nowLife[i], weaponLife[i], weaponImage[i], b[i]);
+            for (int parColo = 0; parColo < 5; parColo++)
+            {
+                var main = par[parColo].main;
+                main.startColor = new ParticleSystem.MinMaxGradient(color[0]);
+            }
+        }
+        else
+            wlvSub.WeaponLife(nowLife[i], weaponLife[i],weaponImage[i], b[i]);
     }
 
     private void Update()
@@ -56,20 +64,26 @@ public class WeaponLife : MonoBehaviour
             if (weapon == 0)
             {
                 weapon = 1;
-                wlv.WeaponLife(nowLife[1], weaponLife[1], b[1]);
-                wlvSub.WeaponLife(nowLife[0], weaponLife[0], b[0]);
+                wlv.WeaponLife(nowLife[1], weaponLife[1], weaponImage[1], b[1]);
+                wlvSub.WeaponLife(nowLife[0], weaponLife[0], weaponImage[0], b[0]);
                 pa.atc_damage = pa.damage + damage[1];
-                foreach (var eff in par)
-                    eff.startColor = color[1];
+                for (int i = 0; i < 5; i++)
+                {
+                    var main = par[i].main;
+                    main.startColor = new ParticleSystem.MinMaxGradient(color[1]);
+                }
             }
             else
             {
                 weapon = 0;
-                wlv.WeaponLife(nowLife[0], weaponLife[0], b[0]);
-                wlvSub.WeaponLife(nowLife[1], weaponLife[1], b[1]);
+                wlv.WeaponLife(nowLife[0], weaponLife[0], weaponImage[0], b[0]);
+                wlvSub.WeaponLife(nowLife[1], weaponLife[1], weaponImage[1], b[1]);
                 pa.atc_damage = pa.damage + damage[0];
-                foreach (var eff in par)
-                    eff.startColor = color[0];
+                for (int i = 0; i < 5; i++)
+                {
+                    var main = par[i].main;
+                    main.startColor = new ParticleSystem.MinMaxGradient(color[0]);
+                }
             }
             c = true;
             chang.SetActive(true);
@@ -89,7 +103,7 @@ public class WeaponLife : MonoBehaviour
         }
     }
 
-    void Using(int set)
+    void Using(uint set)
     {
         if (weaponLife[set] != nowLife[set]) //武器の現在耐久値と最大耐久値が異なるなら実行
         {
@@ -100,7 +114,7 @@ public class WeaponLife : MonoBehaviour
                 time[set] = 0;
                 if (nowLife[set] >= weaponLife[set])
                     nowLife[set] = weaponLife[set];
-                wlv.WeaponLife(nowLife[set], weaponLife[set], b[set]);
+                wlv.WeaponLife(nowLife[set], weaponLife[set], weaponImage[set], b[set]);
             }
         }
         if (nowLife[set] <= 0 && pa.enabled)    //武器が壊れた
@@ -109,13 +123,13 @@ public class WeaponLife : MonoBehaviour
             b[set] = true;
             pa.enabled = false;
             pc.enabled = true;
-            wlv.WeaponLife(nowLife[set], weaponLife[set], b[set]);
+            wlv.WeaponLife(nowLife[set], weaponLife[set], weaponImage[set], b[set]);
         }
         if (!pa.enabled && nowLife[set] >= raisePercent[set])  //武器が修復された
         {
             pa.enabled = true;
             b[set] = false;
-            wlv.WeaponLife(nowLife[set], weaponLife[set], b[set]);
+            wlv.WeaponLife(nowLife[set], weaponLife[set], weaponImage[set], b[set]);
         }
         if (b[set])
             pa.enabled = false;
@@ -132,14 +146,14 @@ public class WeaponLife : MonoBehaviour
                 time[set] = 0;
                 if (nowLife[set] >= weaponLife[set])
                     nowLife[set] = weaponLife[set];
-                wlvSub.WeaponLife(nowLife[set], weaponLife[set], b[set]);
+                wlvSub.WeaponLife(nowLife[set], weaponLife[set], weaponImage[set], b[set]);
             }
         }
         if (b[set] && nowLife[set] >= raisePercent[set]) //武器が修復された
         {
             pa.enabled = true;
             b[set] = false;
-            wlvSub.WeaponLife(nowLife[set], weaponLife[set], b[set]);
+            wlvSub.WeaponLife(nowLife[set], weaponLife[set], weaponImage[set], b[set]);
         }
     }
 
@@ -147,14 +161,14 @@ public class WeaponLife : MonoBehaviour
     {
         nowLife[weapon] -= damage;
         time[weapon] = 0;
-        wlv.WeaponLife(nowLife[weapon], weaponLife[weapon], b[weapon]);
+        wlv.WeaponLife(nowLife[weapon], weaponLife[weapon], weaponImage[weapon], b[weapon]);
     }
 
     IEnumerator ChangText()
     {
-        yield return new WaitForSeconds(1);
+        yield return new WaitForSeconds(0.5f);
         chang.SetActive(false);
-        yield return new WaitForSeconds(2);
+        yield return new WaitForSeconds(0.5f);
         c = false;
     }
 }

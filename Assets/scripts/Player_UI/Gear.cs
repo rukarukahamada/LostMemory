@@ -67,10 +67,10 @@ public class Gear : MonoBehaviour
         W_StatusData data = dataStore.FindWithID(useMain + 1);
         mainWeaponName.text = data.Name;
 
-        qeuiStatus[0].text = "UŒ‚—Í:" + data.addDamage.ToString();
-        qeuiStatus[1].text = "‘Ï‹v’l:" + data.maxEndurance.ToString();
-        qeuiStatus[2].text = "‰ñ•œ—Ê:" + data.heal.ToString();
-        qeuiStatus[3].text = "ŠˆŠ„‡:" + data.percent.ToString();
+        qeuiStatus[0].text = "UŒ‚—Í:" + data.AddDamage.ToString();
+        qeuiStatus[1].text = "‘Ï‹v’l:" + data.MaxEndurance.ToString();
+        qeuiStatus[2].text = "‰ñ•œ—Ê:" + data.Heal.ToString();
+        qeuiStatus[3].text = "ŠˆŠ„‡:" + data.Percent.ToString();
 
         data = dataStore.FindWithID(useSub + 1);
         subWeaponName.text = data.Name;
@@ -110,19 +110,19 @@ public class Gear : MonoBehaviour
                 {
                     W_StatusData data = dataStore.FindWithID((useMain + 1));
 
-                    qeuiStatus[0].text = "UŒ‚—Í:" + data.addDamage.ToString();
-                    qeuiStatus[1].text = "‘Ï‹v’l:" + data.maxEndurance.ToString();
-                    qeuiStatus[2].text = "‰ñ•œ—Ê:" + data.heal.ToString();
-                    qeuiStatus[3].text = "ŠˆŠ„‡:" + data.percent.ToString();
+                    qeuiStatus[0].text = "UŒ‚—Í:" + data.AddDamage.ToString();
+                    qeuiStatus[1].text = "‘Ï‹v’l:" + data.MaxEndurance.ToString();
+                    qeuiStatus[2].text = "‰ñ•œ—Ê:" + data.Heal.ToString();
+                    qeuiStatus[3].text = "ŠˆŠ„‡:" + data.Percent.ToString();
                 }
                 else
                 {
                     W_StatusData data = dataStore.FindWithID((useSub + 1));
 
-                    qeuiStatus[0].text = "UŒ‚—Í:" + data.addDamage.ToString();
-                    qeuiStatus[1].text = "‘Ï‹v’l:" + data.maxEndurance.ToString();
-                    qeuiStatus[2].text = "‰ñ•œ—Ê:" + data.heal.ToString();
-                    qeuiStatus[3].text = "ŠˆŠ„‡:" + data.percent.ToString();
+                    qeuiStatus[0].text = "UŒ‚—Í:" + data.AddDamage.ToString();
+                    qeuiStatus[1].text = "‘Ï‹v’l:" + data.MaxEndurance.ToString();
+                    qeuiStatus[2].text = "‰ñ•œ—Ê:" + data.Heal.ToString();
+                    qeuiStatus[3].text = "ŠˆŠ„‡:" + data.Percent.ToString();
                 }
             }
             if (ok.WasPressedThisFrame())
@@ -185,10 +185,10 @@ public class Gear : MonoBehaviour
                     W_StatusData setData = dataStore.FindWithID((useMain + 1));
                     mainWeaponName.text = setData.Name;
 
-                    qeuiStatus[0].text = "UŒ‚—Í:" + setData.addDamage.ToString();
-                    qeuiStatus[1].text = "‘Ï‹v’l:" + setData.maxEndurance.ToString();
-                    qeuiStatus[2].text = "‰ñ•œ—Ê:" + setData.heal.ToString();
-                    qeuiStatus[3].text = "ŠˆŠ„‡:" + setData.percent.ToString();
+                    qeuiStatus[0].text = "UŒ‚—Í:" + setData.AddDamage.ToString();
+                    qeuiStatus[1].text = "‘Ï‹v’l:" + setData.MaxEndurance.ToString();
+                    qeuiStatus[2].text = "‰ñ•œ—Ê:" + setData.Heal.ToString();
+                    qeuiStatus[3].text = "ŠˆŠ„‡:" + setData.Percent.ToString();
                 }
                 else           //sub
                 {
@@ -202,10 +202,10 @@ public class Gear : MonoBehaviour
                     W_StatusData setData = dataStore.FindWithID((useSub + 1));
                     mainWeaponName.text = setData.Name;
 
-                    qeuiStatus[0].text = "UŒ‚—Í:" + setData.addDamage.ToString();
-                    qeuiStatus[1].text = "‘Ï‹v’l:" + setData.maxEndurance.ToString();
-                    qeuiStatus[2].text = "‰ñ•œ—Ê:" + setData.heal.ToString();
-                    qeuiStatus[3].text = "ŠˆŠ„‡:" + setData.percent.ToString();
+                    qeuiStatus[0].text = "UŒ‚—Í:" + setData.AddDamage.ToString();
+                    qeuiStatus[1].text = "‘Ï‹v’l:" + setData.MaxEndurance.ToString();
+                    qeuiStatus[2].text = "‰ñ•œ—Ê:" + setData.Heal.ToString();
+                    qeuiStatus[3].text = "ŠˆŠ„‡:" + setData.Percent.ToString();
                 }
 
                 var mainID = weaponList[useMain].GetComponent<WeapoData>().ID;
