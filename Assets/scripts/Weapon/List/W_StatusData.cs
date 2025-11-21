@@ -23,7 +23,10 @@ public class W_StatusData : W_BaseData
     [Header("復元割合(％)"), SerializeField] int percent;
     public int Percent => percent;
 
-    [Header("ゲームオブジェクト"), SerializeField] public GameObject gameObject;
+    [Header("ゲームオブジェクト"), SerializeField] GameObject gearObj;
+    public GameObject GearList => gearObj;
+    [Header("ゲームオブジェクト"), SerializeField] GameObject menuObj;
+    public GameObject MenuList => menuObj;
 
     [Header("エフェクトカラー"), SerializeField] Color color;
     public Color Color => color;

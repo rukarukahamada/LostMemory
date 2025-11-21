@@ -20,3 +20,4 @@ MonoBehaviour:
   percent: 25
   gameObject: {fileID: 1925006326344344554, guid: bbd3d825bd1f3e14f970e937553e9b76, type: 3}
   color: {r: 0, g: 0, b: 0, a: 1}
+  image: {fileID: 21300000, guid: 13646f0e4582a144d991ccc18ee5bf89, type: 3}

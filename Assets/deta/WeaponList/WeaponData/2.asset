@@ -17,7 +17,7 @@ MonoBehaviour:
   addDamage: 20
   maxEndurance: 10
   nowEndurance: 0
-  heal: 2
   percent: 100
   gameObject: {fileID: 0}
   color: {r: 1, g: 0, b: 0, a: 1}
+  image: {fileID: 21300000, guid: 32fc13846f9df854c9c3b9c8dbccd01a, type: 3}

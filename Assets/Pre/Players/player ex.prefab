@@ -10399,7 +10399,7 @@ GameObject:
   - component: {fileID: 6055713812209436680}
   - component: {fileID: 2170586766044935194}
   m_Layer: 5
-  m_Name: Canvas
+  m_Name: PlayerCanvas
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -31233,12 +31233,6 @@ MonoBehaviour:
   sub: 2
   data: {fileID: 4653753776783720948}
   weaponLife: {fileID: 6702234755326441845}
-  effect:
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
 --- !u!114 &6702234755326441845
 MonoBehaviour:
   m_ObjectHideFlags: 0
