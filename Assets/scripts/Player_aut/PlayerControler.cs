@@ -54,6 +54,9 @@ public class PlayerControler : MonoBehaviour
     private bool isHealing = false;
     // public bool airAttack;
 
+    [Header("Door_Managerを入れる"), SerializeField]
+    private Door_Manager door_Manager;
+
 
 
 
@@ -185,6 +188,11 @@ public class PlayerControler : MonoBehaviour
                 playerinput.SwitchCurrentActionMap("RestArea");
                 Debug.Log("�A�N�V�����}�b�v�� 'RestArea' �ɐ؂�ւ��܂����B");
                 restArea.Onbutton();
+            }
+            if(restArea.triggerd == false && restArea.RestCheack == false && playerinput.actions["restArea_intaract"].WasPressedThisFrame())
+            {
+                Debug.Log("doorselect");
+                door_Manager.selectwarp();
             }
 
         }

@@ -54,16 +54,12 @@ public class W_Point_L : MonoBehaviour
     {
         rb = GetComponent<Rigidbody>();
 
-       
-
-    }
-
-    // Update is called once per frame
-    void Update()
-    {
         closeAnchorL = FindLAnchor();
         closeCameraPoint = FindCameraPoint();
+
     }
+
+    
     private void OnTriggerEnter(Collider other)
     {
         if (other.CompareTag("Player"))
