@@ -13,6 +13,8 @@ TagManager:
   - AnchorL
   - CameraPoint
   - Spawn
+  - Room
+  - Door
   layers:
   - Default
   - TransparentFX

@@ -26,13 +26,15 @@ public class W_Point_R : MonoBehaviour
     public Image FadeImage;
 
     [SerializeField]
-    public GameObject closeAnchorR;
+    public GameObject closeAnchorL;
 
     GameObject closeL = null;
 
     public GameObject closeCameraPoint = null;
 
     public float fadespeed = 0.5f;
+
+    RoomManager roomManager;
 
 
     //[SerializeField]
@@ -53,16 +55,12 @@ public class W_Point_R : MonoBehaviour
     void Start()
     {
         rb = GetComponent<Rigidbody>();
+        closeAnchorL = FindRAnchor();
+        closeCameraPoint = FindCameraPoint();
 
-        
     }
 
-    // Update is called once per frame
-    void Update()
-    {
-        closeAnchorR = FindRAnchor();
-        closeCameraPoint= FindCameraPoint();
-    }
+    
     private void OnTriggerEnter(Collider other)
     {
         if (other.CompareTag("Player"))
@@ -85,7 +83,7 @@ public class W_Point_R : MonoBehaviour
             // または、FadeOutのコルーチン内の一番暗い部分に移動させる
 
             // 修正されたFadeInOutのコルーチンを順番に実行
-            StartCoroutine(TeleportAndFade(closeL.transform.position, closeCameraPoint.transform.position));
+            StartCoroutine(TeleportAndFade(closeAnchorL.transform.position, closeCameraPoint.transform.position));
         }
     }
 
@@ -102,6 +100,12 @@ public class W_Point_R : MonoBehaviour
             Destroy(obj);
         }
 
+        closeAnchorL = FindRAnchor();
+        closeCameraPoint = FindCameraPoint();
+
+        // 1. フェードアウト
+        yield return StartCoroutine(FadeOut());
+
         restarea = player.GetComponent<restArea>();
 
         //-------------------------------------------------
@@ -110,7 +114,7 @@ public class W_Point_R : MonoBehaviour
         spawnPoint.Spawn();
 
         // 1. フェードアウト
-        yield return StartCoroutine(FadeOut());
+        //yield return StartCoroutine(FadeOut());
 
         // 2. 画面が完全に暗くなっている間にテレポート
         player.transform.position = targetPlayerPos;
@@ -165,28 +169,65 @@ public class W_Point_R : MonoBehaviour
     private GameObject FindRAnchor()
     {
         GameObject[] anchorLList = GameObject.FindGameObjectsWithTag("AnchorL");
-        
-        float minDistance = Mathf.Infinity;
+
+        float minHeightDifference = Mathf.Infinity;
+
+        GameObject closeL = null;
 
         Vector3 currentPosition = transform.position;
         Vector3 currentRight = transform.right;
         foreach (GameObject anchorL in anchorLList)
         {
             Vector3 anchorPosition = anchorL.transform.position;
+            // 現在のオブジェクトからカメラポイントへの方向ベクトル
             Vector3 directionToAnchor = (anchorPosition - currentPosition).normalized;
+
+            // 1. 右方向にあるか（Dot積 > 0）をチェック
             if (Vector3.Dot(currentRight, directionToAnchor) > 0)
             {
-                
-                float distance = Vector3.Distance(currentPosition, anchorPosition);
+                // 高さの差の絶対値を計算
+                float heightDifference = Mathf.Abs(anchorPosition.y - currentPosition.y);
 
-                if (distance < minDistance)
+                // 最小の高さの差を更新
+                if (heightDifference < minHeightDifference)
                 {
-                    minDistance = distance;
-                    closeL = anchorL;
+                    minHeightDifference = heightDifference;
                 }
             }
-
         }
+        if (minHeightDifference == Mathf.Infinity)
+        {
+            return null;
+        }
+
+        float minDistance = Mathf.Infinity;
+
+        foreach (GameObject anchorL in anchorLList)
+        {
+            Vector3 anchorPosition = anchorL.transform.position;
+            Vector3 directionToAnchor = (anchorPosition - currentPosition).normalized;
+
+            // 1. 右方向にあるか（Dot積 > 0）をチェック
+            if (Vector3.Dot(currentRight, directionToAnchor) > 0)
+            {
+                // 2. 最小の高さの差と**ほぼ同じ**高さを持つかをチェック (許容誤差 $\epsilon$ を使用)
+                float heightDifference = Mathf.Abs(anchorPosition.y - currentPosition.y);
+                const float heightTolerance = 0.1f; // 許容する高さの誤差 (調整可能)
+
+                if (Mathf.Abs(heightDifference - minHeightDifference) < heightTolerance)
+                {
+                    // 3. その中で、最も距離が近いものを探す
+                    float distance = Vector3.Distance(currentPosition, anchorPosition);
+
+                    if (distance < minDistance)
+                    {
+                        minDistance = distance;
+                        closeL = anchorL;
+                    }
+                }
+            }
+        }
+        
 
         return closeL;
     }
@@ -194,23 +235,60 @@ public class W_Point_R : MonoBehaviour
     {
         GameObject[] cameraPList = GameObject.FindGameObjectsWithTag("CameraPoint");
 
-        float minDistance = Mathf.Infinity;
+        float minHeightDifference = Mathf.Infinity;
+
+        GameObject closeCameraPoint = null;
 
         Vector3 currentPosition = transform.position;
         Vector3 currentRight = transform.right;
         foreach (GameObject cameraP in cameraPList)
         {
             Vector3 anchorPosition = cameraP.transform.position;
+            // 現在のオブジェクトからカメラポイントへの方向ベクトル
             Vector3 directionToAnchor = (anchorPosition - currentPosition).normalized;
+
+            // 1. 右方向にあるか（Dot積 > 0）をチェック
             if (Vector3.Dot(currentRight, directionToAnchor) > 0)
             {
+                // 高さの差の絶対値を計算
+                float heightDifference = Mathf.Abs(anchorPosition.y - currentPosition.y);
 
-                float distance = Vector3.Distance(currentPosition, anchorPosition);
-
-                if (distance < minDistance)
+                // 最小の高さの差を更新
+                if (heightDifference < minHeightDifference)
                 {
-                    minDistance = distance;
-                    closeCameraPoint = cameraP;
+                    minHeightDifference = heightDifference;
+                }
+            }
+        }
+        if (minHeightDifference == Mathf.Infinity)
+        {
+            return null;
+        }
+
+        float minDistance = Mathf.Infinity;
+
+        foreach (GameObject cameraP in cameraPList)
+        {
+            Vector3 anchorPosition = cameraP.transform.position;
+            Vector3 directionToAnchor = (anchorPosition - currentPosition).normalized;
+
+            // 1. 右方向にあるか（Dot積 > 0）をチェック
+            if (Vector3.Dot(currentRight, directionToAnchor) > 0)
+            {
+                // 2. 最小の高さの差と**ほぼ同じ**高さを持つかをチェック (許容誤差 $\epsilon$ を使用)
+                float heightDifference = Mathf.Abs(anchorPosition.y - currentPosition.y);
+                const float heightTolerance = 0.1f; // 許容する高さの誤差 (調整可能)
+
+                if (Mathf.Abs(heightDifference - minHeightDifference) < heightTolerance)
+                {
+                    // 3. その中で、最も距離が近いものを探す
+                    float distance = Vector3.Distance(currentPosition, anchorPosition);
+
+                    if (distance < minDistance)
+                    {
+                        minDistance = distance;
+                        closeCameraPoint = cameraP;
+                    }
                 }
             }
         }
