@@ -18,9 +18,9 @@ public class WeapoData : MonoBehaviour
         W_StatusDataStore store = GameObject.Find("player ex").GetComponent<W_StatusDataStore>();
         W_StatusData data = store.FindWithID(ID);
         nameText.text = data.Name;
-        attack = data.addDamage;
-        max = data.maxEndurance;
-        heal = data.heal;
-        healP = data.percent;
+        attack = data.AddDamage;
+        max = data.MaxEndurance;
+        heal = data.Heal;
+        healP = data.Percent;
     }
 }
