@@ -33,7 +33,7 @@ public class CameraManager : MonoBehaviour
         offset = new Vector3(0, 1, -10);
         cancelset = new Vector3(0, 3f, -10);
         minSize = 2f; //カメラの最小サイズ
-        maxSize = 5f; //カメラの最大サイズ
+        maxSize = 7f; //カメラの最大サイズ
     }
 
 

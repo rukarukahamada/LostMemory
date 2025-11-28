@@ -8,6 +8,7 @@ using UnityEngine.UI;
 using System.Threading.Tasks;
 using Cysharp.Threading.Tasks;
 using System.Collections.Generic;
+using UnityEditor.PackageManager.UI;
 
 public class restArea : MonoBehaviour
 {
@@ -17,27 +18,27 @@ public class restArea : MonoBehaviour
     public PlayerControler PlayerControler;
     public Player_HP_Manager PlayerHPManager;
     public FastTravelMenu FastTravelMenu;
-    public FastTravelWindow FastTravelWindow;
+    public FastTravelWindow fastTravelWindow;
     //public SpownPos SpownPos;
     public CameraManager cameraManager;
     public Transform lastRestArea;
 
-    [SerializeField, Header("�v���C���[������")]
+    [SerializeField, Header("プレイヤーのターゲット")]
     public Transform target;
 
     public menu_Manager menuManager;
 
     [Header("接触範囲")]
     public float range = 3f;
-    [Header("�t�F�[�h�C�����鎞��")]
+    [Header("フェードインに要する時間")]
     public float fadespeed = 1.0f;
-    [Header("�t�F�[�h�C���A�A�E�g�p�̃C���[�W������")]
+    [Header("フェードイン・アウト用のイメージ")]
     public Image FadeImage;
-    [Header("RestWindow������")]
+    [Header("RestWindow表示")]
     public GameObject WindowImage;
-    [Header("FastTravel_Menu������")]
+    [Header("FastTravel_Menu表示")]
     public GameObject FastTravelImage;
-    [Header("FastTravel_Window������")]
+    [Header("FastTravel_Window表示")]
     public GameObject FastTravelWindowImage;
     
     public bool triggerd = false; //In Out����
@@ -78,7 +79,7 @@ public class restArea : MonoBehaviour
         decision = input.actions["resrArea_decision"]; //�x�e���̌���{�^��
         ft_select = input.actions["FastTravel_select"];//�x�e���̃t�@�X�g�g���x����ʑI���A�N�V����        
         PlayerInput.SwitchCurrentActionMap("Player");
-        Debug.Log("�A�N�V�����}�b�v�� 'Player' �ɐ؂�ւ��܂����B");
+        Debug.Log("アクションマップ'Player' に切り替わりました");
     }
     public IEnumerator FadeOut() //�t�F�[�h�A�E�g����
     {
@@ -170,7 +171,7 @@ public class restArea : MonoBehaviour
             }
             if (Menu_window == true)
             {
-                switch (FastTravelWindow.ct)
+                switch (fastTravelWindow.ct)
                 {
                     case 0:
                         if (decision.WasPressedThisFrame())
@@ -242,11 +243,11 @@ public class restArea : MonoBehaviour
                 var Select = ft_select.ReadValue<Vector2>();
                 if (Select.y == 1)
                 {
-                    FastTravelWindow.OnUp();
+                    fastTravelWindow.OnUp();
                 }
                 else if (Select.y == -1)
                 {
-                    FastTravelWindow.OnDown();
+                    fastTravelWindow.OnDown();
                 }
             }
         }
@@ -316,21 +317,30 @@ public class restArea : MonoBehaviour
     }
     public void Warp()
     {
+
+        if (fastTravelWindow == null || fastTravelWindow.availableIndices.Count == 0 || fastTravelWindow.ct < 0)
+        {
+            Debug.LogWarning("ワープポイントが選択されていません、または利用可能なポイントがありません。");
+            return;
+        }
+        int selectedWarpIndex = fastTravelWindow.availableIndices[fastTravelWindow.ct];
+        GameObject selectedWarpPoint = fastTravelWindow.warp[selectedWarpIndex];
         FastTravelWindowImage.SetActive(false);
         FastTravelImage.SetActive(false);
         Menu_window = false;
         var offset = new Vector3(-3f, -0.2f, 0f);
-        target.position = offset + FastTravelWindow.warp[FastTravelWindow.ct].transform.position;
+        target.position = offset + selectedWarpPoint.transform.position;
+        //target.position = offset + fastTravelWindow.chack[fastTravelWindow.ct].transform.position;
         rest.Enable();
 
         StartCoroutine(cameraW());
         text.enabled = false;
         WindowCheck = false;
         RestCheack = false;
-        cameraManager.target = FastTravelWindow.warp[FastTravelWindow.ct].transform;
+        cameraManager.target = selectedWarpPoint.transform;
         cameraManager.RestAreaZoomOut();
         WindowImage.SetActive(false);
-        Debug.Log("�A�N�V�����}�b�v�� 'Player' �ɐ؂�ւ��܂����B");
+        Debug.Log("アクションマップを 'Player' に切り替えます");
         PlayerInput.SwitchCurrentActionMap("Player");
         select.Disable();
         decision.Disable();

@@ -47,10 +47,10 @@ public class FastTravelManager : MonoBehaviour
             discoveredRestAreas.Add(restName);
 
             // limitCt のインクリメント処理はマネージャーに集約
-            fastTravelWindow.limitCt++;
+            //fastTravelWindow.limitCt++;
             fastTravelWindow.nameSarch(restName);
 
-            Debug.Log($"新エリアを発見しました: {restName} (現在の発見数: {fastTravelWindow.limitCt})");
+            //Debug.Log($"新エリアを発見しました: {restName} (現在の発見数: {fastTravelWindow.limitCt})");
 
             // TODO: ここでセーブデータに discoveredRestAreas の変更を保存する処理
         }
