@@ -14,10 +14,13 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   id: 4
   name: "debag\uFF1Asword"
+  info: 
   addDamage: 999
+  weaponGenre: 0
   maxEndurance: 1
-  nowEndurance: 0
+  heal: 5
   percent: 1
-  gameObject: {fileID: 0}
+  gearObj: {fileID: 0}
+  inveObj: {fileID: 0}
   color: {r: 0, g: 0.041326046, b: 1, a: 1}
   image: {fileID: 0}

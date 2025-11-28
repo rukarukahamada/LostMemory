@@ -5,7 +5,7 @@ using UnityEngine.UI;
 public class Player_SP : MonoBehaviour
 {
     [SerializeField]
-    PlayerSPData psd;
+    PlayerStatus psd;
 
     public Slider player_SP_slider;
 
@@ -15,7 +15,7 @@ public class Player_SP : MonoBehaviour
         GameObject player = GameObject.Find("player ex");
         if (player == null)
             Debug.Log("プレイヤー名が変わった 用修正");
-        psd = player.GetComponent<PlayerSPData>();
+        psd = player.GetComponent<PlayerStatus>();
     }
 
     // Update is called once per frame

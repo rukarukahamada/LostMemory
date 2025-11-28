@@ -14,11 +14,21 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   id: 5
   name: 555
+  info: '5555
+
+    55555
+
+    55555555
+
+    55
+
+    555555555.'
   addDamage: 555
+  weaponGenre: 0
   maxEndurance: 555
-  nowEndurance: 555
+  heal: 5
   percent: 555
   gearObj: {fileID: 1925006326344344554, guid: 65be6528709fcf04a942bd1a79730509, type: 3}
-  menuObj: {fileID: 1925006326344344554, guid: fa473209c3652f04a8da6d5cff5f43f9, type: 3}
+  inveObj: {fileID: 1925006326344344554, guid: fa473209c3652f04a8da6d5cff5f43f9, type: 3}
   color: {r: 0.6301887, g: 0, b: 0.1317666, a: 1}
-  image: {fileID: 0}
+  image: {fileID: -3101330443779353984, guid: ca22ff8ad3ba9b742a51cab3fbb70fee, type: 3}

@@ -14,7 +14,7 @@ GameObject:
   - component: {fileID: 6355658784996108919}
   - component: {fileID: 7294183013301563800}
   m_Layer: 0
-  m_Name: "GetWeaponObj-\uFF54\uFF45\uFF4D\uFF50\uFF4C\uFF45"
+  m_Name: GetWeaponObj-temple
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

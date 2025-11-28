@@ -27,6 +27,7 @@ public class W_GetStatusData : MonoBehaviour
         else
             weaponData[1] = data.FindWithID(sub);
 
+        weaponLife.genre[i] = weaponData[i].Genre;
         weaponLife.damage[i] = weaponData[i].AddDamage;
         weaponLife.weaponLife[i] = weaponData[i].MaxEndurance;
         weaponLife.heal[i] = weaponData[i].Heal;

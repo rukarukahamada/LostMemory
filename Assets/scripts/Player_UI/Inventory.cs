@@ -14,6 +14,7 @@ public class Inventory : MonoBehaviour
 
     [SerializeField] Text itemName;
     [SerializeField] Text itemData;
+    [SerializeField] Image itemImage;
     InputActionMap UIMap;
 
     [SerializeField] ScrollRect scrollRect;
@@ -22,6 +23,7 @@ public class Inventory : MonoBehaviour
     [SerializeField] RectTransform nodeRect;
     float scroll;
     [SerializeField] int mieteru = 10;
+    W_StatusDataStore dataStore;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -33,6 +35,9 @@ public class Inventory : MonoBehaviour
 
         up = UIMap.FindAction("Up");
         dw = UIMap.FindAction("Down");
+
+        dataStore = GameObject.Find("player ex").GetComponent<W_StatusDataStore>();
+        if (dataStore == null) Debug.Log("player ex が変更されている");
 
     }
     private void OnEnable()
@@ -49,10 +54,11 @@ public class Inventory : MonoBehaviour
             Image image = InList[itemListNo].GetComponent<Image>();
             image.color = new Color(0.4f, 0.4f, 0.4f, 0.78f);
 
-            ItemDetail itemDetail = InList[itemListNo].GetComponent<ItemDetail>();
-            itemName.text = itemDetail.ItemName;
-            itemData.text = itemDetail.ItemData;
-
+            var itemID = InList[itemListNo].GetComponent<ItemDetail>().Id;
+            var data = dataStore.FindWithID(itemID);
+            itemName.text = data.Name;
+            itemData.text = data.Info;
+            itemImage.sprite = data.Image;
 
             Scroll();
         }
@@ -103,9 +109,12 @@ public class Inventory : MonoBehaviour
     {
         Image image = InList[itemListNo].GetComponent<Image>();
         image.color = new Color(0.4f, 0.4f, 0.4f, 0.78f);
-        ItemDetail itemDetail = InList[itemListNo].GetComponent<ItemDetail>();
-        itemName.text = itemDetail.ItemName;
-        itemData.text = itemDetail.ItemData;
+
+        var itemID = InList[itemListNo].GetComponent<ItemDetail>().Id;
+        var data = dataStore.FindWithID(itemID);
+        itemName.text = data.Name;
+        itemData.text = data.Info;
+        itemImage.sprite = data.Image;
     }
 
     void Scroll() //スクロール

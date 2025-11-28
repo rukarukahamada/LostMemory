@@ -1,22 +1,25 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
 using System.Collections;
-
+using System.ComponentModel;
+using System;
 
 public class WeaponLife : MonoBehaviour
-{ 
+{
+    [SerializeField] PlayerStatus playerstatus;
     [SerializeField] PlayerControler pc;
-    [SerializeField] PlayerAttack pa;
+    [SerializeField] PlayerAttack paGS;
+    [SerializeField] PlayerAttackSS paSS;
     [SerializeField] WeaponLifeView wlv;
     [SerializeField] WeaponLifeViewSub wlvSub;
-    [SerializeField,Header("追加火力")]public int[] damage = new int[2];
+    [SerializeField, Header("武器種")] public int[] genre = new int[2];
+    [SerializeField,Header("追加火力")] public int[] damage = new int[2];
     [SerializeField, Header("武器の最大耐久値")] public int[] weaponLife = new int[2];
     [SerializeField, Header("武器の現在耐久値")] public int[] nowLife = new int[2];
     [SerializeField, Header("回復する数値")] public int[] heal = new int[2];
     [SerializeField, Header("破損からの回復％")] public int[] raise = new int[2];
     [SerializeField, Header("回復開始までの時間")] float[] timer=new float[2];
     public Color[] color = new Color[2];
-    public ParticleSystem[] par = new ParticleSystem[5];
     float[] time = new float[2];
 
     public Sprite[] weaponImage = new Sprite[2];
@@ -30,11 +33,14 @@ public class WeaponLife : MonoBehaviour
 
     private void Start()
     {
+        if (playerstatus == null) playerstatus = GetComponent<PlayerStatus>();
+        if (paSS == null) paSS = GetComponent<PlayerAttackSS>();
         c = false;
         b[0] = false;
         chang.SetActive(false);
         playerInput = GetComponent<PlayerInput>();
         weapon = 0;
+
     }
 
     public void GetWeapon(int i)
@@ -43,18 +49,14 @@ public class WeaponLife : MonoBehaviour
 
         raisePercent[i] = raise[i] / weaponLife[i];
 
-        pa.atc_damage = pa.damage + damage[i];
         if (i == 0)
         {
-            wlv.WeaponLife(nowLife[i], weaponLife[i], weaponImage[i], b[i]);
-            for (int parColo = 0; parColo < 5; parColo++)
-            {
-                var main = par[parColo].main;
-                main.startColor = new ParticleSystem.MinMaxGradient(color[0]);
-            }
+            wlv.WeaponLife(nowLife[0], weaponLife[0], weaponImage[0], b[0]);
+            ///////////////
+            SetScript(genre[0], 0);
         }
         else
-            wlvSub.WeaponLife(nowLife[i], weaponLife[i],weaponImage[i], b[i]);
+            wlvSub.WeaponLife(nowLife[1], weaponLife[1],weaponImage[1], b[1]);
     }
 
     private void Update()
@@ -66,24 +68,16 @@ public class WeaponLife : MonoBehaviour
                 weapon = 1;
                 wlv.WeaponLife(nowLife[1], weaponLife[1], weaponImage[1], b[1]);
                 wlvSub.WeaponLife(nowLife[0], weaponLife[0], weaponImage[0], b[0]);
-                pa.atc_damage = pa.damage + damage[1];
-                for (int i = 0; i < 5; i++)
-                {
-                    var main = par[i].main;
-                    main.startColor = new ParticleSystem.MinMaxGradient(color[1]);
-                }
+                ///////////////
+                SetScript(genre[1], 1);
             }
             else
             {
                 weapon = 0;
                 wlv.WeaponLife(nowLife[0], weaponLife[0], weaponImage[0], b[0]);
                 wlvSub.WeaponLife(nowLife[1], weaponLife[1], weaponImage[1], b[1]);
-                pa.atc_damage = pa.damage + damage[0];
-                for (int i = 0; i < 5; i++)
-                {
-                    var main = par[i].main;
-                    main.startColor = new ParticleSystem.MinMaxGradient(color[0]);
-                }
+                ///////////////
+                SetScript(genre[0], 0);
             }
             c = true;
             chang.SetActive(true);
@@ -117,22 +111,22 @@ public class WeaponLife : MonoBehaviour
                 wlv.WeaponLife(nowLife[set], weaponLife[set], weaponImage[set], b[set]);
             }
         }
-        if (nowLife[set] <= 0 && pa.enabled)    //武器が壊れた
+        if (nowLife[set] <= 0 && BreakWeapoCheck(genre[set])) //武器が壊れた
         {
             nowLife[set] = 0;
             b[set] = true;
-            pa.enabled = false;
+            WeaponOnOff(genre[set], false);
             pc.enabled = true;
             wlv.WeaponLife(nowLife[set], weaponLife[set], weaponImage[set], b[set]);
         }
-        if (!pa.enabled && nowLife[set] >= raisePercent[set])  //武器が修復された
+        if (!BreakWeapoCheck(genre[set]) && nowLife[set] >= raisePercent[set])  //武器が修復された
         {
-            pa.enabled = true;
+            WeaponOnOff(genre[set], true);
             b[set] = false;
             wlv.WeaponLife(nowLife[set], weaponLife[set], weaponImage[set], b[set]);
         }
         if (b[set])
-            pa.enabled = false;
+            WeaponOnOff(genre[set], false);
     }
 
     void Hikagemno(int set)
@@ -151,7 +145,6 @@ public class WeaponLife : MonoBehaviour
         }
         if (b[set] && nowLife[set] >= raisePercent[set]) //武器が修復された
         {
-            pa.enabled = true;
             b[set] = false;
             wlvSub.WeaponLife(nowLife[set], weaponLife[set], weaponImage[set], b[set]);
         }
@@ -170,5 +163,43 @@ public class WeaponLife : MonoBehaviour
         chang.SetActive(false);
         yield return new WaitForSeconds(0.5f);
         c = false;
+    }
+   
+    void SetScript(int genre, int ms)
+    {
+        paGS.enabled = (genre == (int)W_StatusData.WeaponGenre.greatSword);
+        paSS.enabled = (genre == (int)W_StatusData.WeaponGenre.straightSwoad);
+
+        switch (genre) //武器種ごとに実行するコードを変える
+        {
+            case 0:
+                paGS.atc_damage = playerstatus.damage + damage[ms];
+                paGS.SetColor(color[ms]);
+                break;
+
+            case 1:
+                paSS.atc_damage = playerstatus.damage + damage[ms];
+                break;
+        }
+    }
+    
+    bool BreakWeapoCheck(int genre)
+    {
+        switch(genre)
+        {
+            case 0: return paGS.enabled;
+            case 1: return paSS.enabled;
+        }
+        Debug.Log("このテキストが出るのはおかしいよ");
+        return false;
+    }
+
+    void WeaponOnOff(int genre,bool onoff)
+    {
+        switch (genre)
+        {
+            case 0: paGS.enabled = onoff; break;
+            case 1: paSS.enabled = onoff; break;
+        }
     }
 }

@@ -14,10 +14,13 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   id: 2
   name: "\u30E0\u30E9\u30AF\u30E2"
+  info: 
   addDamage: 20
+  weaponGenre: 1
   maxEndurance: 10
-  nowEndurance: 0
+  heal: 5
   percent: 100
-  gameObject: {fileID: 0}
+  gearObj: {fileID: 0}
+  inveObj: {fileID: 0}
   color: {r: 1, g: 0, b: 0, a: 1}
   image: {fileID: 21300000, guid: 32fc13846f9df854c9c3b9c8dbccd01a, type: 3}

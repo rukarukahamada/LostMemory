@@ -33,7 +33,7 @@ public class PlayerControler : MonoBehaviour
 
     [SerializeField] private Player_SP_Manager playersp;//
 
-    PlayerSPData spData;
+    PlayerStatus spData;
 
     [SerializeField] private restArea restArea;
     public float movementThreshold = 0.01f; // ����ȉ��̑��x�́u�~�܂��Ă���v�ƌ��Ȃ�//
@@ -68,7 +68,7 @@ public class PlayerControler : MonoBehaviour
 
         animator = GetComponent<Animator>();
 
-        spData = GetComponent<PlayerSPData>();
+        spData = GetComponent<PlayerStatus>();
 
         UpdateHealCountUI();
 

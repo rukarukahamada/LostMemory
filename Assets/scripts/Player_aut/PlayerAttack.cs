@@ -4,7 +4,6 @@ using UnityEngine.InputSystem;
 
 public class PlayerAttack : MonoBehaviour
 {
-    [SerializeField, Header("‰Šúƒ_ƒ")] public int damage = 60;
     [SerializeField, Header("+•Ší‰Î—Í")] public int atc_damage;
     [SerializeField, Header("UŒ‚Œã‚Ì–³–h”õŠÔ")] float act_freeze;
     [SerializeField, Header("’ÇŒ‚‚Ìó•tŠÔ")] float atk_wait;
@@ -17,6 +16,7 @@ public class PlayerAttack : MonoBehaviour
     [SerializeField] PlayerInput pinp;
     [SerializeField] PlayerControler playerControler;
     [SerializeField] GameObject[] effect;
+    ParticleSystem[] par = new ParticleSystem[5];
     [SerializeField] GameObject smoke;
 
     //’ÊíUŒ‚Œn
@@ -29,7 +29,7 @@ public class PlayerAttack : MonoBehaviour
     bool falling;
     [SerializeField] Vector3 localG;
 
-    PlayerSPData spData;
+    PlayerStatus spData;
 
     //Œ»İ‚Ìó‘Ô
     int condition;
@@ -38,6 +38,7 @@ public class PlayerAttack : MonoBehaviour
     float timer;
 
     bool ror;
+    PlayerEffect[] sp = new PlayerEffect[5];
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -49,18 +50,33 @@ public class PlayerAttack : MonoBehaviour
         invincibleLayer = LayerMask.NameToLayer("Invincible");
         falling = false;
 
-        spData = GetComponent<PlayerSPData>();
+        spData = GetComponent<PlayerStatus>();
 
         condition = 1;
         nowAttack = false;
         timer = 0;
         ror = false;
+
+        for (int i = 0; i < effect.Length; i++)
+        {
+            par[i] = effect[i].GetComponent<ParticleSystem>();
+            sp[i] = effect[i].GetComponent<PlayerEffect>();
+        }
+    }
+
+    public void SetColor(Color color)
+    {
+        foreach (var effect in par)
+        {
+            var main = effect.main;
+            main.startColor = new ParticleSystem.MinMaxGradient(color);
+        }
     }
 
     // Update is called once per frame
     void Update()
     {
-
+        if (!enabled) return;
         Vector2 v2 = pinp.actions["Move"].ReadValue<Vector2>();
         bool isAttack = pinp.actions["Attack"].WasPressedThisFrame(); //UŒ‚ƒL[“ü—Í‚ÌŒŸ’m
 
@@ -162,7 +178,6 @@ public class PlayerAttack : MonoBehaviour
             }
         }
 
-        PlayerEffect sp;
         //UŒ‚
         if (isAttack && spData.sp > 0) 
         {
@@ -179,8 +194,7 @@ public class PlayerAttack : MonoBehaviour
                     effect[0].SetActive(true);
                     rb.AddForce(Vector3.right * transform.localScale.x * takkuru, ForceMode.Impulse);
                     StartCoroutine(FirstAttack());
-                    sp = effect[0].GetComponent<PlayerEffect>();
-                    spData.Prosess(sp.DownSp);
+                    spData.Prosess(sp[0].DownSp);
                     break;
 
                 //“ñ‰ñ–ÚUŒ‚
@@ -188,8 +202,7 @@ public class PlayerAttack : MonoBehaviour
                     condition = 0;
                     effect[1].SetActive(true);
                     StartCoroutine(SecondAttack());
-                    sp = effect[1].GetComponent<PlayerEffect>();
-                    spData.Prosess(sp.DownSp);
+                    spData.Prosess(sp[1].DownSp);
                     break;
 
                 //ƒ_ƒbƒVƒ…UŒ‚
@@ -202,8 +215,7 @@ public class PlayerAttack : MonoBehaviour
 
                     effect[4].SetActive(true);
                     StartCoroutine(DashAttack());
-                    sp = effect[4].GetComponent<PlayerEffect>();
-                    spData.Prosess(sp.DownSp);
+                    spData.Prosess(sp[4].DownSp);
                     break;
 
                 //—‰ºUŒ‚
@@ -220,8 +232,7 @@ public class PlayerAttack : MonoBehaviour
                     effect[4].SetActive(false);
                     falling = true;
 
-                    sp = effect[3].GetComponent<PlayerEffect>();
-                    spData.Prosess(sp.DownSp);
+                    spData.Prosess(sp[3].DownSp);
                     break;
 
                 //‰ñ”ğUŒ‚
@@ -231,8 +242,7 @@ public class PlayerAttack : MonoBehaviour
                     timer = 0;
                     ror = false;
                     StartCoroutine(FirstAttack());
-                    sp = effect[2].GetComponent<PlayerEffect>();
-                    spData.Prosess(sp.DownSp);
+                    spData.Prosess(sp[2].DownSp);
                     break;
             }
             playerControler.enabled = false;

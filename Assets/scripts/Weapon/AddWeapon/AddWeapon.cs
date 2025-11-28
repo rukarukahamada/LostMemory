@@ -22,9 +22,10 @@ public class AddWeapon : MonoBehaviour
         GameObject parent = GameObject.Find("Canvas");
         setWeaponList = parent.transform.Find("menuCanvas/menuScreen/menu_Gear/WeaponList/Scroll View/Viewport/Content-Weapon");
         setItemList = parent.transform.Find("menuCanvas/menuScreen/menu_Inventory/Scroll View/Viewport/Content");
+        if (setItemList == null) Debug.Log(" Canvas ‚ª“ñ‚ÂˆÈã‘¶İ‚µ‚Ä‚¢‚é‰Â”\«‚ª‚ ‚è‚Ü‚·");
 
         weaponData = data.FindWithID(no);
-        if (weaponData == null) Debug.Log("dkkvhzsjkdvkljkfnwaiehs");
+        if (weaponData == null) Debug.Log("‚»‚ñ‚È•Ší‚Í‘¶İ‚µ‚È‚¢‚í");
         weaponOption = weaponData.GearList;
         name = weaponData.Name;
         inventoryOption = weaponData.MenuList;
