@@ -34,7 +34,6 @@ public class W_Point_R : MonoBehaviour
 
     public float fadespeed = 0.5f;
 
-    RoomManager roomManager;
 
 
     //[SerializeField]

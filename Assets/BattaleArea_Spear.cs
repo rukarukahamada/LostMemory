@@ -1,10 +1,7 @@
 using UnityEngine;
 
-public class Room : MonoBehaviour
+public class BattaleArea_Spear : MonoBehaviour
 {
-    [Header("ルームナンバー"), SerializeField]
-    public int room_Num;
-
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
