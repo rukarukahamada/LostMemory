@@ -1,4 +1,5 @@
 using System.Collections;
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -10,17 +11,19 @@ public class PlayerAttackSS : MonoBehaviour
     [SerializeField, Header("回避切りの受付時間")] float ror_wait;
     [SerializeField, Header("ダッシュ攻撃の移動する速度")] float dashmove;
     [SerializeField, Header("ダッシュ攻撃の移動する時間(1/10される)")] public float dashtime;
+    [SerializeField, Header("空中の受付拒否時間(1/10される)")] public float airtime;
     [SerializeField, Header("一回目の攻撃時の前進")] float takkuru;
 
     [SerializeField] Rigidbody rb;
     [SerializeField] PlayerInput pinp;
     [SerializeField] PlayerControler playerControler;
     [SerializeField] GameObject[] effect;
-    ParticleSystem[] par = new ParticleSystem[5];
+    ParticleSystem[] par = new ParticleSystem[7];
 
-    int condition;
+    PlayerEffect_SS[] sp = new PlayerEffect_SS[7];
+
     bool changCon = false;
-    PlayerStatus spData;
+    PlayerStatus playerData;
     
     int attackCount;
     float countReset;
@@ -32,7 +35,15 @@ public class PlayerAttackSS : MonoBehaviour
 
     bool rot;
     float rot_time;
-    bool eva = false;
+
+    bool isAir = false;
+    bool eva;
+
+    private void Awake()
+    {
+        foreach (var effect in effect)
+            effect.SetActive(false);
+    }
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -41,9 +52,27 @@ public class PlayerAttackSS : MonoBehaviour
         if (pinp == null) pinp = GetComponent<PlayerInput>();
         if (playerControler == null) playerControler = GetComponent<PlayerControler>();
         invincibleLayer = LayerMask.NameToLayer("Invincible");
-        spData = GetComponent<PlayerStatus>();
-        condition = 1;
+        playerData = GetComponent<PlayerStatus>();
+        playerData.condition = 1;
         attackCount = 0;
+    }
+
+    public void SetColor(Color color)
+    {
+        if (par[0] == null) 
+        {
+            for (int i = 0; i < effect.Length; i++)
+            {
+                par[i] = effect[i].transform.GetChild(0).GetComponent<ParticleSystem>();
+                sp[i] = effect[i].GetComponent<PlayerEffect_SS>();
+            }
+        }
+        Debug.Log(sp[0]);
+        foreach (var effect in par)
+        {
+            var main = effect.main;
+            main.startColor = new ParticleSystem.MinMaxGradient(color);
+        }
     }
 
     // Update is called once per frame
@@ -55,11 +84,11 @@ public class PlayerAttackSS : MonoBehaviour
 
         if (!changCon)
         {
-            if (!playerControler.isGround) condition = 4;   //空中
-            else if (v2.x != 0 && pinp.actions["Sprint"].IsPressed()) condition = 3; //ダッシュ
+            if (!playerControler.isGround) playerData.condition = 4;   //空中
+            else if (v2.x != 0 && pinp.actions["Sprint"].IsPressed()) playerData.condition = 3; //ダッシュ
             else if (gameObject.layer == invincibleLayer) { rot = true; rot_time = 0; }
-            else if (attackCount >= 3) condition = 2;
-            else condition = 1;
+            else if (attackCount >= 3) playerData.condition = 2;
+            else playerData.condition = 1;
         }
         if (rot)
         {
@@ -69,13 +98,13 @@ public class PlayerAttackSS : MonoBehaviour
                 rot_time = 0;
                 rot = false;
             }
-            else condition = 5;
+            else playerData.condition = 5;
         }
 
-        if (isAttack && spData.sp > 0)
+        if (isAttack && playerData.sp > 0 && !isAir && !eva) 
         {
             playerControler.enabled = false;
-            switch (condition)
+            switch (playerData.condition)
             {
                 case 0://攻撃させない
                     break;
@@ -112,20 +141,26 @@ public class PlayerAttackSS : MonoBehaviour
     /// </summary>
     IEnumerator NormalAttack()
     {
-        condition = 0;
+        playerData.condition = 0;
         changCon = true;
         countReset = 0;
         attackCount++;
         rb.AddForce(Vector3.right * transform.localScale.x * takkuru, ForceMode.Impulse);
-        /*攻撃エフェクトを出す
-        if(attackCount==2) 二回目の斬撃
-        else 一回目と三回目の斬撃*/
+        if (attackCount == 2)
+        {
+            effect[1].SetActive(true);
+            playerData.Prosess(sp[1].DownSp);
+        }
+        else
+        {
+            effect[0].SetActive(true);
+            playerData.Prosess(sp[0].DownSp);
+        }
         yield return new WaitForSeconds(act_freeze);
         changCon = false;
         playerControler.enabled = true;
-        /* すべて非表示
-        foreach(GameObject sl in effect)
-            sl.SetActive(false);*/
+        effect[0].SetActive(false);
+        effect[1].SetActive(false);
     }
 
     /// <summary>
@@ -133,19 +168,20 @@ public class PlayerAttackSS : MonoBehaviour
     /// </summary>
     IEnumerator FinishAttack()
     {
-        condition = 0;
+        playerData.Prosess(sp[2].DownSp);
+        playerData.condition = 0;
         changCon = true;
         countReset = 0;
         attackCount = 0;
         rb.AddForce(Vector3.right * transform.localScale.x * takkuru, ForceMode.Impulse);
-        /*エフェクトを出す
-        effect[n].SetActive(true);*/
-        yield return new WaitForSeconds(act_freeze);
+        effect[2].SetActive(true);
+        yield return new WaitForSeconds(act_freeze * 1.12f);
         changCon = false;
         playerControler.enabled = true;
-        //effect[n].SetActive(false);
+        effect[2].SetActive(false);
     }
 
+    //攻撃回数のリセッター
     void AttackCountReSetter()
     {
         countReset += Time.deltaTime;
@@ -162,22 +198,25 @@ public class PlayerAttackSS : MonoBehaviour
     /// <returns></returns>
     IEnumerator DashAttack()
     {
-        condition = 0;
+        playerData.Prosess(sp[4].DownSp);
+        playerData.condition = 0;
         countReset = 0;
         attackCount++;
         rb.constraints = RigidbodyConstraints.FreezeRotation | RigidbodyConstraints.FreezePositionY;
         rb.useGravity = false;
         rb.linearVelocity = new Vector3(transform.localScale.x * dashmove, 0, 0);
-        //プレイヤーに当たり判定をつける  レイヤーをいじるのか否か 判定かコライダーか
+        effect[3].SetActive(true);
 
         yield return new WaitForSeconds(dashtime * 0.1f);
-        //プレイヤーの当たり判定を消す
-        //effect[n].SetActive(true);
-        rb.constraints = RigidbodyConstraints.FreezeRotation;
+        effect[3].SetActive(false);
+        effect[4].SetActive(true);
+        rb.constraints = RigidbodyConstraints.FreezeAll;
 
-        yield return new WaitForSeconds(act_freeze);
+        yield return new WaitForSeconds(act_freeze * 1.3f);
+        rb.constraints = RigidbodyConstraints.FreezeRotation | RigidbodyConstraints.FreezePositionZ;
+        rb.useGravity = true;
         playerControler.enabled = true;
-        //effect[n].SetActive(False);
+        effect[4].SetActive(false);
     }
 
     /// <summary>
@@ -185,29 +224,34 @@ public class PlayerAttackSS : MonoBehaviour
     /// </summary>
     IEnumerator AirAttack()
     {
-        condition = 0;
+        playerData.Prosess(sp[5].DownSp);
+        playerData.condition = 0;
         countReset = 0;
         attackCount++;
         air = true;
         wait = 0;
-        //effect[n].SetActive(true);
+        effect[5].SetActive(true);
+        isAir = true; 
         yield return null;
     }
     void Air()
     {
         wait += Time.deltaTime;
-        if (wait >= act_freeze) playerControler.enabled = true;
-        if(wait >= atk_wait)
+        if (wait >= airtime * 0.1f) 
         {
+            playerControler.enabled = true;
             air = false;
-            //effect[n].SetActive(false);
+            effect[5].SetActive(false);
             wait = 0;
+            isAir = false;
         }
         if (playerControler.isGround)
         {
             air = false;
-            //effect[n].SetActive(false);
-            wait = 0;
+            effect[5].SetActive(false);
+            wait = 0; 
+            playerControler.enabled = true;
+            isAir = false;
         }
     }
 
@@ -216,19 +260,27 @@ public class PlayerAttackSS : MonoBehaviour
     /// </summary>
     IEnumerator Evasion()
     {
-        condition = 0;
+        playerData.Prosess(sp[6].DownSp);
+        playerData.condition = 0;
         rot_time = 0;
         rot = false;
         countReset = 0;
         attackCount++;
-        eva = true;
+        effect[6].SetActive(true);
         wait = 0;
-        //effect[n].SetActive(true);
+        eva = true;
+        playerControler.enabled = false;
         yield return null;
     }
     void EvaAttack()
     {
         wait += Time.deltaTime;
-
+        if (wait >= act_freeze)
+        {
+            playerControler.enabled = true;
+            effect[6].SetActive(false);
+            wait = 0;
+            eva = false;
+        }
     }
 }

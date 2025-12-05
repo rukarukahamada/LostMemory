@@ -29,10 +29,7 @@ public class PlayerAttack : MonoBehaviour
     bool falling;
     [SerializeField] Vector3 localG;
 
-    PlayerStatus spData;
-
-    //åªç›ÇÃèÛë‘
-    int condition;
+    PlayerStatus playerData;
 
     bool nowAttack;
     float timer;
@@ -50,22 +47,25 @@ public class PlayerAttack : MonoBehaviour
         invincibleLayer = LayerMask.NameToLayer("Invincible");
         falling = false;
 
-        spData = GetComponent<PlayerStatus>();
+        playerData = GetComponent<PlayerStatus>();
 
-        condition = 1;
+        playerData.condition = 1;
         nowAttack = false;
         timer = 0;
         ror = false;
-
-        for (int i = 0; i < effect.Length; i++)
-        {
-            par[i] = effect[i].GetComponent<ParticleSystem>();
-            sp[i] = effect[i].GetComponent<PlayerEffect>();
-        }
     }
 
     public void SetColor(Color color)
     {
+        if(par[0] == null)
+        {
+            for (int i = 0; i < effect.Length; i++)
+            {
+                par[i] = effect[i].GetComponent<ParticleSystem>();
+                sp[i] = effect[i].GetComponent<PlayerEffect>();
+            }
+        }
+
         foreach (var effect in par)
         {
             var main = effect.main;
@@ -84,22 +84,22 @@ public class PlayerAttack : MonoBehaviour
         {
             //É_ÉbÉVÉÖ
             if (v2.x != 0 && pinp.actions["Sprint"].IsPressed())
-                condition = 3;
+                playerData.condition = 3;
             else
-                condition = 1;
+                playerData.condition = 1;
 
             //âΩéñÇ‡Ç»Ç≠íÖín
-            if (condition == 4 && playerControler.isGround)
-                condition = 1;
+            if (playerData.condition == 4 && playerControler.isGround)
+                playerData.condition = 1;
         }
 
         //óéâ∫
         if (!playerControler.isGround)
-            condition = 4;
+            playerData.condition = 4;
 
         if (gameObject.layer == invincibleLayer)
         {
-            condition = 5;
+            playerData.condition = 5;
             ror = true;
             timer = 0;
         }
@@ -117,7 +117,7 @@ public class PlayerAttack : MonoBehaviour
                 foreach (var attack in effect)
                     attack.SetActive(false);
 
-                condition = 1;
+                playerData.condition = 1;
             }
             if (pinp.actions["Attack"].WasPressedThisFrame())
             {
@@ -136,7 +136,7 @@ public class PlayerAttack : MonoBehaviour
             {
                 firstAtt = false;
                 timer = 0;
-                condition = 3;
+                playerData.condition = 3;
 
                 foreach (var attack in effect)
                     attack.SetActive(false);
@@ -169,20 +169,20 @@ public class PlayerAttack : MonoBehaviour
         if (ror)
         {
             timer += Time.deltaTime;
-            condition = 5;
+            playerData.condition = 5;
             if (timer >= ror_wait)
             {
                 timer = 0;
-                condition = 1;
+                playerData.condition = 1;
                 ror = false;
             }
         }
 
         //çUåÇ
-        if (isAttack && spData.sp > 0) 
+        if (isAttack && playerData.sp > 0) 
         {
             nowAttack = true;
-            switch (condition)
+            switch (playerData.condition)
             {
                 //çUåÇÇ≥ÇπÇ»Ç¢
                 case 0:
@@ -190,24 +190,24 @@ public class PlayerAttack : MonoBehaviour
 
                 //í èÌèÛë‘
                 case 1:
-                    condition = 0;
+                    playerData.condition = 0;
                     effect[0].SetActive(true);
                     rb.AddForce(Vector3.right * transform.localScale.x * takkuru, ForceMode.Impulse);
                     StartCoroutine(FirstAttack());
-                    spData.Prosess(sp[0].DownSp);
+                    playerData.Prosess(sp[0].DownSp);
                     break;
 
                 //ìÒâÒñ⁄çUåÇ
                 case 2:
-                    condition = 0;
+                    playerData.condition = 0;
                     effect[1].SetActive(true);
                     StartCoroutine(SecondAttack());
-                    spData.Prosess(sp[1].DownSp);
+                    playerData.Prosess(sp[1].DownSp);
                     break;
 
                 //É_ÉbÉVÉÖçUåÇ
                 case 3:
-                    condition = 0;
+                    playerData.condition = 0;
 
                     rb.constraints = RigidbodyConstraints.FreezeRotation | RigidbodyConstraints.FreezePositionY;
                     rb.useGravity = false;
@@ -215,12 +215,12 @@ public class PlayerAttack : MonoBehaviour
 
                     effect[4].SetActive(true);
                     StartCoroutine(DashAttack());
-                    spData.Prosess(sp[4].DownSp);
+                    playerData.Prosess(sp[4].DownSp);
                     break;
 
                 //óéâ∫çUåÇ
                 case 4:
-                    condition = 0;
+                    playerData.condition = 0;
 
                     rb.useGravity = false;
                     rb.constraints = RigidbodyConstraints.FreezePositionX | RigidbodyConstraints.FreezeRotation;
@@ -232,17 +232,17 @@ public class PlayerAttack : MonoBehaviour
                     effect[4].SetActive(false);
                     falling = true;
 
-                    spData.Prosess(sp[3].DownSp);
+                    playerData.Prosess(sp[3].DownSp);
                     break;
 
                 //âÒîçUåÇ
                 case 5:
-                    condition = 0;
+                    playerData.condition = 0;
                     effect[2].SetActive(true);
                     timer = 0;
                     ror = false;
                     StartCoroutine(FirstAttack());
-                    spData.Prosess(sp[2].DownSp);
+                    playerData.Prosess(sp[2].DownSp);
                     break;
             }
             playerControler.enabled = false;
@@ -257,7 +257,7 @@ public class PlayerAttack : MonoBehaviour
     {
         //ìÒíiäKñ⁄ÇÃçUåÇÇ™â¬î\Ç…Ç»ÇÈ
         yield return new WaitForSeconds(act_freeze);
-        condition = 2;
+        playerData.condition = 2;
         rb.constraints = RigidbodyConstraints.FreezeRotation | RigidbodyConstraints.FreezePositionZ;
         rb.useGravity = true;
 
@@ -277,7 +277,7 @@ public class PlayerAttack : MonoBehaviour
         foreach (var attack in effect)
             attack.SetActive(false);
         nowAttack = false;
-        condition = 1;
+        playerData.condition = 1;
     }
 
     /// <summary>
@@ -301,6 +301,6 @@ public class PlayerAttack : MonoBehaviour
         yield return new WaitForSeconds(atk_wait);
         playerControler.enabled = true;
         rb.constraints = RigidbodyConstraints.FreezeRotation;
-        condition = 1;
+        playerData.condition = 1;
     }
 }

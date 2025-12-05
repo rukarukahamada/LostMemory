@@ -16,8 +16,6 @@ public class W_GetStatusData : MonoBehaviour
 
         SetData(0);
         SetData(1);
-
-
     }
 
     public void SetData(int i)

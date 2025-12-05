@@ -6,6 +6,7 @@ public class PlayerStatus : MonoBehaviour
     private ExampleModel model;
     public float sp;
     public int damage = 60;
+    public int condition = 0;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
