@@ -51,7 +51,7 @@ public class Player_SP_Manager : MonoBehaviour
 
         //秒間に増やす数。
         [SerializeField]
-        public float increaseRate  = 100f;
+        public float increaseRate  = 150f;
         /// <summary>
         /// 変更数消費-スタミナ消費
         /// </summary>
