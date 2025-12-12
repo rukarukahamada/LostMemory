@@ -31,6 +31,7 @@ public class EnemyAttack : MonoBehaviour
             emsc.attack = false;
             plsc = collision.GetComponent<PlayerControler>();
             plsc.hp -= emsc.damage;
+            plsc.CancelHeal();
             timer = 0;
             gameObject.SetActive(false);
             Debug.Log("hit");
