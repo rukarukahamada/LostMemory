@@ -1,6 +1,7 @@
 using UnityEngine;
 using System.Collections;
 using UnityEngine.UI;
+using System;
 
 public class Enemy_HP_Manager : MonoBehaviour
 {
@@ -19,6 +20,12 @@ public class Enemy_HP_Manager : MonoBehaviour
 
     public GameObject MainEnemyHP_Prefab; // 赤バーのプレハブ
     public GameObject EnemyHP_Prefab; // 灰バーのプレハブ
+
+    // ★ボスHPバースクリプト（赤バー + 灰バー）への参照
+    public BossHP bossHPBar;
+    public GameObject BossHPbar;
+
+    public event Action OnBossDead;
 
     [SerializeField] public Transform hpBarAnchor; // HPバーの表示位置（敵の頭上など）
 
@@ -100,8 +107,15 @@ public class Enemy_HP_Manager : MonoBehaviour
         if (Mathf.Abs(previousHP - HP) > 0.01f)
         {
             HP = Mathf.Clamp(HP, 0, MAXHP);
+
             UpdateHPBar();
             previousHP = HP;
+
+            // ★ Boss HPバーも更新
+            if (bossHPBar != null)
+            {
+                bossHPBar.SetHP(HP, MAXHP);
+            }
         }
 
         // 灰色バーが赤色バーより大きい場合、ゆっくり追従させる（演出）
@@ -118,8 +132,11 @@ public class Enemy_HP_Manager : MonoBehaviour
             MAXHPchange = MAXHP;
 
             // HPバーの最大値を更新
-            Main_Enemy_HP.main_Enemy_HP_Slider.maxValue = MAXHP;
-            enemy_HP.enemy_HP_slider.maxValue = MAXHP;
+            if (BossHPbar != null)
+            {
+                Main_Enemy_HP.main_Enemy_HP_Slider.maxValue = MAXHP;
+                enemy_HP.enemy_HP_slider.maxValue = MAXHP;
+            }
         }
 
         // HPがMAXHPを超えてしまったら調整（例：回復）
@@ -146,9 +163,20 @@ public class Enemy_HP_Manager : MonoBehaviour
         // HPが0以下になったら敵本体とHPバーを破壊
         if (HP <= 0)
         {
-            Destroy(gameObject); // 敵を削除
-            Destroy(Main_enemy_HP); // 赤バー削除
-            Destroy(Enemy_HP); // 灰バー削除
+            OnBossDead?.Invoke();
+
+            // HPバー削除
+            if (Main_enemy_HP != null)
+                Destroy(Main_enemy_HP);
+
+            if (Enemy_HP != null)
+                Destroy(Enemy_HP);
+
+            if (BossHPbar != null)
+                Destroy(BossHPbar);
+
+            // ★ 最後に敵本体を破壊
+            Destroy(gameObject);
         }
         //----------------------------------------------------------
     }

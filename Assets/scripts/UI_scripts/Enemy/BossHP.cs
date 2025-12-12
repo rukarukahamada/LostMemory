@@ -1,35 +1,110 @@
 using UnityEngine;
+using System.Collections;
+using UnityEngine.UI;
+using TMPro;
 
-public class BossHP: MonoBehaviour
+
+public class BossHP : MonoBehaviour
 {
-    public float maxHP = 1000;
-    private float currentHP;
+    public Enemy_HP_Manager hpManager;  // ★ 必須：連動元（Enemy_HP_Manager）
 
-    [SerializeField] private BossHPBar hpBar;
+    public Main_Enemy_HP Main_Enemy_HP; // 赤バー
+    public Enemy_HP enemy_HP;          // 灰バー
+    public Slider bossSlider;
 
-    void Start()
+    public TMP_Text BossNameText;
+    public string bossName = "Boss";
+
+    private float previousHP;          // HP変化検知用
+    private float previousMaxHP;       // MAXHP変化検知用
+
+    public float HPspeed = 0.05f; // 灰バーの追従速度
+
+    public FadeUIController fadeUI;
+
+    
+    void Awake()
     {
-        currentHP = maxHP;
-        hpBar.SetMaxHP(maxHP);
+        if (hpManager == null)
+        {
+            Debug.LogError("BossHP に Enemy_HP_Manager が設定されていません");
+            return;
+        }
+
+        // 初期同期
+        previousHP = hpManager.HP;
+        previousMaxHP = hpManager.MAXHP;
+
+        UpdateHPBar();
+
+        hpManager.OnBossDead += OnBossDead;
+
+        BossNameText.text = bossName;
     }
 
-    // ダメージを受けた際にHPを更新
-    public void TakeDamage(float damage)
+    void Update()
     {
-        currentHP -= damage;
-        currentHP = Mathf.Clamp(currentHP, 0, maxHP);
+        if (hpManager == null) return;
 
-        hpBar.SetHP(currentHP);
-
-        if (currentHP <= 0)
+        // ★ Enemy_HP_Manager の HP が変化したら更新
+        if (Mathf.Abs(previousHP - hpManager.HP) > 0.01f)
         {
-            Die();
+            UpdateHPBar();
+            previousHP = hpManager.HP;
+        }
+
+        // ★ Enemy_HP_Manager の MAXHP が変わったらスライダーの最大値を更新
+        if (Mathf.Abs(previousMaxHP - hpManager.MAXHP) > 0.01f)
+        {
+            Main_Enemy_HP.main_Enemy_HP_Slider.maxValue = hpManager.MAXHP;
+            enemy_HP.enemy_HP_slider.maxValue = hpManager.MAXHP;
+            previousMaxHP = hpManager.MAXHP;
+        }
+
+        // ★ 灰バーの追従アニメ処理
+        if (enemy_HP.enemy_HP_slider.value > Main_Enemy_HP.main_Enemy_HP_Slider.value)
+        {
+            StartCoroutine(DelayGrayBar());
         }
     }
 
-    void Die()
+    // 灰バーをゆっくり減らす
+    IEnumerator DelayGrayBar()
     {
-        hpBar.SetHP(0);  // 死亡時にはHPを0に
-        Destroy(gameObject);  // ボスオブジェクトを削除
+        yield return new WaitForSeconds(1f);
+
+        if (enemy_HP.enemy_HP_slider.value > Main_Enemy_HP.main_Enemy_HP_Slider.value)
+        {
+            enemy_HP.enemy_HP_slider.value -= HPspeed;
+        }
+    }
+
+    // HPバーの更新（Enemy_HP_Manager の値をそのまま使う）
+    void UpdateHPBar()
+    {
+        if (Main_Enemy_HP != null)
+        {
+            Main_Enemy_HP.main_Enemy_HP_Slider.maxValue = hpManager.MAXHP;
+            Main_Enemy_HP.main_Enemy_HP_Slider.value = hpManager.HP;
+        }
+
+        if (enemy_HP != null)
+        {
+            enemy_HP.enemy_HP_slider.maxValue = hpManager.MAXHP;
+            enemy_HP.enemy_HP_slider.value = hpManager.HP;
+        }
+    }
+    public void SetHP(float hp, float maxHp)
+    {
+        bossSlider.maxValue = maxHp;
+        bossSlider.value = hp;
+    }
+
+    void OnBossDead()
+    {
+        fadeUI.PlayFade("Boss Defeated!");
+        Debug.Log("ボス撃破");
+        this.enabled = false;
+        Destroy(gameObject);
     }
 }
