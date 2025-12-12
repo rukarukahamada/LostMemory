@@ -19,9 +19,6 @@ public class WeaponLifeView : MonoBehaviour
         text.text = view.ToString();
         image.fillAmount = (float)view / weaponHP;
         weaponImage.sprite = wepim;
-        if (bre)
-            breakCheck.SetActive(true);
-        else
-            breakCheck.SetActive(false);
+        breakCheck.SetActive(bre);
     }
 }

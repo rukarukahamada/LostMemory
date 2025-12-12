@@ -48,7 +48,7 @@ public class Gear : MonoBehaviour
     {
         var player = GameObject.Find("player ex").gameObject;
         if (player == null)
-            Debug.Log("Playerの名前が変更されています、用修正");
+            Debug.LogError("Playerの名前が変更されています");
         input = player.GetComponent<PlayerInput>();
         UIMap = input.actions.FindActionMap("UI");
         statusData = input.GetComponent<W_GetStatusData>();
