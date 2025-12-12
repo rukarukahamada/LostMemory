@@ -15,10 +15,10 @@ MonoBehaviour:
   id: 2
   name: "\u30E0\u30E9\u30AF\u30E2"
   info: 
-  addDamage: 20
-  weaponGenre: 1
-  maxEndurance: 10
-  heal: 5
+  addDamage: 65
+  weaponGenre: 0
+  maxEndurance: 15
+  heal: 1
   percent: 100
   gearObj: {fileID: 0}
   inveObj: {fileID: 0}

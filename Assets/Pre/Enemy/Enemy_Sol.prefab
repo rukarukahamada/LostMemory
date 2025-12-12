@@ -87,7 +87,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   MAXHP: 1200
   HPspeed: 0.05
-  HP: 1
+  HP: 1200
   Main_Enemy_HP: {fileID: 0}
   enemy_HP: {fileID: 0}
   Main_enemy_HP: {fileID: 0}
