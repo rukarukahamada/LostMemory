@@ -30,6 +30,7 @@ public class PlayerEffect : MonoBehaviour
 
     private void OnEnable()
     {
+        if(playeratt == null) return;
         coll.enabled = true;
         if (all)
         {
