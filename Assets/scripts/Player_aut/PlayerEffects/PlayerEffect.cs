@@ -1,12 +1,9 @@
-using System.Collections;
-using Unity.VisualScripting;
 using UnityEngine;
 
 public class PlayerEffect : MonoBehaviour
 {
     [SerializeField] Collider coll;
     PlayerAttack playeratt;
-    [SerializeField] Enemy_HP_Manager enemyHP;
     int attack;
 
     [SerializeField] float angle;
@@ -26,13 +23,9 @@ public class PlayerEffect : MonoBehaviour
 
     private void Start()
     {
-        GameObject SpMana = GameObject.Find("Player_SP_Manager");
-        Debug.Log(SpMana.name);
-
         if (magni < 0) magni = 1;
         if (damage == 0) damage = 1;
         playeratt = transform.root.gameObject.GetComponent<PlayerAttack>();
-        attack = Mathf.FloorToInt(playeratt.atc_damage * magni);
     }
 
     private void OnEnable()
@@ -45,6 +38,7 @@ public class PlayerEffect : MonoBehaviour
         }
         if (dash)
             timer = 0;
+        attack = Mathf.FloorToInt(playeratt.atc_damage * magni);
     }
 
     private void Update()
@@ -63,7 +57,7 @@ public class PlayerEffect : MonoBehaviour
         {
             if (!dash)
                 coll.enabled = false;
-            enemyHP = other.GetComponent<Enemy_HP_Manager>();
+            Enemy_HP_Manager enemyHP = other.GetComponent<Enemy_HP_Manager>();
 
             var targetDir = other.transform.position - transform.position;
             var targetDis = targetDir.magnitude;
@@ -73,7 +67,7 @@ public class PlayerEffect : MonoBehaviour
             float innerProduct2 = 0f;
 
             if (all) 
-                Damage();
+                Damage(enemyHP);
             else
             {
                 if (front || dash)
@@ -83,16 +77,14 @@ public class PlayerEffect : MonoBehaviour
                     innerProduct2 = Vector2.Dot(transform.up, targetDir.normalized);
 
                 if ((innerProduct1 > cosHalf && targetDis < maxDi) || (innerProduct2 > cosHalf && targetDis < maxDi))
-                    Damage();
+                    Damage(enemyHP);
             }
         }
     }
 
-    void Damage()
+    void Damage(Enemy_HP_Manager enemyHP)
     {
-        Debug.Log("hit");
         enemyHP.HP -= attack;
-        enemyHP = null;
         wl.UseWeapon(damage);
     }
 }
