@@ -167,8 +167,8 @@ public class WeaponLife : MonoBehaviour
    
     void SetScript(int genre, int ms)
     {
-        paGS.enabled = (genre == (int)W_StatusData.WeaponGenre.greatSword);
-        paSS.enabled = (genre == (int)W_StatusData.WeaponGenre.straightSwoad);
+        paGS.enabled = (genre == (int)W_StatusData.WeaponGenre.大剣);
+        paSS.enabled = (genre == (int)W_StatusData.WeaponGenre.直剣);
 
         switch (genre) //武器種ごとに実行するコードを変える
         {
@@ -191,7 +191,7 @@ public class WeaponLife : MonoBehaviour
             case 0: return paGS.enabled;
             case 1: return paSS.enabled;
         }
-        Debug.Log("このテキストが出るのはおかしいよ");
+        Debug.LogError("このテキストが出るのはおかしいよ");
         return false;
     }
 

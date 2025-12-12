@@ -11,6 +11,7 @@ public class WeapoData : MonoBehaviour
     public int max;
     public int heal;
     public int healP;
+    public int type;
 
     private void Start()
     {
@@ -22,5 +23,6 @@ public class WeapoData : MonoBehaviour
         max = data.MaxEndurance;
         heal = data.Heal;
         healP = data.Percent;
+        type = data.Genre;
     }
 }

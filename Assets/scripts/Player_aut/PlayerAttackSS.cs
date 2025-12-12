@@ -18,7 +18,7 @@ public class PlayerAttackSS : MonoBehaviour
     [SerializeField] PlayerInput pinp;
     [SerializeField] PlayerControler playerControler;
     [SerializeField] GameObject[] effect;
-    ParticleSystem[] par = new ParticleSystem[7];
+    ParticleSystem[] par = new ParticleSystem[8];
 
     PlayerEffect_SS[] sp = new PlayerEffect_SS[7];
 
@@ -59,15 +59,20 @@ public class PlayerAttackSS : MonoBehaviour
 
     public void SetColor(Color color)
     {
+        int no = 0;
         if (par[0] == null) 
         {
             for (int i = 0; i < effect.Length; i++)
             {
-                par[i] = effect[i].transform.GetChild(0).GetComponent<ParticleSystem>();
+                int childCount = effect[i].transform.childCount;
+                for (int j = 0; j < childCount; j++) 
+                {
+                    par[no] = effect[i].transform.GetChild(j).GetComponent<ParticleSystem>();
+                    no++;
+                }
                 sp[i] = effect[i].GetComponent<PlayerEffect_SS>();
             }
         }
-        Debug.Log(sp[0]);
         foreach (var effect in par)
         {
             var main = effect.main;

@@ -200,10 +200,8 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 6130743891494267744}
-  - component: {fileID: 1192532683261690698}
   - component: {fileID: 5405479747346521947}
   - component: {fileID: 2342120488104572005}
-  - component: {fileID: 3005394770054880884}
   m_Layer: 0
   m_Name: Effect
   m_TagString: Untagged
@@ -226,29 +224,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 7588742870014473299}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &1192532683261690698
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 394077192106814567}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: dc4771638dcd36140802642c3e561bfb, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  coll: {fileID: 3005394770054880884}
-  angle: 200
-  maxDi: 5
-  magni: 1.5
-  front: 0
-  top: 1
-  all: 0
-  dash: 0
-  wl: {fileID: 6702234755326441845}
-  damage: 1
-  downSP: 50
 --- !u!198 &5405479747346521947
 ParticleSystem:
   m_ObjectHideFlags: 0
@@ -5107,27 +5082,6 @@ ParticleSystemRenderer:
   m_MeshWeighting2: 1
   m_MeshWeighting3: 1
   m_MaskInteraction: 0
---- !u!135 &3005394770054880884
-SphereCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 394077192106814567}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 1
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Radius: 2.2
-  m_Center: {x: 0, y: 0, z: 0}
 --- !u!1 &551924630609122481
 GameObject:
   m_ObjectHideFlags: 0
@@ -5472,10 +5426,8 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 879608620091831983}
-  - component: {fileID: 3777805456470975825}
   - component: {fileID: 3177321594997359242}
   - component: {fileID: 5907605947526474124}
-  - component: {fileID: 6616143066329985138}
   m_Layer: 0
   m_Name: Effect
   m_TagString: Untagged
@@ -5498,29 +5450,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 4746620451913123799}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &3777805456470975825
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1315447591455645495}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: dc4771638dcd36140802642c3e561bfb, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  coll: {fileID: 6616143066329985138}
-  angle: 200
-  maxDi: 5
-  magni: 1.5
-  front: 0
-  top: 1
-  all: 0
-  dash: 0
-  wl: {fileID: 6702234755326441845}
-  damage: 1
-  downSP: 50
 --- !u!198 &3177321594997359242
 ParticleSystem:
   m_ObjectHideFlags: 0
@@ -10379,27 +10308,6 @@ ParticleSystemRenderer:
   m_MeshWeighting2: 1
   m_MeshWeighting3: 1
   m_MaskInteraction: 0
---- !u!135 &6616143066329985138
-SphereCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1315447591455645495}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 1
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Radius: 2.2
-  m_Center: {x: 0, y: 0, z: 0}
 --- !u!1 &1389576461961445839
 GameObject:
   m_ObjectHideFlags: 0

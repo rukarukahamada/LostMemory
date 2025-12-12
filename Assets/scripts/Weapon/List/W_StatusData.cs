@@ -12,8 +12,8 @@ public class W_StatusData : W_BaseData
 {
     public enum WeaponGenre
     {
-        greatSword = 0,
-        straightSwoad = 1
+        ‘åŒ• = 0,
+        ’¼Œ• = 1
     }
 
     [Header("à–¾"), SerializeField, Multiline(3)] string info;

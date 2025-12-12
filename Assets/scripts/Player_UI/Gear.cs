@@ -1,9 +1,12 @@
 using NUnit.Framework.Interfaces;
+using Unity.Android.Gradle.Manifest;
 using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.Profiling.Memory.Experimental;
 using UnityEngine.UI;
 using static UnityEngine.UIElements.UxmlAttributeDescription;
+using static W_StatusData;
 
 public class Gear : MonoBehaviour
 {
@@ -18,10 +21,11 @@ public class Gear : MonoBehaviour
     Text mainWeaponName, subWeaponName;
 
     [SerializeField] Text[] qeuiStatus=new Text[4];
-    [SerializeField] Text[] status = new Text[4];
+    [SerializeField] Text[] qeuiType = new Text[2];
+    [SerializeField] Text[] status = new Text[5];
 
     Image[] qeuiImage = new Image[2];
-    [SerializeField] GameObject list;
+    [SerializeField] GameObject state;
     [SerializeField] GameObject content;
     GameObject[] weaponList;
     int useMain, useSub;
@@ -59,7 +63,7 @@ public class Gear : MonoBehaviour
         subWeaponName = subQeui.transform.GetChild(1).GetComponent<Text>();
         dataStore = player.GetComponent<W_StatusDataStore>();
 
-        list.SetActive(false);
+        state.SetActive(false);
         openList = false;
 
         useMain = 0;
@@ -72,8 +76,13 @@ public class Gear : MonoBehaviour
         qeuiStatus[2].text = "‰ñ•œ—Ê:" + data.Heal.ToString();
         qeuiStatus[3].text = "ŠˆŠ„‡:" + data.Percent.ToString();
 
+        qeuiType[0].text = "•Šíí:" + System.Enum.GetName(typeof(WeaponGenre), data.Genre).ToString();
+
         data = dataStore.FindWithID(useSub + 1);
         subWeaponName.text = data.Name;
+
+        qeuiType[1].text = "•Šíí:" + System.Enum.GetName(typeof(WeaponGenre), data.Genre).ToString();
+
     }
 
     private void OnEnable()
@@ -92,7 +101,7 @@ public class Gear : MonoBehaviour
 
     private void OnDisable()
     {
-        list.SetActive(false);
+        state.SetActive(false);
         openList = false;
     }
 
@@ -105,7 +114,6 @@ public class Gear : MonoBehaviour
             if (up.WasPressedThisFrame()|| dw.WasPressedThisFrame())
             {
                 mainORsub = !mainORsub;
-                Debug.Log("gagaga");
                 if (mainORsub)
                 {
                     W_StatusData data = dataStore.FindWithID((useMain + 1));
@@ -127,7 +135,7 @@ public class Gear : MonoBehaviour
             }
             if (ok.WasPressedThisFrame())
             {
-                list.SetActive(true);
+                state.SetActive(true);
                 openList = true;
                 ListColorChange(0.7f);
                 if (mainORsub)
@@ -189,6 +197,7 @@ public class Gear : MonoBehaviour
                     qeuiStatus[1].text = "‘Ï‹v’l:" + setData.MaxEndurance.ToString();
                     qeuiStatus[2].text = "‰ñ•œ—Ê:" + setData.Heal.ToString();
                     qeuiStatus[3].text = "ŠˆŠ„‡:" + setData.Percent.ToString();
+                    qeuiType[0].text = "•Šíí:" + System.Enum.GetName(typeof(WeaponGenre), setData.Genre).ToString();
                 }
                 else           //sub
                 {
@@ -206,21 +215,25 @@ public class Gear : MonoBehaviour
                     qeuiStatus[1].text = "‘Ï‹v’l:" + setData.MaxEndurance.ToString();
                     qeuiStatus[2].text = "‰ñ•œ—Ê:" + setData.Heal.ToString();
                     qeuiStatus[3].text = "ŠˆŠ„‡:" + setData.Percent.ToString();
+                    qeuiType[1].text = "•Šíí:" + System.Enum.GetName(typeof(WeaponGenre), setData.Genre).ToString();
                 }
 
-                var mainID = weaponList[useMain].GetComponent<WeapoData>().ID;
-                var subID = weaponList[useSub].GetComponent<WeapoData>().ID;
-                statusData.main = mainID;
-                statusData.sub = subID;
+                var mainData = weaponList[useMain].GetComponent<WeapoData>();
+                var subData = weaponList[useSub].GetComponent<WeapoData>();
+                statusData.main = mainData.ID;
+                statusData.sub = subData.ID;
                 statusData.SetData(0);
                 statusData.SetData(1);
+
+                qeuiType[0].text = "•Šíí:" + System.Enum.GetName(typeof(WeaponGenre), mainData.type).ToString();
+                qeuiType[1].text = "•Šíí:" + System.Enum.GetName(typeof(WeaponGenre), subData.type).ToString();
 
                 W_StatusData data = dataStore.FindWithID(useMain + 1);
                 mainWeaponName.text = data.Name;
                 data = dataStore.FindWithID(useSub + 1);
                 subWeaponName.text = data.Name;
 
-                list.SetActive(false);
+                state.SetActive(false);
                 openList = false;
             }
         }
@@ -237,6 +250,7 @@ public class Gear : MonoBehaviour
         status[1].text = "¨ ‘Ï‹v’l:" + data.max.ToString();
         status[2].text = "¨ ‰ñ•œ—Ê:" + data.heal.ToString();
         status[3].text = "¨ ŠˆŠ„‡:" + data.healP.ToString();
+        status[4].text = "•Šíí:" + System.Enum.GetName(typeof(WeaponGenre), data.type).ToString();
     }
 
     /// <summary>
