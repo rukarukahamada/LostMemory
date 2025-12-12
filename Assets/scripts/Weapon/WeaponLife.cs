@@ -175,12 +175,12 @@ public class WeaponLife : MonoBehaviour
             case 0:
                 paGS.atc_damage = playerstatus.damage + damage[ms];
                 paGS.SetColor(color[ms]);
-                break;
+                return;
 
             case 1:
                 paSS.atc_damage = playerstatus.damage + damage[ms];
                 paSS.SetColor(color[ms]);
-                break;
+                return;
         }
     }
     
