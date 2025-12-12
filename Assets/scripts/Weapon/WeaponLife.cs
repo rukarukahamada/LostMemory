@@ -61,6 +61,7 @@ public class WeaponLife : MonoBehaviour
 
     private void Update()
     {
+        SetScript(genre[weapon], (int)weapon);
         if (playerInput.actions["Interact"].WasPressedThisFrame() && !c)  
         {
             if (weapon == 0)
@@ -68,16 +69,12 @@ public class WeaponLife : MonoBehaviour
                 weapon = 1;
                 wlv.WeaponLife(nowLife[1], weaponLife[1], weaponImage[1], b[1]);
                 wlvSub.WeaponLife(nowLife[0], weaponLife[0], weaponImage[0], b[0]);
-                ///////////////
-                SetScript(genre[1], 1);
             }
             else
             {
                 weapon = 0;
                 wlv.WeaponLife(nowLife[0], weaponLife[0], weaponImage[0], b[0]);
                 wlvSub.WeaponLife(nowLife[1], weaponLife[1], weaponImage[1], b[1]);
-                ///////////////
-                SetScript(genre[0], 0);
             }
             c = true;
             chang.SetActive(true);
@@ -165,7 +162,7 @@ public class WeaponLife : MonoBehaviour
         c = false;
     }
    
-    void SetScript(int genre, int ms)
+    public void SetScript(int genre, int ms)
     {
         paGS.enabled = (genre == (int)W_StatusData.WeaponGenre.大剣);
         paSS.enabled = (genre == (int)W_StatusData.WeaponGenre.直剣);
@@ -175,13 +172,15 @@ public class WeaponLife : MonoBehaviour
             case 0:
                 paGS.atc_damage = playerstatus.damage + damage[ms];
                 paGS.SetColor(color[ms]);
-                return;
+                break;
 
             case 1:
                 paSS.atc_damage = playerstatus.damage + damage[ms];
                 paSS.SetColor(color[ms]);
-                return;
+                break;
         }
+        if(paGS.enabled&&paSS.enabled)
+            Debug.LogError("このテキストが出るのはおかしいよ");
     }
     
     bool BreakWeapoCheck(int genre)
