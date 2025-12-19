@@ -15,11 +15,11 @@ MonoBehaviour:
   id: 4
   name: "debag\uFF1Asword"
   info: 
-  addDamage: 999
+  addDamage: 99999
   weaponGenre: 0
   maxEndurance: 1
   heal: 5
-  percent: 1
+  percent: 100
   gearObj: {fileID: 0}
   inveObj: {fileID: 0}
   color: {r: 0, g: 0.041326046, b: 1, a: 1}
