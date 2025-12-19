@@ -70,6 +70,7 @@ public class Enemy : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
+        Debug.Log(hunt);
         if (hp > 0) //HPの残量
         {
             if (hunt && !serch) //プレイヤーを見失った時
@@ -212,7 +213,6 @@ public class Enemy : MonoBehaviour
         }
         else
         {
-
             var selfPos = transform.position;
             var target = targetObj.transform.position;
             var selfDir = transform.forward;
@@ -239,7 +239,9 @@ public class Enemy : MonoBehaviour
                 hunt = true;
             }
             else
+            {
                 serch = false;
+            }
         }
     }
 }
