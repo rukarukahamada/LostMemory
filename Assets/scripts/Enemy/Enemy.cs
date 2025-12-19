@@ -4,6 +4,7 @@ public class Enemy : MonoBehaviour
 {
     [SerializeField,Header("視野")] float angle = 45f;
     [SerializeField] float maxDi = 5f;
+    [SerializeField,Header("後ろにも目がある")] bool therdEye;
     [SerializeField,Header("視界から外れた時の追跡時間")] float lockOn = 5f;
     [SerializeField,Header("振り向き時間")] float rortetTime;
     [SerializeField,Header("移動速度")] float moveSpee;
@@ -69,6 +70,7 @@ public class Enemy : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
+        Debug.Log(hunt);
         if (hp > 0) //HPの残量
         {
             if (hunt && !serch) //プレイヤーを見失った時
@@ -187,24 +189,59 @@ public class Enemy : MonoBehaviour
 
     public void Serch() //プレイヤーの位置を出力
     {
-        var selfPos = transform.position;
-        var target = targetObj.transform.position;
-        var selfDir = transform.forward;
-
-        var targetDir = target - selfPos;
-        var targetDis = targetDir.magnitude;
-
-        var cosHalf = Mathf.Cos(angle * Mathf.Deg2Rad);
-
-        var innerProduct = Vector2.Dot(selfDir, targetDir.normalized);
-
-        if (innerProduct > cosHalf && targetDis < maxDi)
+        if (!therdEye)
         {
-            loseSerchTime = 0;
-            serch = true;
-            hunt = true;
+            var selfPos = transform.position;
+            var target = targetObj.transform.position;
+            var selfDir = transform.forward;
+
+            var targetDir = target - selfPos;
+            var targetDis = targetDir.magnitude;
+
+            var cosHalf = Mathf.Cos(angle * Mathf.Deg2Rad);
+
+            var innerProduct = Vector2.Dot(selfDir, targetDir.normalized);
+
+            if (innerProduct > cosHalf && targetDis < maxDi)
+            {
+                loseSerchTime = 0;
+                serch = true;
+                hunt = true;
+            }
+            else
+                serch = false;
         }
         else
-            serch = false;
+        {
+            var selfPos = transform.position;
+            var target = targetObj.transform.position;
+            var selfDir = transform.forward;
+            var MselfDir = -transform.forward;
+
+            var targetDir = target - selfPos;
+            var targetDis = targetDir.magnitude;
+
+            var cosHalf = Mathf.Cos(angle * Mathf.Deg2Rad);
+
+            var innerProduct = Vector2.Dot(selfDir, targetDir.normalized);
+            var MinnerProduct = Vector2.Dot(MselfDir, targetDir.normalized);
+
+            if (innerProduct > cosHalf && targetDis < maxDi)
+            {
+                loseSerchTime = 0;
+                serch = true;
+                hunt = true;
+            }
+            else if(MinnerProduct > cosHalf && targetDis < maxDi)
+            {
+                loseSerchTime = 0;
+                serch = true;
+                hunt = true;
+            }
+            else
+            {
+                serch = false;
+            }
+        }
     }
 }
