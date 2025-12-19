@@ -61,6 +61,7 @@ public class restArea : MonoBehaviour
     [SerializeField]
     public GameObject nearestArea;
 
+
     void Start()
     {
         startTime();
@@ -382,6 +383,7 @@ public class restArea : MonoBehaviour
             {
                 cameraManager.target = nearestArea.transform;
                 PlayerControler.hp = PlayerHPManager.MAXHP;
+                PlayerControler.ResetHealCount(); // Playerの回復回数リセット
                 PlayerHPManager.player_HP.player_HP_slider.value = PlayerHPManager.MAXHP; 
                 StartCoroutine(FadeOut());
                 Invoke("CameraZoom", 0.25f);

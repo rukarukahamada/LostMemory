@@ -5,6 +5,8 @@ using System;
 
 public class Enemy_HP_Manager : MonoBehaviour
 {
+    [Header("ボスかどうか")]
+    public bool isBoss = false;
     public int MAXHP = 500; // 敵の最大HP
     private float MAXHPchange; // 最大HPが変更されたかの確認用（変更時にUIを更新する）
     public float HPspeed = 0.05f; // HPバーの減少速度（滑らかに減るアニメ演出用）
@@ -245,4 +247,23 @@ public class Enemy_HP_Manager : MonoBehaviour
             enemy_HP.enemy_HP_slider.value = HP;  // ここで値を更新
         }
     }
+
+    public void ResetHP()
+    {
+        HP = MAXHP;
+        previousHP = HP;
+        MAXHPchange = MAXHP;
+
+        // 通常HPバー更新
+        UpdateHPBar();
+
+        // ボスHPバー更新
+        if (bossHPBar != null)
+        {
+            bossHPBar.SetHP(HP, MAXHP);
+        }
+
+        Debug.Log("Enemy HP Reset");
+    }
+
 }

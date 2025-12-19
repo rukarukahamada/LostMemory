@@ -52,6 +52,7 @@ public class PlayerControler : MonoBehaviour
     private float lastHealTime = -Mathf.Infinity;
     private int currentHealCount = 0;
     private bool isHealing = false;
+
     // public bool airAttack;
 
     [Header("Door_Managerを入れる"), SerializeField]
@@ -282,7 +283,7 @@ public class PlayerControler : MonoBehaviour
         gameObject.layer = normalLayer;
     }
 
-    private IEnumerator HealRoutine()
+    private IEnumerator HealRoutine()  //　回復
     {
         isHealing = true;
         currentHealCount++;
@@ -298,7 +299,22 @@ public class PlayerControler : MonoBehaviour
         }
 
         float waitTime = healEffect != null ? healEffect.main.duration : healDuration;
-        yield return new WaitForSeconds(waitTime);
+        float elaped = 0f;
+        while (elaped < waitTime)
+        {
+            if (!isHealing)
+            {
+                yield break;  // キャンセルされた
+            }
+            elaped += Time.deltaTime;
+            yield return null;
+        }
+
+        if (!isHealing)
+        {
+            Debug.Log("⚠ 回復が終了間際にキャンセルされました");
+            yield break;
+        }
         int healAmount = Mathf.RoundToInt(maxhp * 0.4f);
         hp = Mathf.Min(hp + healAmount, maxhp);
         rb.linearVelocity = Vector3.zero;
@@ -331,6 +347,32 @@ public class PlayerControler : MonoBehaviour
         audioSource.PlayOneShot(select);
     }
 
+    public void CancelHeal()
+    {
+        if (!isHealing) return;
 
+        Debug.Log("回復キャンセル");
+
+        // エフェクト停止
+        if (healEffect != null)
+        {
+            healEffect.Stop();
+        }
+
+        // 回復回数を元に戻す
+        currentHealCount--;
+        UpdateHealCountUI();
+
+        isHealing = false;
+        playerinput.actions["Attack"].Enable();
+    }
+
+    
+
+    public void ResetHealCount()
+    {
+        currentHealCount = 0;
+        UpdateHealCountUI();
+    }
 
 }
