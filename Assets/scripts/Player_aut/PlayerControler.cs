@@ -52,6 +52,7 @@ public class PlayerControler : MonoBehaviour
     private float lastHealTime = -Mathf.Infinity;
     private int currentHealCount = 0;
     private bool isHealing = false;
+
     // public bool airAttack;
 
     [Header("Door_Managerを入れる"), SerializeField]
@@ -365,6 +366,8 @@ public class PlayerControler : MonoBehaviour
         isHealing = false;
         playerinput.actions["Attack"].Enable();
     }
+
+    
 
     public void ResetHealCount()
     {

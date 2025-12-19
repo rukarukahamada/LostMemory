@@ -21,6 +21,8 @@ public class Gameover_Manager : MonoBehaviour
     public float fade_delay;
     [Header("îwåiÇÃìßâﬂìx 0Å`1.0")]
     public float Transparency;
+
+    public BossSpawn bossSpawn;
     
 
 
@@ -75,6 +77,8 @@ public class Gameover_Manager : MonoBehaviour
         gameover_Sentence.GameoverSet();
         restArea.target.transform.position = offset + cameraManager.target.transform.position;
         playercontroler.hp = player_HP_Manager.MAXHP;
+        playercontroler.ResetHealCount();
+        bossSpawn.ResetBoss();
         player_HP_Manager.player_HP.player_HP_slider.value = player_HP_Manager.MAXHP;
         StartCoroutine(cameraW());
     }
