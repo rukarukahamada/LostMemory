@@ -70725,7 +70725,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   playerstatus: {fileID: 8874631868851675820}
-  pc: {fileID: 524153630199825453}
   paGS: {fileID: 6229757188801344501}
   paSS: {fileID: 6500749142880457396}
   wlv: {fileID: 1526985442044786007}
@@ -70747,6 +70746,7 @@ MonoBehaviour:
   - {fileID: 0}
   weapon: 0
   chang: {fileID: 7013454939051366523}
+  b: 0000
 --- !u!114 &6229757188801344501
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -76615,6 +76615,22 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4494681079730832, guid: ad44e58a24ac63947a4a4d043e346626, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 198410348983400782, guid: ad44e58a24ac63947a4a4d043e346626, type: 3}
+      propertyPath: playOnAwake
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 198510074285484724, guid: ad44e58a24ac63947a4a4d043e346626, type: 3}
+      propertyPath: playOnAwake
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 198680739879752010, guid: ad44e58a24ac63947a4a4d043e346626, type: 3}
+      propertyPath: playOnAwake
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 198758374897813064, guid: ad44e58a24ac63947a4a4d043e346626, type: 3}
+      propertyPath: playOnAwake
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 199078441760917354, guid: ad44e58a24ac63947a4a4d043e346626, type: 3}
