@@ -1,10 +1,11 @@
 using UnityEngine;
 
-public class Enemy_Spear: MonoBehaviour
+public class Enemy_Spear : MonoBehaviour
 
 {
     [SerializeField, Header("視野")] float angle = 45f;
     [SerializeField] float maxDi = 5f;
+    [SerializeField, Header("後ろにも目がある")] bool therdEye;
     [SerializeField, Header("視界から外れた時の追跡時間")] float lockOn = 5f;
     [SerializeField, Header("振り向き時間")] float rortetTime;
     [SerializeField, Header("徘徊時移動速度")] float moveSpeed;
@@ -24,6 +25,7 @@ public class Enemy_Spear: MonoBehaviour
     [SerializeField] private Animator n_Animator;
 
     //索敵系
+    [SerializeField]
     bool serch, hunt;
     float loseSerchTime = 0;
 
@@ -32,7 +34,7 @@ public class Enemy_Spear: MonoBehaviour
     [HideInInspector] public GameObject targetObj;
     float rortTimer;
     float ct;
-    [SerializeField,Header("AttackArea_Spear")]GameObject attackArea;
+    [SerializeField, Header("AttackArea_Spear")] GameObject attackArea;
     GameObject mark;
     float atk_timer;
     [SerializeField] GameObject effect;
@@ -105,7 +107,7 @@ public class Enemy_Spear: MonoBehaviour
                         reftleght = reftleght * -1;
                     }
                 }
-                
+
                 else if (Vector3.Distance(tarPos, transform.position) < distance / 2 && ct > attackCT)  //プレイヤーが攻撃範囲に侵入て前回の攻撃からしばらく経過
                 {
                     Debug.Log("attack");
@@ -117,33 +119,33 @@ public class Enemy_Spear: MonoBehaviour
                 }
                 else  // クールタイム中
                 {
-                    // 1. targetDistanceのローカルな位置（オフセット）を取得
-                    // targetDistanceは槍敵（transform）の子なので、そのローカル座標（親からの相対位置）を取得します。
-                    Vector3 localOffset = targetDistance.transform.localPosition;
+                    // 1. ターゲット（プレイヤー）への方向ベクトルを計算（水平面のみ）
+                    Vector3 directionToPlayer = (tarPos - transform.position);
+                    directionToPlayer.y = 0; // 高低差を無視
+                    directionToPlayer.Normalize();
 
-                    // *** ここから変更点 ***
-                    // targetDistanceのX座標とZ座標を入れ替える
-                    // 入れ替えによって、敵がプレイヤーに対してどの位置に立とうとするかのオフセットが変わります。
-                    float tempX = localOffset.x;
-                    localOffset.x = localOffset.z;
-                    localOffset.z = tempX;
-                    // *** ここまで変更点 ***
+                    // 2. プレイヤーの向き（または敵から見たプレイヤーの方向）を基準とした回転を取得
+                    // これにより、localOffsetを「世界の軸」ではなく「プレイヤーとの相対位置」として扱えます
+                    Quaternion relativeRotation = Quaternion.LookRotation(directionToPlayer);
 
-                    // 2. 敵が目指すべき世界座標（ターゲットポジション）を計算
-                    // tarPos (プレイヤーの世界座標) から、
-                    // localOffset (targetDistanceの親からの相対位置 - 入れ替え後) を引くことで、
-                    // 「targetDistanceをtarPosに重ねるために敵が立つべき位置」を計算します。
-                    Vector3 targetSelfPos = tarPos - localOffset;
-                    //Debug.Log(targetSelfPos);
-                    // Y軸は元の敵の高さを維持（地面にめり込まないように）
+                    // 3. ローカルのオフセット（targetDistance）を現在の向きに合わせて回転させる
+                    // targetDistance.localPosition が (0, 0, 5) なら「プレイヤーの正面5m」になります
+                    Vector3 rotatedOffset = relativeRotation * targetDistance.transform.localPosition;
+
+                    // 4. 目標位置の計算
+                    // プレイヤーの位置から、回転させたオフセットを引く（または足す）ことで位置を決定
+                    Vector3 targetSelfPos = tarPos - rotatedOffset;
+
+                    // Y軸の固定
                     targetSelfPos.y = transform.position.y;
 
-                    // 3. 敵自身を目標位置へ移動させる
+                    // 5. 移動
                     transform.position = Vector3.MoveTowards(
-                        transform.position,   // 敵自身の現在の位置
-                        targetSelfPos,        // 敵が目指す新しい位置
-                        battleSpeed * Time.deltaTime // 1フレームあたりの移動量
+                        transform.position,
+                        targetSelfPos,
+                        battleSpeed * Time.deltaTime
                     );
+
                 }
                 //else //プレイヤーの位置に移動
                 //{
@@ -233,25 +235,63 @@ public class Enemy_Spear: MonoBehaviour
 
     public void Serch() //プレイヤーの位置を出力
     {
-        var selfPos = transform.position;
-        var target = targetObj.transform.position;
-        var selfDir = transform.forward;
-
-        var targetDir = target - selfPos;
-        var targetDis = targetDir.magnitude;
-
-        var cosHalf = Mathf.Cos(angle * Mathf.Deg2Rad);
-
-        var innerProduct = Vector2.Dot(selfDir, targetDir.normalized);
-
-        if (innerProduct > cosHalf && targetDis < maxDi)
         {
-            loseSerchTime = 0;
-            serch = true;
-            hunt = true;
+            if (!therdEye)
+            {
+                var selfPos = transform.position;
+                var target = targetObj.transform.position;
+                var selfDir = transform.forward;
+
+                var targetDir = target - selfPos;
+                var targetDis = targetDir.magnitude;
+
+                var cosHalf = Mathf.Cos(angle * Mathf.Deg2Rad);
+
+                var innerProduct = Vector2.Dot(selfDir, targetDir.normalized);
+
+                if (innerProduct > cosHalf && targetDis < maxDi)
+                {
+                    loseSerchTime = 0;
+                    serch = true;
+                    hunt = true;
+                }
+                else
+                    serch = false;
+            }
+            else
+            {
+                var selfPos = transform.position;
+                var target = targetObj.transform.position;
+                var selfDir = transform.forward;
+                var MselfDir = -transform.forward;
+
+                var targetDir = target - selfPos;
+                var targetDis = targetDir.magnitude;
+
+                var cosHalf = Mathf.Cos(angle * Mathf.Deg2Rad);
+
+                var innerProduct = Vector2.Dot(selfDir, targetDir.normalized);
+                var MinnerProduct = Vector2.Dot(MselfDir, targetDir.normalized);
+
+                if (innerProduct > cosHalf && targetDis < maxDi)
+                {
+                    loseSerchTime = 0;
+                    serch = true;
+                    hunt = true;
+                }
+                else if (MinnerProduct > cosHalf && targetDis < maxDi)
+                {
+                    loseSerchTime = 0;
+                    serch = true;
+                    hunt = true;
+                }
+                else
+                {
+                    serch = false;
+                }
+            }
         }
-        else
-            serch = false;
+
     }
 }
 
