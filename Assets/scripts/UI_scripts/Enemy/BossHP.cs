@@ -12,6 +12,8 @@ public class BossHP : MonoBehaviour
     public Enemy_HP enemy_HP;          // ŠDƒo[
     public Slider bossSlider;
 
+    public GameObject Boss;
+
     public TMP_Text BossNameText;
     public string bossName = "Boss";
 
@@ -65,6 +67,12 @@ public class BossHP : MonoBehaviour
         if (enemy_HP.enemy_HP_slider.value > Main_Enemy_HP.main_Enemy_HP_Slider.value)
         {
             StartCoroutine(DelayGrayBar());
+        }
+
+        if (previousHP <= 0)
+        {
+            OnBossDead();
+            Destroy(Boss);
         }
     }
 
