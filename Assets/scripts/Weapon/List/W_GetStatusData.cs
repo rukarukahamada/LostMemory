@@ -21,9 +21,15 @@ public class W_GetStatusData : MonoBehaviour
     public void SetData(int i)
     {
         if (i == 0)
+        {
             weaponData[0] = data.FindWithID(main);
+            weaponLife.weaponID[0] = main;
+        }
         else
+        {
             weaponData[1] = data.FindWithID(sub);
+            weaponLife.weaponID[1] = sub;
+        }
 
         weaponLife.genre[i] = weaponData[i].Genre;
         weaponLife.damage[i] = weaponData[i].AddDamage;
