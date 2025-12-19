@@ -57,6 +57,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   angle: 90
   maxDi: 5
+  therdEye: 1
   lockOn: 5
   rortetTime: 1
   moveSpee: 3
@@ -85,6 +86,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0c3066050290e0640aa342e27218be76, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  isBoss: 0
   MAXHP: 1200
   HPspeed: 0.05
   HP: 1200
@@ -94,6 +96,8 @@ MonoBehaviour:
   Enemy_HP: {fileID: 0}
   MainEnemyHP_Prefab: {fileID: 6040300734414386350, guid: f33d15befa7d3f14eb18eadec7420e1b, type: 3}
   EnemyHP_Prefab: {fileID: 7718946237028423204, guid: f4889740e92804a4d9d029240e756ce8, type: 3}
+  bossHPBar: {fileID: 0}
+  BossHPbar: {fileID: 0}
   hpBarAnchor: {fileID: 4432034810043440328}
 --- !u!65 &5289449749696949565
 BoxCollider:
