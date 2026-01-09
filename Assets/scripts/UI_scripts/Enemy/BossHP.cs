@@ -24,6 +24,7 @@ public class BossHP : MonoBehaviour
 
     public FadeUIController fadeUI;
 
+
     
     void Awake()
     {
@@ -112,6 +113,7 @@ public class BossHP : MonoBehaviour
     void OnBossDead()
     {
         fadeUI.PlayFade("Boss Defeated!");
+        bossSpawn.invisibleWall.SetActive(false);
         Debug.Log("ƒ{ƒXŒ‚”j");
         this.enabled = false;
         Destroy(gameObject);
