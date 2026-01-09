@@ -70,7 +70,7 @@ public class Enemy_Spear : MonoBehaviour
 
         //œpœjŒn
         setPos = transform.position;
-        wanMode = -1;
+        wanMode = 1;
     }
 
     // Update is called once per frame
@@ -161,6 +161,7 @@ public class Enemy_Spear : MonoBehaviour
                     wanTime += Time.deltaTime;
                     if (wanTime > 2) //–Ú“I’n‚É“’…‚©‚ç“®‚­‚Ü‚Å
                     {
+                        Debug.Log("haikaisiteru");
                         switch (wanMode) //œpœjè‡ 1 2 1 0 1 ...
                         {
                             case 0: //‰Šú’n‚æ‚è¶‘¤

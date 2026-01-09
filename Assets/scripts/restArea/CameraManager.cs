@@ -18,7 +18,7 @@ public class CameraManager : MonoBehaviour
 
     public Vector3 offset; //ズームイン時のカメラ位置　 
     public Vector3 cancelset; //ズームアウト時のカメラ位置
-    public Transform obj;
+   
 
     public GameObject player;
 
@@ -73,6 +73,7 @@ public class CameraManager : MonoBehaviour
     {
         yield return StartCoroutine(FadeOut());
         CameraMove(closeCameraPoint.transform.position);
+        Debug.Log("cameramotonimodootta");
         Camera.main.orthographicSize = maxSize;
     }
     private IEnumerator WaitOut()
