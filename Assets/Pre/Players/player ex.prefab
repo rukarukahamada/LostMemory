@@ -154,6 +154,7 @@ MonoBehaviour:
   target: {fileID: 0}
   minSize: 3
   maxSize: 5
+  bossSpawn: {fileID: 0}
   offset: {x: 0, y: 1, z: -10}
   cancelset: {x: 0, y: 3, z: -10}
   obj: {fileID: 0}
@@ -5443,13 +5444,13 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1315447591455645495}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 1.161, y: 0, z: 0}
-  m_LocalScale: {x: 0.69299996, y: 1, z: 1}
+  m_LocalRotation: {x: 0, y: 0, z: 0.06104851, w: 0.99813485}
+  m_LocalPosition: {x: 1.33, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 4746620451913123799}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 7}
 --- !u!198 &3177321594997359242
 ParticleSystem:
   m_ObjectHideFlags: 0
@@ -45286,7 +45287,7 @@ MonoBehaviour:
   all: 0
   dash: 0
   wl: {fileID: 6702234755326441845}
-  damage: 1
+  damage: 5
   downSP: 50
 --- !u!198 &3918447571399182405
 ParticleSystem:
@@ -70432,6 +70433,7 @@ GameObject:
   - component: {fileID: 6702234755326441845}
   - component: {fileID: 6229757188801344501}
   - component: {fileID: 6500749142880457396}
+  - component: {fileID: 4099566875945608980}
   - component: {fileID: 6219002164175755241}
   - component: {fileID: 3984324097427557295}
   - component: {fileID: 393036343778507936}
@@ -70725,11 +70727,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   playerstatus: {fileID: 8874631868851675820}
-  pc: {fileID: 524153630199825453}
   paGS: {fileID: 6229757188801344501}
   paSS: {fileID: 6500749142880457396}
   wlv: {fileID: 1526985442044786007}
   wlvSub: {fileID: 6567064440081539840}
+  weaponID: 0000000000000000
   genre: 0000000000000000
   damage: 0a0000000f000000
   weaponLife: 0a00000014000000
@@ -70747,6 +70749,7 @@ MonoBehaviour:
   - {fileID: 0}
   weapon: 0
   chang: {fileID: 7013454939051366523}
+  b: 0000
 --- !u!114 &6229757188801344501
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -70808,6 +70811,23 @@ MonoBehaviour:
   - {fileID: 6898108911796166811}
   - {fileID: 5698746798704647001}
   - {fileID: 1821171704917726549}
+--- !u!114 &4099566875945608980
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6838464490130012331}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cb566747cd508ff468b7bdf9dbcc3162, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  reduceWeapon: 2
+  stopTime: 0.5
+  lightSP: 50
+  heavySP: 25
+  cTime: 2
 --- !u!114 &6219002164175755241
 MonoBehaviour:
   m_ObjectHideFlags: 0

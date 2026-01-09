@@ -8586,9 +8586,9 @@ ParticleSystem:
         m_NumAlphaKeys: 2
     range: {x: 0, y: 1}
   CollisionModule:
-    enabled: 0
+    enabled: 1
     serializedVersion: 4
-    type: 0
+    type: 1
     collisionMode: 0
     colliderForce: 0
     multiplyColliderForceByParticleSize: 0
@@ -9812,7 +9812,7 @@ GameObject:
   - component: {fileID: 437893798200582714}
   - component: {fileID: 3462819173224209547}
   m_Layer: 0
-  m_Name: skill slashTEST
+  m_Name: skill slashTemp
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -19810,7 +19810,7 @@ ParticleSystem:
       serializedVersion: 2
       minMaxState: 0
       minColor: {r: 1, g: 1, b: 1, a: 1}
-      maxColor: {r: 0, g: 0.45582375, b: 0.98490566, a: 0.42745098}
+      maxColor: {r: 1, g: 0.9363469, b: 0, a: 0.42745098}
       maxGradient:
         serializedVersion: 2
         key0: {r: 1, g: 1, b: 1, a: 1}

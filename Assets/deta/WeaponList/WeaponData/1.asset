@@ -22,5 +22,7 @@ MonoBehaviour:
   percent: 25
   gearObj: {fileID: 0}
   inveObj: {fileID: 0}
+  lightSkilObj: {fileID: 4921856381526696466, guid: b9530e190e5b68545b108810072b0ce6, type: 3}
+  heavySkilObj: {fileID: 0}
   color: {r: 0, g: 0, b: 0, a: 1}
   image: {fileID: 21300000, guid: 13646f0e4582a144d991ccc18ee5bf89, type: 3}
