@@ -372,8 +372,11 @@ public class restArea : MonoBehaviour
             GameObject[] enemy = GameObject.FindGameObjectsWithTag("Enemy");
             foreach (GameObject obj in enemy)
             {
-                Enemy_hp_Manager = obj.GetComponent<Enemy_HP_Manager>();
-                Enemy_hp_Manager.HPdestroy();
+                // その敵が HP マネージャーを持っていれば取得して実行
+                if (obj.TryGetComponent<Enemy_HP_Manager>(out var hpManager))
+                {
+                    hpManager.HPdestroy();
+                }
                 Destroy(obj);
             }
 

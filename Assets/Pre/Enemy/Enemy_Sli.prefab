@@ -515,6 +515,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   angle: 70
   maxDi: 5
+  therdEye: 0
   lockOn: 2
   rortetTime: 1
   moveSpee: 2
@@ -543,6 +544,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0c3066050290e0640aa342e27218be76, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  isBoss: 0
   MAXHP: 900
   HPspeed: 0.05
   HP: 900
@@ -552,6 +554,8 @@ MonoBehaviour:
   Enemy_HP: {fileID: 0}
   MainEnemyHP_Prefab: {fileID: 6040300734414386350, guid: f33d15befa7d3f14eb18eadec7420e1b, type: 3}
   EnemyHP_Prefab: {fileID: 7718946237028423204, guid: f4889740e92804a4d9d029240e756ce8, type: 3}
+  bossHPBar: {fileID: 0}
+  BossHPbar: {fileID: 0}
   hpBarAnchor: {fileID: 8516949069804495312}
 --- !u!33 &900387342279920069
 MeshFilter:
@@ -833,6 +837,10 @@ PrefabInstance:
     - target: {fileID: 5503505460791601945, guid: 74c549d1b06b6b140a1fd9536eea637f, type: 3}
       propertyPath: m_Name
       value: Basic Slash Blue
+      objectReference: {fileID: 0}
+    - target: {fileID: 7364936370289906279, guid: 74c549d1b06b6b140a1fd9536eea637f, type: 3}
+      propertyPath: playOnAwake
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 7364936370289906279, guid: 74c549d1b06b6b140a1fd9536eea637f, type: 3}
       propertyPath: InitialModule.size3D
