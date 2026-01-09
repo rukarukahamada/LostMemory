@@ -8,8 +8,8 @@ public class SkilAttact : MonoBehaviour
     WeaponLife weaponLife;
     PlayerInput playerInput;
     W_StatusDataStore data;
+    W_GetStatusData getID;
 
-    float skillTimer = 0.25f;
     float timer = 0f;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -18,6 +18,7 @@ public class SkilAttact : MonoBehaviour
         playerData = GetComponent<PlayerStatus>();
         weaponLife = GetComponent<WeaponLife>();
         data = GetComponent<W_StatusDataStore>();
+        getID = GetComponent<W_GetStatusData>();
         playerInput = GetComponent<PlayerInput>();
     }
 
@@ -33,11 +34,16 @@ public class SkilAttact : MonoBehaviour
         }
 
         bool push = playerInput.actions["skilattack"].IsPressed();
+        if(playerInput.actions["Roll"].WasPressedThisFrame())
+        {
+            push = false;
+            timer = 0;
+        }
         if (push)
             timer += Time.deltaTime;
         else if (timer != 0)
         {
-            if (timer < skillTimer)
+            if (timer < 0.25f)
                 Light();
             else
                 Heavy();
@@ -47,14 +53,32 @@ public class SkilAttact : MonoBehaviour
 
     void Light()
     {
-        /*
-         GameObject skill=data.FindWithID(weaponlife.weaponID[weaponLife.weapon]).skillEffect; //スキルオブジェを取得
-         */
         Debug.Log("スキル攻撃 解放");
+        GameObject skill = null;
+        if (weaponLife.weapon == 0)
+            skill = Instantiate(data.FindWithID(getID.main).LightSkilObj, transform.position, Quaternion.identity);
+        else
+            skill = Instantiate(data.FindWithID(getID.sub).LightSkilObj, transform.position, Quaternion.identity);
+
+        skill.transform.localScale = transform.localScale;
+        Vector3 scal = Vector3.one;
+        scal.x = transform.localScale.x;
+        skill.transform.localScale = scal;
     }
 
     void Heavy()
     {
         Debug.Log("スキル攻撃 崩壊");
+        GameObject skill = null;
+
+        if (weaponLife.weapon == 0)
+            skill = Instantiate(data.FindWithID(getID.main).HeavySkilObj, transform.position, Quaternion.identity);
+        else
+            skill = Instantiate(data.FindWithID(getID.sub).HeavySkilObj, transform.position, Quaternion.identity);
+
+        skill.transform.localScale = transform.localScale;
+        Vector3 scal = Vector3.one;
+        scal.x = transform.localScale.x;
+        skill.transform.localScale = scal;
     }
 }
