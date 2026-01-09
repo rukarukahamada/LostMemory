@@ -36,7 +36,8 @@ public class SkilAttact : MonoBehaviour
     { 
         if (playerInput == null) return;
         if (!can) return;
-        if(playerData.condition != 1)
+        if(weaponLife.nowLife[weaponLife.weapon] <= 0) return;
+        if (playerData.condition != 1)
         {
             timer = 0;
             return;
