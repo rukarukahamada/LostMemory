@@ -3,6 +3,7 @@ using UnityEngine.UIElements;
 
 public class EnemySerch_Spear : MonoBehaviour
 {
+    [SerializeField]
     Enemy_Spear emsc;
 
     private void Start()

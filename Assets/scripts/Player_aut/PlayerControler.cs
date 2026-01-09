@@ -25,6 +25,8 @@ public class PlayerControler : MonoBehaviour
     float rollCooldown = 0.5f;
     public bool isGround;
     private bool isRolling = false;
+    private bool isTouchingWall;
+    private float wallNormalX = 0f;
     private int normalLayer;
     private int invincibleLayer;
     private float lastRollTime = -Mathf.Infinity;
@@ -52,6 +54,7 @@ public class PlayerControler : MonoBehaviour
     private float lastHealTime = -Mathf.Infinity;
     private int currentHealCount = 0;
     private bool isHealing = false;
+
     // public bool airAttack;
 
     [Header("Door_Managerを入れる"), SerializeField]
@@ -106,6 +109,15 @@ public class PlayerControler : MonoBehaviour
                 Vector2 move = playerinput.actions["Move"].ReadValue<Vector2>();
                 bool isDashing = isGround && playerinput.actions["Sprint"].IsPressed() && isMoving == true && spData.sp > 0;//
                 float currentSpeed = Pspeed;
+                float moveX = move.x;
+
+                if (isTouchingWall)
+                {
+                    if (Mathf.Sign(moveX) == -Mathf.Sign(wallNormalX))
+                    {
+                        moveX = 0f;
+                    }
+                }
 
                 if (isDashing)
                 {
@@ -124,7 +136,7 @@ public class PlayerControler : MonoBehaviour
 
 
                 Vector3 velocity = rb.linearVelocity;
-                velocity.x = move.x * currentSpeed;
+                velocity.x = moveX * currentSpeed;
                 rb.linearVelocity = new Vector3(velocity.x, rb.linearVelocity.y, 0);
 
                 if (move.x > 0)
@@ -282,7 +294,7 @@ public class PlayerControler : MonoBehaviour
         gameObject.layer = normalLayer;
     }
 
-    private IEnumerator HealRoutine()
+    private IEnumerator HealRoutine()  //　回復
     {
         isHealing = true;
         currentHealCount++;
@@ -298,7 +310,22 @@ public class PlayerControler : MonoBehaviour
         }
 
         float waitTime = healEffect != null ? healEffect.main.duration : healDuration;
-        yield return new WaitForSeconds(waitTime);
+        float elaped = 0f;
+        while (elaped < waitTime)
+        {
+            if (!isHealing)
+            {
+                yield break;  // キャンセルされた
+            }
+            elaped += Time.deltaTime;
+            yield return null;
+        }
+
+        if (!isHealing)
+        {
+            Debug.Log("⚠ 回復が終了間際にキャンセルされました");
+            yield break;
+        }
         int healAmount = Mathf.RoundToInt(maxhp * 0.4f);
         hp = Mathf.Min(hp + healAmount, maxhp);
         rb.linearVelocity = Vector3.zero;
@@ -319,18 +346,72 @@ public class PlayerControler : MonoBehaviour
             healCountText.text = $"H:回復 : {remaining} / {maxHealCount}";
         }
     }
-    private void OnCollisionEnter(Collision collision)
+    private void OnCollisionStay(Collision collision)
+    {
+        if (!collision.gameObject.CompareTag("Ground")) return;
+
+        isTouchingWall = false;
+        wallNormalX = 0f;
+
+        foreach (ContactPoint contact in collision.contacts)
+        {
+            // 地面判定
+            if (contact.normal.y > 0.7f)
+            {
+                isGround = true;
+            }
+
+            // 壁判定（左右）
+            if (Mathf.Abs(contact.normal.x) > 0.7f)
+            {
+                isTouchingWall = true;
+                wallNormalX = contact.normal.x;
+            }
+        }
+    }
+
+    private void OnCollisionExit(Collision collision)
     {
         if (collision.gameObject.CompareTag("Ground"))
         {
-            isGround = true;
+            isGround = false;
+            isTouchingWall = false;
+            wallNormalX = 0f;
         }
     }
+
+
     void selectSE()
     {
         audioSource.PlayOneShot(select);
     }
 
+    public void CancelHeal()
+    {
+        if (!isHealing) return;
 
+        Debug.Log("回復キャンセル");
+
+        // エフェクト停止
+        if (healEffect != null)
+        {
+            healEffect.Stop();
+        }
+
+        // 回復回数を元に戻す
+        currentHealCount--;
+        UpdateHealCountUI();
+
+        isHealing = false;
+        playerinput.actions["Attack"].Enable();
+    }
+
+    
+
+    public void ResetHealCount()
+    {
+        currentHealCount = 0;
+        UpdateHealCountUI();
+    }
 
 }

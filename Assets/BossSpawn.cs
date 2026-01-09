@@ -48,4 +48,27 @@ public class BossSpawn : MonoBehaviour
                 invisibleWall.SetActive(false);
         };
     }
+
+    public void ResetBoss()
+    {
+        spawned = false;
+
+        Enemy_HP_Manager hpManager = bossObject.GetComponent<Enemy_HP_Manager>();
+        if (hpManager != null)
+        {
+            hpManager.ResetHP();
+        }
+
+        if (bossObject != null)
+            bossObject.SetActive(false);
+
+        if (bossHP_UI != null)
+            bossHP_UI.SetActive(false);
+
+        if (invisibleWall != null)
+            invisibleWall.SetActive(false);
+
+        Debug.Log("ボススポーン & HP 状態を完全リセット");
+    }
 }
+

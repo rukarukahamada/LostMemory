@@ -99,18 +99,23 @@ public class W_Point_R : MonoBehaviour
             Destroy(obj);
         }
 
-        closeAnchorL = FindRAnchor();
-        closeCameraPoint = FindCameraPoint();
-
-        // 1. フェードアウト
-        yield return StartCoroutine(FadeOut());
-
         restarea = player.GetComponent<restArea>();
+
 
         //-------------------------------------------------
         var spawnobj = GameObject.FindWithTag("Spawn");
         SpawnPoint spawnPoint = spawnobj.GetComponent<SpawnPoint>();
         spawnPoint.Spawn();
+
+        //closeAnchorL = FindRAnchor();
+        //closeCameraPoint = FindCameraPoint();
+
+        // 1. フェードアウト
+        yield return StartCoroutine(FadeOut());
+
+        
+
+        
 
         // 1. フェードアウト
         //yield return StartCoroutine(FadeOut());

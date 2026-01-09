@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: 3
   m_EditorClassIdentifier: 
   id: 3
-  name: "\u6298\u308C\u305F\u76F4\u5263"
+  name: "\u30ED\u30F3\u30B0\u30BD\u30FC\u30C9"
   info: 
   addDamage: 30
   weaponGenre: 1

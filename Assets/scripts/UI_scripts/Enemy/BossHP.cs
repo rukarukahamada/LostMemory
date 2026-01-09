@@ -7,10 +7,12 @@ using TMPro;
 public class BossHP : MonoBehaviour
 {
     public Enemy_HP_Manager hpManager;  // ★ 必須：連動元（Enemy_HP_Manager）
-
+    public BossSpawn bossSpawn;
     public Main_Enemy_HP Main_Enemy_HP; // 赤バー
     public Enemy_HP enemy_HP;          // 灰バー
     public Slider bossSlider;
+
+    public GameObject Boss;
 
     public TMP_Text BossNameText;
     public string bossName = "Boss";
@@ -65,6 +67,13 @@ public class BossHP : MonoBehaviour
         if (enemy_HP.enemy_HP_slider.value > Main_Enemy_HP.main_Enemy_HP_Slider.value)
         {
             StartCoroutine(DelayGrayBar());
+        }
+
+        if (previousHP <= 0)
+        {
+            OnBossDead();
+            Destroy(Boss);
+            bossSpawn.invisibleWall.SetActive(false);
         }
     }
 

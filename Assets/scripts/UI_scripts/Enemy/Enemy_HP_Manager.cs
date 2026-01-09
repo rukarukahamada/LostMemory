@@ -5,6 +5,8 @@ using System;
 
 public class Enemy_HP_Manager : MonoBehaviour
 {
+    [Header("ボスかどうか")]
+    public bool isBoss = false;
     public int MAXHP = 500; // 敵の最大HP
     private float MAXHPchange; // 最大HPが変更されたかの確認用（変更時にUIを更新する）
     public float HPspeed = 0.05f; // HPバーの減少速度（滑らかに減るアニメ演出用）
@@ -47,44 +49,36 @@ public class Enemy_HP_Manager : MonoBehaviour
     // 
     public void EnemyHPSet()
     {
-        // HPを最大HPの範囲に制限
         HP = Mathf.Clamp(HP, 0, MAXHP);
         previousHP = HP;
 
-        // HPバーを表示するUIキャンバスを探す
+        // ★ ボスなら通常敵用HPバーを生成しない
+        if (isBoss)
+        {
+            // BossHP 初期化だけ
+            if (bossHPBar != null)
+            {
+                bossHPBar.SetHP(HP, MAXHP);
+            }
+            return;
+        }
+
+        // ===== ここから通常敵用 =====
         GameObject canvas = GameObject.Find("Enemy_HP_Canvas");
 
-        // Main_enemy_HPとEnemy_HPがすでに存在している場合は削除
-        if (Main_enemy_HP != null)
-        {
-            Destroy(Main_enemy_HP); // 赤バー削除
-        }
-        if (Enemy_HP != null)
-        {
-            Destroy(Enemy_HP); // 灰バー削除
-        }
+        if (Main_enemy_HP != null) Destroy(Main_enemy_HP);
+        if (Enemy_HP != null) Destroy(Enemy_HP);
 
-        //------------------------------------------------------------
         if (canvas != null)
         {
-            // 赤色HPバーの生成と初期化
             Main_enemy_HP = Instantiate(MainEnemyHP_Prefab, canvas.transform);
             Main_Enemy_HP = Main_enemy_HP.GetComponent<Main_Enemy_HP>();
 
-            // 灰色HPバーの生成と初期化（現在不要であればコメントアウト）
             Enemy_HP = Instantiate(EnemyHP_Prefab, canvas.transform);
             enemy_HP = Enemy_HP.GetComponent<Enemy_HP>();
         }
-        else
-        {
-            Debug.Log("canvasが見つかりません");
-        }
-        //------------------------------------------------------------
 
-        // HPバーの値を初期HPに設定
         UpdateHPBar();
-        Main_Enemy_HP.main_Enemy_HP_Slider.value = HP;
-        enemy_HP.enemy_HP_slider.value = HP;
     }
 
     public void HPdestroy()
@@ -147,11 +141,15 @@ public class Enemy_HP_Manager : MonoBehaviour
 
         //------------------------------------------------------------
         // HPバーを敵の上に追従させる（Z軸方向に少し前に出す）
-        if (Main_enemy_HP != null)
-            Main_enemy_HP.transform.position = hpBarAnchor.position + new Vector3(0, 0, -1f);
+        if (!isBoss)
+        {
+            if (Main_enemy_HP != null)
+                Main_enemy_HP.transform.position = hpBarAnchor.position + new Vector3(0, 0, -1f);
 
-        if (Enemy_HP != null)
-            Enemy_HP.transform.position = hpBarAnchor.position + new Vector3(0, 0, -1f);
+            if (Enemy_HP != null)
+                Enemy_HP.transform.position = hpBarAnchor.position + new Vector3(0, 0, -1f);
+        }
+        
         //------------------------------------------------------------
 
         // Fキーを押すとHPバーのサイズを最大HPに合わせて拡大（デバッグ用）
@@ -163,7 +161,7 @@ public class Enemy_HP_Manager : MonoBehaviour
         // HPが0以下になったら敵本体とHPバーを破壊
         if (HP <= 0)
         {
-            OnBossDead?.Invoke();
+            //OnBossDead?.Invoke();
 
             // HPバー削除
             if (Main_enemy_HP != null)
@@ -245,4 +243,23 @@ public class Enemy_HP_Manager : MonoBehaviour
             enemy_HP.enemy_HP_slider.value = HP;  // ここで値を更新
         }
     }
+
+    public void ResetHP()
+    {
+        HP = MAXHP;
+        previousHP = HP;
+        MAXHPchange = MAXHP;
+
+        // 通常HPバー更新
+        UpdateHPBar();
+
+        // ボスHPバー更新
+        if (bossHPBar != null)
+        {
+            bossHPBar.SetHP(HP, MAXHP);
+        }
+
+        Debug.Log("Enemy HP Reset");
+    }
+
 }

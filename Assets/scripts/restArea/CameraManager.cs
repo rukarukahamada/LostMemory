@@ -14,6 +14,8 @@ public class CameraManager : MonoBehaviour
     public float minSize;
     public float maxSize;
 
+    public BossSpawn bossSpawn;
+
     public Vector3 offset; //ズームイン時のカメラ位置　 
     public Vector3 cancelset; //ズームアウト時のカメラ位置
     public Transform obj;
@@ -96,6 +98,8 @@ public class CameraManager : MonoBehaviour
         Debug.Log(closeCameraPoint.transform.position+"close");
         Debug.Log(newPosition+"new");
         Debug.Log(targetCameraPos+"target");
+
+        bossSpawn.ResetBoss();
 
         //yield return StartCoroutine(FadeIn());
     }
