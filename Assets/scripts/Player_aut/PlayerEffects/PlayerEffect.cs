@@ -59,7 +59,7 @@ public class PlayerEffect : MonoBehaviour
             if (!dash)
                 coll.enabled = false;
             Enemy_HP_Manager enemyHP = other.GetComponent<Enemy_HP_Manager>();
-            if (enemyHP == null) Debug.LogError("gagaga");
+
             var targetDir = other.transform.position - transform.position;
             var targetDis = targetDir.magnitude;
             var cosHalf = Mathf.Cos(angle * Mathf.Deg2Rad);
