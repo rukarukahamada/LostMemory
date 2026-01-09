@@ -6,9 +6,17 @@ public class BossSpawn : MonoBehaviour
     public GameObject bossHP_UI;      // BossHP の UIパネル
     public BossHP bossHP;             // BossHP スクリプト
     public GameObject invisibleWall;  // 移動制限の壁
+    Vector3 StartPos;
+    Quaternion StartRot;
 
     private bool spawned = false;
 
+
+    private void Awake()
+    {
+        StartPos = bossObject.transform.position;
+        StartRot = bossObject.transform.rotation;
+    }
     private void OnTriggerEnter(Collider other)
     {
         if (!other.CompareTag("Player")) return;
@@ -20,6 +28,8 @@ public class BossSpawn : MonoBehaviour
         spawned = true;
 
         // ★ ここ変更：ボスをアクティブ化
+        bossObject.transform.position = StartPos;
+        bossObject.transform.rotation = StartRot;
         bossObject.SetActive(true);
 
         // Enemy_HP_Manager を取得
@@ -46,12 +56,16 @@ public class BossSpawn : MonoBehaviour
         {
             if (invisibleWall != null)
                 invisibleWall.SetActive(false);
+                gameObject.SetActive(false);
         };
     }
 
     public void ResetBoss()
     {
         spawned = false;
+
+        bossObject.transform.position = StartPos;
+        bossObject.transform.rotation= StartRot;
 
         Enemy_HP_Manager hpManager = bossObject.GetComponent<Enemy_HP_Manager>();
         if (hpManager != null)

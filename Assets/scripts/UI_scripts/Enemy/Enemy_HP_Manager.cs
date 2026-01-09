@@ -161,7 +161,7 @@ public class Enemy_HP_Manager : MonoBehaviour
         // HPが0以下になったら敵本体とHPバーを破壊
         if (HP <= 0)
         {
-            //OnBossDead?.Invoke();
+            OnBossDead?.Invoke();
 
             // HPバー削除
             if (Main_enemy_HP != null)
