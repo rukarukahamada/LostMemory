@@ -31,6 +31,8 @@ public class Enemy_HP_Manager : MonoBehaviour
 
     [SerializeField] public Transform hpBarAnchor; // HPバーの表示位置（敵の頭上など）
 
+    bool muteki;
+
     // 初期化処理（Startより先に呼ばれる）
     private void Awake()
     {
@@ -51,6 +53,7 @@ public class Enemy_HP_Manager : MonoBehaviour
     {
         HP = Mathf.Clamp(HP, 0, MAXHP);
         previousHP = HP;
+        muteki = false;
 
         // ★ ボスなら通常敵用HPバーを生成しない
         if (isBoss)
@@ -100,6 +103,8 @@ public class Enemy_HP_Manager : MonoBehaviour
         // HPが変更されたらバーを更新
         if (Mathf.Abs(previousHP - HP) > 0.01f)
         {
+            if (muteki)
+                HP = previousHP;
             HP = Mathf.Clamp(HP, 0, MAXHP);
 
             UpdateHPBar();
@@ -110,6 +115,8 @@ public class Enemy_HP_Manager : MonoBehaviour
             {
                 bossHPBar.SetHP(HP, MAXHP);
             }
+            muteki = true;
+            StartCoroutine(MutekiTime());
         }
 
         // 灰色バーが赤色バーより大きい場合、ゆっくり追従させる（演出）
@@ -260,6 +267,12 @@ public class Enemy_HP_Manager : MonoBehaviour
         }
 
         Debug.Log("Enemy HP Reset");
+    }
+
+    IEnumerator MutekiTime()
+    {
+        yield return new WaitForSeconds(0.15f);
+        muteki = false;
     }
 
 }
