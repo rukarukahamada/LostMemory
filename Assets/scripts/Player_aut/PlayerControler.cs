@@ -32,6 +32,7 @@ public class PlayerControler : MonoBehaviour
     public bool isTouchingWall;
     private bool isBlockWall = false;
     private bool isWallJumping = false;
+    public bool isOneWayWall = false;
     public bool canWallJump = true;
     private float wallNormalX;
     private int normalLayer;
@@ -123,13 +124,21 @@ public class PlayerControler : MonoBehaviour
                     moveX = 0f;
                     rb.linearVelocity = new Vector3(0, rb.linearVelocity.y, 0);
                 }
-                else if (isTouchingWall)　// 壁ジャンプできる壁に当たった時(Groundタグ)
+                else if (isOneWayWall)
+                {
+                    if(Mathf.Sign(moveX) == -Mathf.Sign(wallNormalX))
+                    {
+                        moveX = 0f;
+                    }
+                }
+                
+                /*else if (isTouchingWall)　// 壁ジャンプできる壁に当たった時(Groundタグ)
                 {
                     if (Mathf.Sign(moveX) == -Mathf.Sign(wallNormalX))
                     {
                         moveX = 0f;
                     }
-                }
+                }*/
 
                 if (isDashing)
                 {
@@ -189,6 +198,12 @@ public class PlayerControler : MonoBehaviour
             else if ( !isHealing && !isGround && isTouchingWall && JumpPressed && canWallJump && spData.sp > 0)
             {
                 StartCoroutine(WallJump());
+            }
+            if (JumpPressed && isTouchingWall)
+            {
+                float dir = -Mathf.Sign(wallNormalX);
+                rb.linearVelocity = new Vector3(dir * wallJumpX, wallJumpY, 0);
+                isOneWayWall = false;
             }
             
 
@@ -391,6 +406,20 @@ public class PlayerControler : MonoBehaviour
             if (collision.gameObject.CompareTag("Wall"))
             {
                 isBlockWall = true;
+            }
+
+            if (collision.gameObject.CompareTag("OneWay"))
+            {
+                if (contact.normal.y > 0.7f)
+                {
+                    isGround = true;
+                }
+                if (Mathf.Abs(contact.normal.x) > 0.6f)
+                {
+                    isTouchingWall = true;
+                    isOneWayWall = true;
+                    wallNormalX = contact.normal.x;
+                }
             }
         }
     }
