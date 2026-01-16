@@ -51,21 +51,37 @@ public class Door_Manager : MonoBehaviour
         //    nearDoor.GetComponent<DoorDown>().warp();
         //}
         // 1. DoorUpコンポーネントを取得し、Nullチェックを行う
-        DoorUp doorUp = nearDoor.GetComponent<DoorUp>();
-        if (doorUp != null && doorUp.check.enabled == true)
+        DoorUp_Top doorUpT = nearDoor.GetComponent<DoorUp_Top>();
+        DoorUp_Bottom doorUpB = nearDoor.GetComponent<DoorUp_Bottom>();
+        DoorDown_Bottom doorDownB = nearDoor.GetComponent<DoorDown_Bottom>();
+        DoorDown_Top doorDownT= nearDoor.GetComponent<DoorDown_Top>();
+        if (doorUpT != null && doorUpT.check.enabled == true)
         {
+            Debug.Log("DoorUT");
             Debug.Log("doorin");
-            doorUp.warp();
+            doorUpT.warp();
         }
-        // 2. DoorDownコンポーネントを取得し、Nullチェックを行う
-        else
+        else if (doorUpB != null && doorUpB.check.enabled == true) 
         {
-            DoorDown doorDown = nearDoor.GetComponent<DoorDown>();
-            if (doorDown != null && doorDown.check.enabled == true)
-            {
-                Debug.Log("doorin");
-                doorDown.warp();
-            }
+            Debug.Log("DoorUB");
+            Debug.Log("doorin");
+            doorUpB.warp();
+        }
+
+        // 2. DoorDownコンポーネントを取得し、Nullチェックを行う
+        else if(doorDownT!=null&&doorDownT.check.enabled==true)
+        {
+            Debug.Log("DoorDT");
+            Debug.Log("doorin");
+            doorDownT.warp();
+        }
+
+
+        else if (doorDownB != null && doorDownB.check.enabled == true)
+        {
+            Debug.Log("DoorUD");
+            Debug.Log("doorin");
+            doorDownB.warp();
         }
 
     }
