@@ -1517,6 +1517,15 @@
                     "processors": "",
                     "interactions": "",
                     "initialStateCheck": true
+                },
+                {
+                    "name": "restArea_Menu",
+                    "type": "Button",
+                    "id": "c983ba9d-690b-4f02-92df-a1273fdefb60",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false
                 }
             ],
             "bindings": [
@@ -1662,6 +1671,17 @@
                     "action": "FastTravel_select",
                     "isComposite": false,
                     "isPartOfComposite": true
+                },
+                {
+                    "name": "",
+                    "id": "5f4e6f36-e903-43c8-92e0-2bcc8d350178",
+                    "path": "<Keyboard>/m",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "restArea_Menu",
+                    "isComposite": false,
+                    "isPartOfComposite": false
                 }
             ]
         }

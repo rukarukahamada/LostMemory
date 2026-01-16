@@ -1603,6 +1603,15 @@ public partial class @Actions: IInputActionCollection2, IDisposable
                     ""processors"": """",
                     ""interactions"": """",
                     ""initialStateCheck"": true
+                },
+                {
+                    ""name"": ""restArea_Menu"",
+                    ""type"": ""Button"",
+                    ""id"": ""c983ba9d-690b-4f02-92df-a1273fdefb60"",
+                    ""expectedControlType"": """",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false
                 }
             ],
             ""bindings"": [
@@ -1748,6 +1757,17 @@ public partial class @Actions: IInputActionCollection2, IDisposable
                     ""action"": ""FastTravel_select"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": true
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""5f4e6f36-e903-43c8-92e0-2bcc8d350178"",
+                    ""path"": ""<Keyboard>/m"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""restArea_Menu"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
                 }
             ]
         }
@@ -1859,6 +1879,7 @@ public partial class @Actions: IInputActionCollection2, IDisposable
         m_RestArea_restArea_select = m_RestArea.FindAction("restArea_select", throwIfNotFound: true);
         m_RestArea_resrArea_decision = m_RestArea.FindAction("resrArea_decision", throwIfNotFound: true);
         m_RestArea_FastTravel_select = m_RestArea.FindAction("FastTravel_select", throwIfNotFound: true);
+        m_RestArea_restArea_Menu = m_RestArea.FindAction("restArea_Menu", throwIfNotFound: true);
     }
 
     ~@Actions()
@@ -2479,6 +2500,7 @@ public partial class @Actions: IInputActionCollection2, IDisposable
     private readonly InputAction m_RestArea_restArea_select;
     private readonly InputAction m_RestArea_resrArea_decision;
     private readonly InputAction m_RestArea_FastTravel_select;
+    private readonly InputAction m_RestArea_restArea_Menu;
     /// <summary>
     /// Provides access to input actions defined in input action map "RestArea".
     /// </summary>
@@ -2510,6 +2532,10 @@ public partial class @Actions: IInputActionCollection2, IDisposable
         /// Provides access to the underlying input action "RestArea/FastTravel_select".
         /// </summary>
         public InputAction @FastTravel_select => m_Wrapper.m_RestArea_FastTravel_select;
+        /// <summary>
+        /// Provides access to the underlying input action "RestArea/restArea_Menu".
+        /// </summary>
+        public InputAction @restArea_Menu => m_Wrapper.m_RestArea_restArea_Menu;
         /// <summary>
         /// Provides access to the underlying input action map instance.
         /// </summary>
@@ -2551,6 +2577,9 @@ public partial class @Actions: IInputActionCollection2, IDisposable
             @FastTravel_select.started += instance.OnFastTravel_select;
             @FastTravel_select.performed += instance.OnFastTravel_select;
             @FastTravel_select.canceled += instance.OnFastTravel_select;
+            @restArea_Menu.started += instance.OnRestArea_Menu;
+            @restArea_Menu.performed += instance.OnRestArea_Menu;
+            @restArea_Menu.canceled += instance.OnRestArea_Menu;
         }
 
         /// <summary>
@@ -2577,6 +2606,9 @@ public partial class @Actions: IInputActionCollection2, IDisposable
             @FastTravel_select.started -= instance.OnFastTravel_select;
             @FastTravel_select.performed -= instance.OnFastTravel_select;
             @FastTravel_select.canceled -= instance.OnFastTravel_select;
+            @restArea_Menu.started -= instance.OnRestArea_Menu;
+            @restArea_Menu.performed -= instance.OnRestArea_Menu;
+            @restArea_Menu.canceled -= instance.OnRestArea_Menu;
         }
 
         /// <summary>
@@ -2964,5 +2996,12 @@ public partial class @Actions: IInputActionCollection2, IDisposable
         /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
         /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
         void OnFastTravel_select(InputAction.CallbackContext context);
+        /// <summary>
+        /// Method invoked when associated input action "restArea_Menu" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+        /// </summary>
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
+        void OnRestArea_Menu(InputAction.CallbackContext context);
     }
 }

@@ -54,12 +54,14 @@ public class restArea : MonoBehaviour
     private InputAction cancel; 
     private InputAction rest;
     private InputAction ft_select;
+    private InputAction re_menu;
 
     [SerializeField]
     private int st;
 
     [SerializeField]
     public GameObject nearestArea;
+    bool opeMenu = false;
 
 
     void Start()
@@ -78,7 +80,8 @@ public class restArea : MonoBehaviour
         cancel = input.actions["restArea_cancel"];     //�x�e���̃Y�[���A�E�g���̃A�N�V����
         select = input.actions["restArea_select"];     //�x�e���̃E�B���h�E�I���A�N�V����
         decision = input.actions["resrArea_decision"]; //�x�e���̌���{�^��
-        ft_select = input.actions["FastTravel_select"];//�x�e���̃t�@�X�g�g���x����ʑI���A�N�V����        
+        ft_select = input.actions["FastTravel_select"];
+        re_menu = input.actions["restArea_Menu"];
         PlayerInput.SwitchCurrentActionMap("Player");
         Debug.Log("アクションマップ'Player' に切り替わりました");
     }
@@ -147,9 +150,19 @@ public class restArea : MonoBehaviour
 
         if (RestCheack == true)//�Y�[���A�E�g���̏���
         {
+
             ft_select.Enable();
             decision.Enable();
-            if(Menu_window == false)
+            re_menu.Enable();
+
+            if (re_menu.WasPressedThisFrame())
+            {
+                PlayerInput.SwitchCurrentActionMap("UI");
+            }
+
+            if (PlayerInput.currentActionMap.name == ("UI")) return;
+
+            if (Menu_window == false)
             {
                 switch (FastTravelMenu.ct)
                 {

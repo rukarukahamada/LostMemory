@@ -1,11 +1,6 @@
-using NUnit.Framework.Interfaces;
-using Unity.Android.Gradle.Manifest;
-using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.InputSystem;
-using UnityEngine.Profiling.Memory.Experimental;
 using UnityEngine.UI;
-using static UnityEngine.UIElements.UxmlAttributeDescription;
 using static W_StatusData;
 
 public class Gear : MonoBehaviour
@@ -25,6 +20,7 @@ public class Gear : MonoBehaviour
     [SerializeField] Text[] status = new Text[5];
 
     Image[] qeuiImage = new Image[2];
+    [SerializeField] GameObject list;
     [SerializeField] GameObject state;
     [SerializeField] GameObject content;
     GameObject[] weaponList;
@@ -44,12 +40,15 @@ public class Gear : MonoBehaviour
     Image useImage;
 
     W_StatusDataStore dataStore;
+    [SerializeField] restArea restArea;
+
     private void Start()
     {
         var player = GameObject.Find("player ex").gameObject;
         if (player == null)
             Debug.LogError("PlayerÇÃñºëOÇ™ïœçXÇ≥ÇÍÇƒÇ¢Ç‹Ç∑");
         input = player.GetComponent<PlayerInput>();
+        if (restArea == null) restArea = player.GetComponent<restArea>();
         UIMap = input.actions.FindActionMap("UI");
         statusData = input.GetComponent<W_GetStatusData>();
 
@@ -82,7 +81,7 @@ public class Gear : MonoBehaviour
         subWeaponName.text = data.Name;
 
         qeuiType[1].text = "ïêäÌéÌ:" + System.Enum.GetName(typeof(WeaponGenre), data.Genre).ToString();
-
+        list.SetActive(false);
     }
 
     private void OnEnable()
@@ -108,7 +107,7 @@ public class Gear : MonoBehaviour
     private void Update()
     {
         if (stop) return;
-
+        list.SetActive(openList);
         if (!openList) //ç∂ë§
         {
             if (up.WasPressedThisFrame()|| dw.WasPressedThisFrame())
@@ -133,7 +132,7 @@ public class Gear : MonoBehaviour
                     qeuiStatus[3].text = "äàäÑçá:" + data.Percent.ToString();
                 }
             }
-            if (ok.WasPressedThisFrame())
+            if (ok.WasPressedThisFrame() && restArea.RestCheack)
             {
                 state.SetActive(true);
                 openList = true;
@@ -178,8 +177,8 @@ public class Gear : MonoBehaviour
                 Scroll();
                 GetStatus();
             }
-
-            if (ok.WasPressedThisFrame())
+            
+            if (ok.WasPressedThisFrame()) 
             {
                 if (mainORsub) //main
                 {

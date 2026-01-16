@@ -9,6 +9,7 @@ using System.Collections;
 
 public class menu_Manager : MonoBehaviour
 {
+    [SerializeField,Header("Canvas")] Canvas canvas;
     [SerializeField,Header("menuScreenを入れる")]
     private GameObject menuScreen;
     [SerializeField, Header("menuSelectを入れる")]
@@ -54,23 +55,22 @@ public class menu_Manager : MonoBehaviour
 
     AudioSource audioSource;
 
-    /*煩わしいアタッチを自動でする。  稀に参照できず、アタッチできない。
     private void Awake()
     {
-        menuScreen = GameObject.Find("menuScreen");
-        menuSelect = GameObject.Find("menuSelect");
-        gearMenu = GameObject.Find("menu_Gear");
-        inventoryMenu = GameObject.Find("menu_Inventory");
-        returnMenu = GameObject.Find("RestWindow");
-        optionMenu = GameObject.Find("BGMOption");
-        gear = GameObject.Find("Gear");
-        inventory = GameObject.Find("Inventory");
-        Return = GameObject.Find("Return");
-        option = GameObject.Find("Option");
-
-        
+        GameObject par = GameObject.Find("Canvas").gameObject;
+        if (canvas == null) canvas = par.GetComponent<Canvas>();
+        if (menuAction == null) menuScreen = par.transform.Find("menuCanvas/menuScreen").gameObject;
+        if (menuSelect == null) menuSelect = menuScreen.transform.Find("menuSelect").gameObject;
+        if(gearMenu == null) gearMenu = menuScreen.transform.Find("menu_Gear").gameObject;
+        if(inventoryMenu == null) inventoryMenu = menuScreen.transform.Find("menu_Inventory").gameObject;
+        if (returnMenu == null) returnMenu = menuScreen.transform.Find("RestWindow").gameObject;
+        if (optionMenu == null) optionMenu = menuScreen.transform.Find("BGMOption").gameObject;
+        if (gear == null) gear = menuScreen.transform.Find("Gear").gameObject;
+        if (inventory == null) inventory = menuScreen.transform.Find("Inventory").gameObject;
+        if (Return == null) Return = menuScreen.transform.Find("Return").gameObject;
+        if (option == null) option = menuScreen.transform.Find("Option").gameObject;
     }
-    */
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -92,8 +92,9 @@ public class menu_Manager : MonoBehaviour
         optionMenu.SetActive(false);
 
         menuCount = 0;
+        /*
         playerInput.SwitchCurrentActionMap("RestArea");
-        Debug.Log("アクションマップを 'RestArea' に切り替えました。");
+        Debug.Log("アクションマップを 'RestArea' に切り替えました。");*/
     }
 
     // Update is called once per frame
@@ -101,19 +102,20 @@ public class menu_Manager : MonoBehaviour
     {
         if (playerInput.currentActionMap.name != ("UI"))
         {
+            canvas.sortingOrder = 0;
             menuScreen.SetActive(false);
             isMenuActive=false;
             return;
         }
+        canvas.sortingOrder = 10;
+
+        /*if (audioSource == null) { Debug.Log("オーディションなし"); }
+
+        if (select == null) { Debug.Log("SEなし"); }*/
 
 
-            /*if (audioSource == null) { Debug.Log("オーディションなし"); }
-
-            if (select == null) { Debug.Log("SEなし"); }*/
 
 
-        
-        
 
         StartCoroutine(Wait());
         //if (restArea.RestCheack == false)
@@ -140,11 +142,18 @@ public class menu_Manager : MonoBehaviour
             optionMenu.SetActive(false);
             menuScreen.SetActive(false);
             isMenuActive = false;
+            if (!restArea_.RestCheack) 
+            {
             playerInput.SwitchCurrentActionMap("Player");
             Debug.Log("アクションマップを 'Player' に切り替えました。");
+            }
+            else
+            {
+                playerInput.SwitchCurrentActionMap("RestArea");
+                Debug.Log("アクションマップを 'RestArea' に切り替えました。");
+            }
 
-
-            Debug.Log("MENU:false");
+                Debug.Log("MENU:false");
             menuCount = 0;
         }
 
@@ -174,9 +183,16 @@ public class menu_Manager : MonoBehaviour
                 menuScreen.SetActive(false);
                 isMenuActive=false;
                 menuCount = 0;
-                playerInput.SwitchCurrentActionMap("Player");/*
-            Debug.Log("アクションマップを 'Player' に切り替えました。");
-            Debug.Log("MENU:false");*/
+                if (!restArea_.RestCheack)
+                {
+                    playerInput.SwitchCurrentActionMap("Player");
+                    Debug.Log("アクションマップを 'Player' に切り替えました。");
+                }
+                else
+                {
+                    playerInput.SwitchCurrentActionMap("RestArea");
+                    Debug.Log("アクションマップを 'RestArea' に切り替えました。");
+                }
 
             }
         }
@@ -242,7 +258,7 @@ public class menu_Manager : MonoBehaviour
                 break;
             case 2:
                 menuSelect.transform.localPosition = Return.transform.localPosition;
-                if (decisionAction.WasPressedThisFrame())
+                if (decisionAction.WasPressedThisFrame() && !restArea_.RestCheack)
                 {
                     selectSE();
                     returnMenu.SetActive(true);
