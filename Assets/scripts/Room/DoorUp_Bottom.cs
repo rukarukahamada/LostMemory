@@ -1,15 +1,17 @@
 using System.Collections;
+using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
+using System.Linq;
 
-public class DoorDown : MonoBehaviour
+public class DoorUp_Bottom : MonoBehaviour
 {
     [Header("プレイヤーを入れる")]
     public Transform target;
 
     [Header("検知範囲")]
-    public float range;
+    public float range=3;
 
     [Header("DoorMarkを入れる")]
     public TextMeshProUGUI check;
@@ -110,39 +112,45 @@ public class DoorDown : MonoBehaviour
 
 
     }
-
+    
     private GameObject FindCameraPoint()
     {
         GameObject[] cameraPList = GameObject.FindGameObjectsWithTag("CameraPoint");
 
-        // 水平距離（左右の差）の最小値を格納する変数
-        float minHorizontalDistance = Mathf.Infinity;
-
-        GameObject closeCameraPoint = null;
-
         Vector3 currentPosition = transform.position;
-        // 上方向を基準にする (下方向を判定するために使用)
         Vector3 currentUp = transform.up;
 
-        // 1. **下方向**にあるCameraPointの中で、**水平距離**が最小のものを探す
+        // 許容誤差を定義 (厳密な比較のために使用。浮動小数点数の比較には必須)
+        const float HorizontalTolerance = 1f; // 厳密な「左右差なし」を表すために非常に小さな値を設定
+
+        // 1. 上方向にあるCameraPointをリストアップし、水平距離を計算する
+        //    同時に、最小の水平距離も見つける
+        List<EvaluatedCameraPoint> allCandidates = new List<EvaluatedCameraPoint>();
+        float minHorizontalDistance = Mathf.Infinity;
 
         foreach (GameObject cameraP in cameraPList)
         {
             Vector3 anchorPosition = cameraP.transform.position;
-            // 現在のオブジェクトからカメラポイントへの方向ベクトル
             Vector3 directionToAnchor = (anchorPosition - currentPosition).normalized;
 
-            // 【方向チェック】1. 下方向にあるか（Dot積 < 0）をチェック
-            if (Vector3.Dot(currentUp, directionToAnchor) < 0)
+            // 【方向チェック】上方向にあるか（Dot積 > 0）をチェック
+            if (Vector3.Dot(currentUp, directionToAnchor) > 0)
             {
-                // 水平方向のベクトルを計算（Y軸成分を無視）
+                // 水平距離を計算
                 Vector3 horizontalDirection = anchorPosition - currentPosition;
                 horizontalDirection.y = 0;
-
-                // 水平距離（左右の差）を計算
                 float horizontalDistance = horizontalDirection.magnitude;
 
-                // 最小の水平距離を更新
+                // 実際の3D距離を計算
+                float actualDistance = Vector3.Distance(currentPosition, anchorPosition);
+
+                allCandidates.Add(new EvaluatedCameraPoint
+                {
+                    CameraPoint = cameraP,
+                    HorizontalDistance = horizontalDistance,
+                    ActualDistance = actualDistance
+                });
+
                 if (horizontalDistance < minHorizontalDistance)
                 {
                     minHorizontalDistance = horizontalDistance;
@@ -150,46 +158,40 @@ public class DoorDown : MonoBehaviour
             }
         }
 
-        // CameraPointが一つも見つからなかった場合
+        // 候補が一つも見つからなかった場合
         if (minHorizontalDistance == Mathf.Infinity)
         {
             return null;
         }
 
-        // 2. **最小の水平距離**を持つCameraPointの中で、**最も距離が近いもの**を探す
+        // 2. 最小の水平距離に**厳密に一致する**ものだけをフィルタリングする
+        var filteredCandidates = allCandidates
+            .Where(c => Mathf.Abs(c.HorizontalDistance - minHorizontalDistance) < HorizontalTolerance)
+            .ToList();
 
-        float minDistance = Mathf.Infinity;
-        const float horizontalTolerance = 0.5f; // 許容する水平距離の誤差 (調整可能)
-
-        foreach (GameObject cameraP in cameraPList)
+        // 3. フィルタリング後の候補が2つ未満なら2番目は存在しないため、nullを返す
+        if (filteredCandidates.Count < 2)
         {
-            Vector3 anchorPosition = cameraP.transform.position;
-            Vector3 directionToAnchor = (anchorPosition - currentPosition).normalized;
-
-            // 【方向チェック】1. 下方向にあるか（Dot積 < 0）をチェック
-            if (Vector3.Dot(currentUp, directionToAnchor) < 0)
-            {
-                // 水平方向のベクトルを計算
-                Vector3 horizontalDirection = anchorPosition - currentPosition;
-                horizontalDirection.y = 0;
-                float horizontalDistance = horizontalDirection.magnitude;
-
-                // 【水平距離チェック】2. 最小の水平距離と**ほぼ同じ**水平距離を持つかをチェック
-                if (Mathf.Abs(horizontalDistance - minHorizontalDistance) < horizontalTolerance)
-                {
-                    // 【距離チェック】3. その中で、最も距離が近いものを探す（距離はVector3.Distanceを使用）
-                    float distance = Vector3.Distance(currentPosition, anchorPosition);
-
-                    if (distance < minDistance)
-                    {
-                        minDistance = distance;
-                        closeCameraPoint = cameraP;
-                    }
-                }
-            }
+            return null;
         }
 
-        return closeCameraPoint;
+        // 4. フィルタリングされたリストを実際の距離 (ActualDistance) でソートする
+        //    これにより、水平距離が最小のグループの中で、距離が近い順に並ぶ
+        var sortedCandidates = filteredCandidates
+            .OrderBy(c => c.ActualDistance)
+            .ToList();
+
+        // 5. ソートされたリストの2番目の要素（インデックス1）を返す
+        return sortedCandidates[1].CameraPoint;
     }
+
+    // 評価値を保持するためのヘルパークラス/構造体 (コードの外部に定義)
+    public class EvaluatedCameraPoint
+    {
+        public GameObject CameraPoint;
+        public float HorizontalDistance;
+        public float ActualDistance;
+    }
+
 
 }
