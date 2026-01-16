@@ -70358,6 +70358,7 @@ GameObject:
   - component: {fileID: 393036343778507936}
   - component: {fileID: -5257045785528065629}
   - component: {fileID: 418777118900722008}
+  - component: {fileID: 2761836496711817085}
   m_Layer: 3
   m_Name: player ex
   m_TagString: Player
@@ -70583,10 +70584,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   hp: -4600
   maxhp: 500
-  Pspeed: 3
+  Pspeed: 3.5
   Dspeed: 1.5
-  Pjump: 7
-  airSpeed: 0.5
+  Pjump: 8
+  airSpeed: 0.7
   _rolling: 2
   stopRollSpeed: 5
   walkRollSpeed: 7
@@ -70610,7 +70611,7 @@ MonoBehaviour:
   maxHealCount: 3
   healCountText: {fileID: 0}
   healCoolTime: 1
-  door_Manager: {fileID: 418777118900722008}
+  door_Manager: {fileID: 2761836496711817085}
 --- !u!114 &4653753776783720948
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -70809,6 +70810,13 @@ MonoBehaviour:
   - {fileID: 0}
   - {fileID: 0}
   - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
   Enemy_hp_Manager: {fileID: 0}
   EnemyRespawn: {fileID: 0}
   PlayerControler: {fileID: 524153630199825453}
@@ -70962,6 +70970,19 @@ Animator:
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
 --- !u!114 &418777118900722008
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6838464490130012331}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d49a018765b05fc41b3e1637bebc6e97, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  nearDoor: {fileID: 0}
+--- !u!114 &2761836496711817085
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
