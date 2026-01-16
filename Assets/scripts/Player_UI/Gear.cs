@@ -81,6 +81,7 @@ public class Gear : MonoBehaviour
         subWeaponName.text = data.Name;
 
         qeuiType[1].text = "•Šíí:" + System.Enum.GetName(typeof(WeaponGenre), data.Genre).ToString();
+        if (list == null) list = transform.Find("WeaponList").gameObject;
         list.SetActive(false);
     }
 
