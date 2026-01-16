@@ -3,6 +3,7 @@ using UnityEngine.InputSystem;
 using System.Collections;
 using System.ComponentModel;
 using System;
+using Unity.VisualScripting;
 
 public class WeaponLife : MonoBehaviour
 {
@@ -40,7 +41,7 @@ public class WeaponLife : MonoBehaviour
         chang.SetActive(false);
         playerInput = GetComponent<PlayerInput>();
         weapon = 0;
-
+        if (wlvSub == null) wlvSub = transform.Find("PlayerCanvas/UIsub").gameObject.GetComponent<WeaponLifeViewSub>();
     }
 
     public void GetWeapon(int i)

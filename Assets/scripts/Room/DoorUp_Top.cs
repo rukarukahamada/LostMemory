@@ -30,7 +30,7 @@ public class DoorUp_Top: MonoBehaviour
     public GameObject closeCameraPoint = null;
     private void Awake()
     {
-
+        
         mCamera = GameObject.FindWithTag("MainCamera");
 
         GameObject imageObject = GameObject.Find("FadeInOut");

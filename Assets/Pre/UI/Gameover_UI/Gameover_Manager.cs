@@ -32,12 +32,15 @@ public class Gameover_Manager : MonoBehaviour
     private bool gameover = false; //åJÇËï‘ÇµÇé~ÇﬂÇÈ
     public Image image;            //çïîwåi
 
+    WeaponLife weaponLife;
+
     private void Start()
     {
         offset = new Vector3(-3, 0, 0);
         gameover_Sentence.fadespeed = fadespeed;
         gameover_Sentence.fade_delay = fade_delay;
         gameover_Sentence.Transparency = Transparency;
+        weaponLife=GameObject.Find("player ex").GetComponent<WeaponLife>();
     }
 
     private void Update()
@@ -47,6 +50,8 @@ public class Gameover_Manager : MonoBehaviour
             StartCoroutine(FadeinImage());
             gameover_Sentence.StartCoroutine(gameover_Sentence.FadeinSentence());
             gameover = true;
+            weaponLife.nowLife[0] = 0;
+            weaponLife.nowLife[1] = 0;
         }
     }
 
