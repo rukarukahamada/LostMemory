@@ -1,15 +1,8 @@
 fileFormatVersion: 2
-guid: b70ec12dba3d76f4681279f2f7e01b91
+guid: 7eb5a1b832bf46b41a09287331554f4c
 NativeFormatImporter:
   externalObjects: {}
-  mainObjectFileID: 2100000
+  mainObjectFileID: 0
   userData: 
   assetBundleName: 
   assetBundleVariant: 
-AssetOrigin:
-  serializedVersion: 1
-  productId: 247933
-  packageName: Magic Effects FREE
-  packageVersion: 1.6
-  assetPath: Assets/Effect/Hovl Studio/Magic effects pack/Materials/Stone.mat
-  uploadId: 762116

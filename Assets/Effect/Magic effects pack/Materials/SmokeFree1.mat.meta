@@ -1,15 +1,8 @@
 fileFormatVersion: 2
-guid: ad5e539a9e428e84482f17a85833f31a
+guid: c9c3de8b015d3d94d8389de979b25dab
 NativeFormatImporter:
   externalObjects: {}
-  mainObjectFileID: 2100000
+  mainObjectFileID: 0
   userData: 
   assetBundleName: 
   assetBundleVariant: 
-AssetOrigin:
-  serializedVersion: 1
-  productId: 247933
-  packageName: Magic Effects FREE
-  packageVersion: 1.6
-  assetPath: Assets/Effect/Hovl Studio/Magic effects pack/Materials/SmokeFree1.mat
-  uploadId: 762116

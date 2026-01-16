@@ -1,15 +1,8 @@
 fileFormatVersion: 2
-guid: dc23c43f314380a409f1b63ae798ac33
+guid: 36d18a6a71373d045974adbf0857c63e
 NativeFormatImporter:
   externalObjects: {}
-  mainObjectFileID: 2100000
+  mainObjectFileID: 0
   userData: 
   assetBundleName: 
   assetBundleVariant: 
-AssetOrigin:
-  serializedVersion: 1
-  productId: 247933
-  packageName: Magic Effects FREE
-  packageVersion: 1.6
-  assetPath: Assets/Effect/Hovl Studio/Magic effects pack/Materials/Slash.mat
-  uploadId: 762116

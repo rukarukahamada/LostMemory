@@ -34,11 +34,17 @@ public class W_StatusData : W_BaseData
     [Header("復元割合(％)"), SerializeField] int percent;
     public int Percent => percent;
 
-    [Header("ゲームオブジェクト"), SerializeField] GameObject gearObj;
+    [Header("装備欄"), SerializeField] GameObject gearObj;
     public GameObject GearList => gearObj;
 
-    [Header("ゲームオブジェクト"), SerializeField] GameObject inveObj;
+    [Header("アイテム欄"), SerializeField] GameObject inveObj;
     public GameObject MenuList => inveObj;
+
+    [Header("スキル 解放"), SerializeField] GameObject lightSkilObj;
+    public GameObject LightSkilObj => lightSkilObj;
+
+    [Header("スキル 崩壊"), SerializeField] GameObject heavySkilObj;
+    public GameObject HeavySkilObj => heavySkilObj;
 
     [Header("エフェクトカラー"), SerializeField] Color color;
     public Color Color => color;
