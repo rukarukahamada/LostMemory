@@ -173,7 +173,8 @@ TextureImporter:
     secondaryTextures: []
     spriteCustomMetadata:
       entries: []
-    nameFileIdTable: {}
+    nameFileIdTable:
+      GlowFree1_0: 6867204793045993875
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

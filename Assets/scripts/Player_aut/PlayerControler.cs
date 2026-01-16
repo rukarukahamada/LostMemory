@@ -30,6 +30,7 @@ public class PlayerControler : MonoBehaviour
     public bool isGround;
     private bool isRolling = false;
     public bool isTouchingWall;
+    private bool isBlockWall = false;
     private bool isWallJumping = false;
     public bool canWallJump = true;
     private float wallNormalX;
@@ -116,8 +117,13 @@ public class PlayerControler : MonoBehaviour
                 bool isDashing = isGround && playerinput.actions["Sprint"].IsPressed() && isMoving == true && spData.sp > 0;//
                 float currentSpeed = Pspeed;
                 float moveX = move.x;
-
-                if (isTouchingWall)
+                if (isBlockWall) // ただの壁に当たった時
+                {
+                    // 移動入力全カット
+                    moveX = 0f;
+                    rb.linearVelocity = new Vector3(0, rb.linearVelocity.y, 0);
+                }
+                else if (isTouchingWall)　// 壁ジャンプできる壁に当たった時(Groundタグ)
                 {
                     if (Mathf.Sign(moveX) == -Mathf.Sign(wallNormalX))
                     {
@@ -358,34 +364,44 @@ public class PlayerControler : MonoBehaviour
     }
     private void OnCollisionStay(Collision collision)
     {
-        if (!collision.gameObject.CompareTag("Ground")) return;
 
         isTouchingWall = false;
         wallNormalX = 0f;
+        isBlockWall = false;
 
         foreach (ContactPoint contact in collision.contacts)
         {
-            // 地面判定
-            if (contact.normal.y > 0.7f)
+            if (collision.gameObject.CompareTag("Ground"))
             {
-                isGround = true;
-            }
+                // 地面判定(Groundタグのみ)
+                if (contact.normal.y > 0.7f)
+                {
+                    isGround = true;
+                }
 
-            // 壁判定（左右）
-            if (Mathf.Abs(contact.normal.x) > 0.7f)
+                // 壁ジャンプ可能な壁（Groundタグの側面だけ）
+                if (Mathf.Abs(contact.normal.x) > 0.7f)
+                {
+                    isTouchingWall = true;
+                    wallNormalX = contact.normal.x;
+                }
+            }
+            
+            // ただの壁
+            if (collision.gameObject.CompareTag("Wall"))
             {
-                isTouchingWall = true;
-                wallNormalX = contact.normal.x;
+                isBlockWall = true;
             }
         }
     }
 
     private void OnCollisionExit(Collision collision)
     {
-        if (collision.gameObject.CompareTag("Ground"))
+        if (collision.gameObject.CompareTag("Ground") || collision.gameObject.CompareTag("Wall"))
         {
             isGround = false;
             isTouchingWall = false;
+            isBlockWall = false;
             wallNormalX = 0f;
         }
     }

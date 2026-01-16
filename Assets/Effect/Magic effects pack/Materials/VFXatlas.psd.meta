@@ -398,7 +398,17 @@ TextureImporter:
     secondaryTextures: []
     spriteCustomMetadata:
       entries: []
-    nameFileIdTable: {}
+    nameFileIdTable:
+      VFXatlas_0: -1019114433078756684
+      VFXatlas_1: -4709494924888619506
+      VFXatlas_2: 1605706052203727779
+      VFXatlas_3: -6915335286070352871
+      VFXatlas_4: -721676043589655332
+      VFXatlas_5: 6653941197778753932
+      VFXatlas_6: 1869521440577082027
+      VFXatlas_7: -5161412566500691821
+      VFXatlas_8: -8273375657090443228
+      VFXatlas_9: -4967079040692378071
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

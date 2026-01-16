@@ -15,6 +15,7 @@ TagManager:
   - Spawn
   - Room
   - Door
+  - Wall
   layers:
   - Default
   - TransparentFX
