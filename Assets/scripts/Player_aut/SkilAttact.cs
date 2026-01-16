@@ -122,7 +122,9 @@ public class SkilAttact : MonoBehaviour
             if (effectObj.activeInHierarchy)
                 effectObj.SetActive(false);
         }
-        
+        else
+            if (effectObj.activeInHierarchy)
+            effectObj.SetActive(false);
     }
 
         void Light()

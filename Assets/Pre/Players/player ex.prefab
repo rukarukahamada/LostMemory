@@ -20365,7 +20365,7 @@ Canvas:
   m_GameObject: {fileID: 2114408230790466389}
   m_Enabled: 1
   serializedVersion: 3
-  m_RenderMode: 0
+  m_RenderMode: 1
   m_Camera: {fileID: 0}
   m_PlaneDistance: 100
   m_PixelPerfect: 0
@@ -40341,7 +40341,7 @@ MonoBehaviour:
   coll: {fileID: 3904069849812803180}
   angle: 40
   maxDi: 5
-  magni: 0.8
+  magni: 0.5
   front: 1
   top: 0
   all: 0
@@ -59961,13 +59961,13 @@ GameObject:
   - component: {fileID: 4343882584503100265}
   - component: {fileID: 3816737343997312898}
   - component: {fileID: 994356599531084724}
-  m_Layer: 5
+  m_Layer: 0
   m_Name: Heal_count
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &4343882584503100265
 RectTransform:
   m_ObjectHideFlags: 0
@@ -70357,6 +70357,7 @@ GameObject:
   - component: {fileID: 3984324097427557295}
   - component: {fileID: 393036343778507936}
   - component: {fileID: -5257045785528065629}
+  - component: {fileID: 418777118900722008}
   m_Layer: 3
   m_Name: player ex
   m_TagString: Player
@@ -70433,8 +70434,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 1, y: 1, z: 1}
-  m_Center: {x: 0, y: 0, z: 0}
+  m_Size: {x: 0.45339584, y: 1.531802, z: 1}
+  m_Center: {x: -0.06355858, y: 0.2659013, z: 0}
 --- !u!114 &1195971824065897147
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -70590,8 +70591,13 @@ MonoBehaviour:
   stopRollSpeed: 5
   walkRollSpeed: 7
   dashRollSpeed: 10
+  wallJumpX: 0.5
+  wallJumpY: 6
+  wallJumpCooltime: 0.25
   extraInvincibleTime: 0.3
   isGround: 1
+  isTouchingWall: 0
+  canWallJump: 1
   rb: {fileID: 7287643079307900655}
   playerinput: {fileID: 1195971824065897147}
   playersp: {fileID: 0}
@@ -70602,9 +70608,9 @@ MonoBehaviour:
   healEffect: {fileID: 446799847467115080}
   healDuration: 2
   maxHealCount: 3
-  healCountText: {fileID: 994356599531084724}
+  healCountText: {fileID: 0}
   healCoolTime: 1
-  door_Manager: {fileID: 0}
+  door_Manager: {fileID: 418777118900722008}
 --- !u!114 &4653753776783720948
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -70762,6 +70768,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 01dac53d4564ff74eb7428a1102abc50, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  canvas: {fileID: 0}
   menuScreen: {fileID: 0}
   menuSelect: {fileID: 0}
   gearMenu: {fileID: 0}
@@ -70799,6 +70806,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   spawnpos:
+  - {fileID: 0}
   - {fileID: 0}
   - {fileID: 0}
   Enemy_hp_Manager: {fileID: 0}
@@ -70953,6 +70961,19 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
+--- !u!114 &418777118900722008
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6838464490130012331}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d49a018765b05fc41b3e1637bebc6e97, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  nearDoor: {fileID: 0}
 --- !u!1 &6898108911796166811
 GameObject:
   m_ObjectHideFlags: 0
