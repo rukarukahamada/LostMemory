@@ -41,7 +41,7 @@ public class WeaponLife : MonoBehaviour
         chang.SetActive(false);
         playerInput = GetComponent<PlayerInput>();
         weapon = 0;
-        if (wlvSub = null) wlvSub = transform.Find("PlayerCanvas/UIsub").gameObject.GetComponent<WeaponLifeViewSub>();
+        if (wlvSub == null) wlvSub = transform.Find("PlayerCanvas/UIsub").gameObject.GetComponent<WeaponLifeViewSub>();
     }
 
     public void GetWeapon(int i)
