@@ -18,6 +18,10 @@ public class PlayerControler : MonoBehaviour
     [SerializeField] float stopRollSpeed = 5f;
     [SerializeField] float walkRollSpeed = 7f;
     [SerializeField] float dashRollSpeed = 10f;
+    [SerializeField] float wallJumpX = 0.5f;
+    [SerializeField] float wallJumpY = 6f;
+    [SerializeField] float wallJumpCooltime = 0.25f;
+
     [SerializeField] float extraInvincibleTime = 0.3f;
     
    
@@ -25,8 +29,10 @@ public class PlayerControler : MonoBehaviour
     float rollCooldown = 0.5f;
     public bool isGround;
     private bool isRolling = false;
-    private bool isTouchingWall;
-    private float wallNormalX = 0f;
+    public bool isTouchingWall;
+    private bool isWallJumping = false;
+    public bool canWallJump = true;
+    private float wallNormalX;
     private int normalLayer;
     private int invincibleLayer;
     private float lastRollTime = -Mathf.Infinity;
@@ -104,7 +110,7 @@ public class PlayerControler : MonoBehaviour
             }
 
             //if (isRolling) return;
-            if (!isRolling)
+            if (!isRolling && !isWallJumping)
             {
                 Vector2 move = playerinput.actions["Move"].ReadValue<Vector2>();
                 bool isDashing = isGround && playerinput.actions["Sprint"].IsPressed() && isMoving == true && spData.sp > 0;//
@@ -166,15 +172,19 @@ public class PlayerControler : MonoBehaviour
                 animator.SetFloat("Speed", 0f);
             }
 
-            // ジャンプ開始
-            if (!isHealing && isGround && playerinput.actions["Jump"].WasPressedThisFrame() && spData.sp > 0)
+            // ジャンプ
+            bool JumpPressed = playerinput.actions["Jump"].WasPressedThisFrame();
+            // 通常ジャンプ
+            if (!isHealing && isGround && JumpPressed && spData.sp > 0)
             {
-                rb.AddForce(Vector3.up * Pjump, ForceMode.Impulse);
-                isGround = false;
-                spData.Prosess(25);//
-
-                animator.SetTrigger("Jump");
+                NormalJump();
             }
+            // 壁ジャンプ
+            else if ( !isHealing && !isGround && isTouchingWall && JumpPressed && canWallJump && spData.sp > 0)
+            {
+                StartCoroutine(WallJump());
+            }
+            
 
             // ローリング
             if (!isHealing && isGround && playerinput.actions["Roll"].WasPressedThisFrame() && Time.time - lastRollTime > rollCooldown && spData.sp > 0)
@@ -378,6 +388,35 @@ public class PlayerControler : MonoBehaviour
             isTouchingWall = false;
             wallNormalX = 0f;
         }
+    }
+
+    void NormalJump()
+    {
+        rb.AddForce(Vector3.up * Pjump, ForceMode.Impulse);
+        isGround = false;
+        spData.Prosess(25);
+        animator.SetTrigger("Jump");
+    }
+
+    IEnumerator WallJump()
+    {
+        canWallJump = false;
+        isWallJumping = true;
+        
+        float dir = Mathf.Sign(wallNormalX); // 壁の逆方向へ
+
+        rb.linearVelocity = Vector3.zero; // 速度リセット
+        yield return null;
+
+        Vector3 jumpVec = new Vector3(dir * wallJumpX, wallJumpY, 0);　// 斜め上へジャンプ
+
+        rb.AddForce(jumpVec, ForceMode.Impulse);
+        spData.Prosess(25);
+        animator.SetTrigger("Jump");
+        yield return new WaitForSeconds(0.15f);
+        isWallJumping = false;
+        yield return new WaitForSeconds(wallJumpCooltime);　// 連打防止
+        canWallJump = true;
     }
 
 
