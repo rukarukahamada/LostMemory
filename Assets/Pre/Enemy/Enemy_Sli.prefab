@@ -515,7 +515,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   angle: 70
   maxDi: 5
-  therdEye: 0
+  therdEye: 1
   lockOn: 2
   rortetTime: 1
   moveSpee: 2
