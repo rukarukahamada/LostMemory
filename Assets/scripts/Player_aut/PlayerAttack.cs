@@ -15,6 +15,8 @@ public class PlayerAttack : MonoBehaviour
     [SerializeField] Rigidbody rb;
     [SerializeField] PlayerInput pinp;
     [SerializeField] PlayerControler playerControler;
+
+    [SerializeField] Animator animator;               // ★追加（Animator）
     [SerializeField] GameObject[] effect;
     ParticleSystem[] par = new ParticleSystem[5];
     [SerializeField] GameObject smoke;
@@ -37,27 +39,30 @@ public class PlayerAttack : MonoBehaviour
     bool ror;
     PlayerEffect[] sp = new PlayerEffect[5];
 
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
         foreach (var effect in effect)
             effect.SetActive(false);
-        firstAtt = false;
 
+        firstAtt = false;
         invincibleLayer = LayerMask.NameToLayer("Invincible");
         falling = false;
 
         playerData = GetComponent<PlayerStatus>();
-
         playerData.condition = 1;
+
         nowAttack = false;
         timer = 0;
         ror = false;
+
+        // ★追加
+        if (animator == null)
+            animator = GetComponent<Animator>();
     }
 
     public void SetColor(Color color)
     {
-        if(par[0] == null)
+        if (par[0] == null)
         {
             for (int i = 0; i < effect.Length; i++)
             {
@@ -73,27 +78,24 @@ public class PlayerAttack : MonoBehaviour
         }
     }
 
-    // Update is called once per frame
     void Update()
     {
         if (!enabled) return;
+
         Vector2 v2 = pinp.actions["Move"].ReadValue<Vector2>();
-        bool isAttack = pinp.actions["Attack"].WasPressedThisFrame(); //攻撃キー入力の検知
+        bool isAttack = pinp.actions["Attack"].WasPressedThisFrame();
 
         if (!nowAttack && !ror)
         {
-            //ダッシュ
             if (v2.x != 0 && pinp.actions["Sprint"].IsPressed())
                 playerData.condition = 3;
             else
                 playerData.condition = 1;
 
-            //何事もなく着地
             if (playerData.condition == 4 && playerControler.isGround)
                 playerData.condition = 1;
         }
 
-        //落下
         if (!playerControler.isGround)
             playerData.condition = 4;
 
@@ -104,10 +106,10 @@ public class PlayerAttack : MonoBehaviour
             timer = 0;
         }
 
-        //一回目の攻撃後受付時間
         if (firstAtt)
         {
             timer += Time.deltaTime;
+
             if (timer >= atk_wait)
             {
                 firstAtt = false;
@@ -119,31 +121,32 @@ public class PlayerAttack : MonoBehaviour
 
                 playerData.condition = 1;
             }
+
             if (pinp.actions["Attack"].WasPressedThisFrame())
             {
                 firstAtt = false;
                 timer = 0;
             }
+
             if (ror)
             {
                 firstAtt = false;
                 timer = 0;
-
                 foreach (var attack in effect)
                     attack.SetActive(false);
             }
+
             if (v2.x != 0 && pinp.actions["Sprint"].IsPressed())
             {
                 firstAtt = false;
                 timer = 0;
                 playerData.condition = 3;
-
                 foreach (var attack in effect)
                     attack.SetActive(false);
             }
         }
 
-        //落下攻撃中
+        // 落下攻撃中
         if (falling)
         {
             rb.AddForce(localG, ForceMode.Acceleration);
@@ -160,16 +163,16 @@ public class PlayerAttack : MonoBehaviour
                 Instantiate(smoke, smokePos, Quaternion.identity);
 
                 rb.constraints = RigidbodyConstraints.FreezeAll;
-
                 StartCoroutine(DropAttack());
             }
         }
 
-        //回避後の攻撃受付
+        // 回避後受付
         if (ror)
         {
             timer += Time.deltaTime;
             playerData.condition = 5;
+
             if (timer >= ror_wait)
             {
                 timer = 0;
@@ -178,34 +181,40 @@ public class PlayerAttack : MonoBehaviour
             }
         }
 
-        //攻撃
-        if (isAttack && playerData.sp > 0) 
+        // 攻撃入力
+        if (isAttack && playerData.sp > 0)
         {
             nowAttack = true;
+
             switch (playerData.condition)
             {
-                //攻撃させない
-                case 0:
-                    break;
-
-                //通常状態
+                // 通常攻撃（構え → 攻撃1）
                 case 1:
                     playerData.condition = 0;
+
+                    // ★アニメ再生
+                    animator.SetTrigger("AttackReady");
+                    animator.SetTrigger("Attack1");
+
                     effect[0].SetActive(true);
                     rb.AddForce(Vector3.right * transform.localScale.x * takkuru, ForceMode.Impulse);
                     StartCoroutine(FirstAttack());
                     playerData.Prosess(sp[0].DownSp);
                     break;
 
-                //二回目攻撃
+                // 二回目攻撃
                 case 2:
                     playerData.condition = 0;
+
+                    // ★アニメ再生
+                    animator.SetTrigger("Attack2");
+
                     effect[1].SetActive(true);
                     StartCoroutine(SecondAttack());
                     playerData.Prosess(sp[1].DownSp);
                     break;
 
-                //ダッシュ攻撃
+                // ダッシュ攻撃（アニメなし）
                 case 3:
                     playerData.condition = 0;
 
@@ -218,7 +227,7 @@ public class PlayerAttack : MonoBehaviour
                     playerData.Prosess(sp[4].DownSp);
                     break;
 
-                //落下攻撃
+                // 落下攻撃（アニメなし）
                 case 4:
                     playerData.condition = 0;
 
@@ -230,34 +239,33 @@ public class PlayerAttack : MonoBehaviour
                     effect[2].SetActive(false);
                     effect[3].SetActive(true);
                     effect[4].SetActive(false);
-                    falling = true;
 
+                    falling = true;
                     playerData.Prosess(sp[3].DownSp);
                     break;
 
-                //回避攻撃
+                // 回避攻撃（アニメなし）
                 case 5:
                     playerData.condition = 0;
+
                     effect[2].SetActive(true);
                     timer = 0;
                     ror = false;
+
                     StartCoroutine(FirstAttack());
                     playerData.Prosess(sp[2].DownSp);
                     break;
             }
+
             playerControler.enabled = false;
         }
     }
 
-    /// <summary>
-    /// 第一段階目の攻撃後
-    /// </summary>
-    /// <returns></returns>
     IEnumerator FirstAttack()
     {
-        //二段階目の攻撃が可能になる
         yield return new WaitForSeconds(act_freeze);
         playerData.condition = 2;
+
         rb.constraints = RigidbodyConstraints.FreezeRotation | RigidbodyConstraints.FreezePositionZ;
         rb.useGravity = true;
 
@@ -265,40 +273,29 @@ public class PlayerAttack : MonoBehaviour
         playerControler.enabled = true;
     }
 
-    /// <summary>
-    /// 第二段階目の攻撃後
-    /// </summary>
-    /// <returns></returns>
     IEnumerator SecondAttack()
     {
-        //攻撃終了、動けるようになる
         yield return new WaitForSeconds(act_freeze);
+
         playerControler.enabled = true;
         foreach (var attack in effect)
             attack.SetActive(false);
+
         nowAttack = false;
         playerData.condition = 1;
     }
 
-    /// <summary>
-    /// ダッシュ攻撃中
-    /// </summary>
-    /// <returns></returns>
     IEnumerator DashAttack()
     {
         yield return new WaitForSeconds(dashtime * 0.1f);
         rb.constraints = RigidbodyConstraints.FreezeAll;
-
         StartCoroutine(FirstAttack());
     }
 
-    /// <summary>
-    /// 落下攻撃後
-    /// </summary>
-    /// <returns></returns>
     IEnumerator DropAttack()
     {
         yield return new WaitForSeconds(atk_wait);
+
         playerControler.enabled = true;
         rb.constraints = RigidbodyConstraints.FreezeRotation;
         playerData.condition = 1;
