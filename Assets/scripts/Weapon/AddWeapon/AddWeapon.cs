@@ -38,7 +38,13 @@ public class AddWeapon : MonoBehaviour
 
     private void OnTriggerEnter(Collider other)
     {
-        if(other.gameObject.CompareTag("Player"))
+        Debug.Log($"weaponOption: {weaponOption}");
+        Debug.Log($"setWeaponList: {setWeaponList}");
+        Debug.Log($"inventoryOption: {inventoryOption}");
+        Debug.Log($"setItemList: {setItemList}");
+        Debug.Log($"Image: {Image}");
+        Debug.Log($"weaponName: {weaponName}");
+        if (other.gameObject.CompareTag("Player"))
         {
             Instantiate(weaponOption, Vector3.zero, Quaternion.identity, setWeaponList);
             Instantiate(inventoryOption, Vector3.zero, Quaternion.identity, setItemList);
