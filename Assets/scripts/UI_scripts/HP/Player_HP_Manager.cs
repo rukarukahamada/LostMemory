@@ -37,10 +37,11 @@ public class Player_HP_Manager : MonoBehaviour
     {
         Main_Player_HP.main_player_HP_slider.value = MAXHP;
         player_HP.player_HP_slider.value = MAXHP;
-        player_HP.Player_HP_transform.anchorMin = new Vector2(0f, 0.5f);
+        /*player_HP.Player_HP_transform.anchorMin = new Vector2(0f, 0.5f);　　//HPバーの位置を変更したいのでコメントアウト
         player_HP.Player_HP_transform.anchorMax = new Vector2(0f, 0.5f);
         player_HP.Player_HP_transform.pivot = new Vector2(0f, -5f);
         player_HP.Player_HP_transform.anchoredPosition = new Vector2(200, 260);
+        */
     }
 
     // Update is called once per frame
