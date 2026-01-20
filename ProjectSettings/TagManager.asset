@@ -15,6 +15,7 @@ TagManager:
   - Spawn
   - Room
   - Door
+  - OneWay
   - Wall
   layers:
   - Default
