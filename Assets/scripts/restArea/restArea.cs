@@ -178,7 +178,7 @@ public class restArea : MonoBehaviour
                     case 1:
                         if (decision.WasPressedThisFrame())
                         {
-                            Debug.Log("dOk");
+                            PlayerInput.SwitchCurrentActionMap("UI");
                         }
                         break;
                 }
