@@ -275,4 +275,9 @@ public class Enemy_HP_Manager : MonoBehaviour
         muteki = false;
     }
 
+    void OnDestroy()
+    {
+        FindObjectOfType<WaveController>()?.NotifyEnemyDead(gameObject);
+    }
+
 }
