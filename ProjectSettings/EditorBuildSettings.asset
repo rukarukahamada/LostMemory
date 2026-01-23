@@ -6,10 +6,10 @@ EditorBuildSettings:
   serializedVersion: 2
   m_Scenes:
   - enabled: 1
-    path: Assets/Scenes/UI_Scenes/MineEX.unity
-    guid: 6593a18753986864287fa4230c5a9e75
-  - enabled: 1
     path: Assets/Scenes/UI_Scenes/title.unity
     guid: c77f0406864e9d74bb328947e7fb348b
+  - enabled: 1
+    path: Assets/Scenes/UI_Scenes/MineEX.unity
+    guid: 6593a18753986864287fa4230c5a9e75
   m_configObjects: {}
   m_UseUCBPForAssetBundles: 0

@@ -338,8 +338,8 @@ public class menu_Manager : MonoBehaviour
 
     public void titleBack(string title)
     {
-        SEManager seManager = SEManager.Instance;
-        seManager.SettingSelectSE();
+        //SEManager seManager = SEManager.Instance;
+        //seManager.SettingSelectSE();
         SceneManager.LoadScene(title);
     }
 }
