@@ -8,7 +8,7 @@ using UnityEngine.UI;
 using System.Threading.Tasks;
 using Cysharp.Threading.Tasks;
 using System.Collections.Generic;
-using UnityEditor.PackageManager.UI;
+//using UnityEditor.PackageManager.UI;ビルド時エラーのため
 
 public class restArea : MonoBehaviour
 {
