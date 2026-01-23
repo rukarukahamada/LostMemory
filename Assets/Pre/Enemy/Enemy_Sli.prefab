@@ -672,7 +672,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   targetEnemyName: boss
-  damageAmount: 50
+  damageAmount: 100
 --- !u!1 &8150489293404552864
 GameObject:
   m_ObjectHideFlags: 0
