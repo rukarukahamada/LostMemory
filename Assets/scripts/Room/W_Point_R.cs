@@ -13,8 +13,8 @@ public class W_Point_R : MonoBehaviour
     [SerializeField]
     private Enemy_HP_Manager Enemy_hp_Manager;
 
-    [SerializeField]
-    private restArea restarea;
+    //[SerializeField]
+    //private restArea restarea;
 
     [SerializeField]
     private GameObject player;
@@ -102,7 +102,7 @@ public class W_Point_R : MonoBehaviour
             Destroy(obj);
         }
 
-        restarea = player.GetComponent<restArea>();
+        //restarea = player.GetComponent<restArea>();
 
 
         //-------------------------------------------------
