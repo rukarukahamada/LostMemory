@@ -3,6 +3,8 @@ using NUnit.Framework;
 using Unity.Multiplayer.Center.Common;
 using UnityEngine;
 using UnityEngine.UI;
+using UnityEngine.InputSystem;
+
 
 #if UNITY_EDITOR
 using UnityEditor.ShaderKeywordFilter;
