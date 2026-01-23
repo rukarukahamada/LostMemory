@@ -1,3 +1,5 @@
+using System.Collections;
+using System.Net;
 using UnityEngine;
 
 public class Enemy_Spear : MonoBehaviour
@@ -37,7 +39,7 @@ public class Enemy_Spear : MonoBehaviour
     [SerializeField, Header("AttackArea_Spear")] GameObject attackArea;
     GameObject mark;
     float atk_timer;
-    [SerializeField] GameObject effect;
+    [SerializeField] public GameObject effect;
 
     //徘徊系
     Vector3 setPos;
@@ -71,6 +73,8 @@ public class Enemy_Spear : MonoBehaviour
         //徘徊系
         setPos = transform.position;
         wanMode = 1;
+
+        effect.SetActive(false);
     }
 
     // Update is called once per frame
@@ -113,12 +117,14 @@ public class Enemy_Spear : MonoBehaviour
                     Debug.Log("attack");
                     Debug.Log(attack);
                     mark.SetActive(true); //マーク「！」を出す
-                    effect.SetActive(false);
+                    effect.SetActive(true);
                     attack = true;
                     Debug.Log(attack);
+                    StartCoroutine(effectSet());
                 }
                 else  // クールタイム中
                 {
+                    
                     // 1. ターゲット（プレイヤー）への方向ベクトルを計算（水平面のみ）
                     Vector3 directionToPlayer = (tarPos - transform.position);
                     directionToPlayer.y = 0; // 高低差を無視
@@ -222,7 +228,8 @@ public class Enemy_Spear : MonoBehaviour
                     mark.SetActive(false);
                     atk_timer = atk_delay;
                     attackArea.SetActive(true); //攻撃判定の有るエリアを出現
-                    effect.SetActive(true);
+                    //effect.SetActive(true);
+
                 }
             }
         }
@@ -232,6 +239,11 @@ public class Enemy_Spear : MonoBehaviour
             n_Animator.SetBool("Death", true);
             Debug.Log("death");
         }
+    }
+    IEnumerator effectSet()
+    {
+        yield return new WaitForSeconds(3);
+        effect.SetActive(false);
     }
 
     public void Serch() //プレイヤーの位置を出力
