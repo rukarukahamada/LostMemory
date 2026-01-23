@@ -21,11 +21,7 @@ public class WaveController : MonoBehaviour
 
         foreach (var info in waveData.waves[currentWaveIndex].spawnInfos)
         {
-            GameObject enemy = Instantiate(
-                info.enemyPrefab,
-                info.spawnPoint.position,
-                info.spawnPoint.rotation
-            );
+            GameObject enemy = Instantiate(info.enemyPrefab,info.spawnPoint.position,Quaternion.Euler(0,90,0));
 
             aliveEnemies.Add(enemy);
         }

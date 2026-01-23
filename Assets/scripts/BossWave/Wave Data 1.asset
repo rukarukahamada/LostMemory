@@ -15,5 +15,5 @@ MonoBehaviour:
   waves:
   - waveName: 
     spawnInfos:
-    - enemyPrefab: {fileID: 0}
-      spawnPoint: {fileID: 0}
+    - enemyPrefab: {fileID: 2998631368552947229, guid: 83b918e6ee32dee4b961e59af89058d7, type: 3}
+      spawnPoint: {fileID: 778903522760352727, guid: 7031f1be81ea5d54cb5137a05d6c82a0, type: 3}
