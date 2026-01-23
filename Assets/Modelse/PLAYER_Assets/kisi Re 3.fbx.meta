@@ -1,5 +1,5 @@
 fileFormatVersion: 2
-guid: 0cd2b3b6e8077f4498b264568fba554e
+guid: c7221543d8e59a34b8f0a83385e40466
 ModelImporter:
   serializedVersion: 22200
   internalIDToNameTable: []
@@ -7,12 +7,12 @@ ModelImporter:
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
-      name: standardSurface1
+      name: standardSurface2
     second: {fileID: 2100000, guid: 22cfd642f5a27cc41b28eaf1db916ab7, type: 2}
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
-      name: standardSurface2
+      name: standardSurface3
     second: {fileID: 2100000, guid: 22cfd642f5a27cc41b28eaf1db916ab7, type: 2}
   materials:
     materialImportMode: 2
@@ -27,7 +27,10 @@ ModelImporter:
     removeConstantScaleCurves: 0
     motionNodeName: 
     animationImportErrors: 
-    animationImportWarnings: 
+    animationImportWarnings: "\nClip 'Take 001' has import animation warnings that
+      might lower retargeting quality:\nNote: Activate translation DOF on avatar
+      to improve retargeting quality.\n\t'joint19' is inbetween humanoid transforms
+      and has rotation animation that will be discarded.\n"
     animationRetargetingWarnings: 
     animationDoRetargetingWarnings: 0
     importAnimatedCustomProperties: 0
@@ -41,11 +44,11 @@ ModelImporter:
     extraUserProperties: []
     clipAnimations:
     - serializedVersion: 16
-      name: taiki
+      name: aruki
       takeName: Take 001
       internalID: 1827226128182048838
-      firstFrame: 0
-      lastFrame: 30
+      firstFrame: 80
+      lastFrame: 98
       wrapMode: 0
       orientationOffsetY: 0
       level: 0
@@ -70,11 +73,11 @@ ModelImporter:
       maskSource: {instanceID: 0}
       additiveReferencePoseFrame: 0
     - serializedVersion: 16
-      name: jump
+      name: jamp
       takeName: Take 001
-      internalID: 9067093048684652814
-      firstFrame: 31
-      lastFrame: 65
+      internalID: -998496362607748373
+      firstFrame: 25
+      lastFrame: 72
       wrapMode: 0
       orientationOffsetY: 0
       level: 0
@@ -82,35 +85,6 @@ ModelImporter:
       loop: 0
       hasAdditiveReferencePose: 0
       loopTime: 0
-      loopBlend: 0
-      loopBlendOrientation: 0
-      loopBlendPositionY: 0
-      loopBlendPositionXZ: 0
-      keepOriginalOrientation: 0
-      keepOriginalPositionY: 1
-      keepOriginalPositionXZ: 0
-      heightFromFeet: 0
-      mirror: 0
-      bodyMask: 01000000010000000100000001000000010000000100000001000000010000000100000001000000010000000100000001000000
-      curves: []
-      events: []
-      transformMask: []
-      maskType: 3
-      maskSource: {instanceID: 0}
-      additiveReferencePoseFrame: 0
-    - serializedVersion: 16
-      name: aruki
-      takeName: Take 001
-      internalID: 3060872287085348379
-      firstFrame: 99
-      lastFrame: 126
-      wrapMode: 0
-      orientationOffsetY: 0
-      level: 0
-      cycleOffset: 0
-      loop: 0
-      hasAdditiveReferencePose: 0
-      loopTime: 1
       loopBlend: 0
       loopBlendOrientation: 0
       loopBlendPositionY: 0
@@ -130,9 +104,9 @@ ModelImporter:
     - serializedVersion: 16
       name: rolling
       takeName: Take 001
-      internalID: 6641085478485924818
-      firstFrame: 130
-      lastFrame: 180
+      internalID: 3060872287085348379
+      firstFrame: 103
+      lastFrame: 145
       wrapMode: 0
       orientationOffsetY: 0
       level: 0
@@ -157,18 +131,18 @@ ModelImporter:
       maskSource: {instanceID: 0}
       additiveReferencePoseFrame: 0
     - serializedVersion: 16
-      name: taikuu (1)
+      name: taiki
       takeName: Take 001
-      internalID: -5059006814000262888
-      firstFrame: 65
-      lastFrame: 66
+      internalID: 6641085478485924818
+      firstFrame: 1
+      lastFrame: 22
       wrapMode: 0
       orientationOffsetY: 0
       level: 0
       cycleOffset: 0
       loop: 0
       hasAdditiveReferencePose: 0
-      loopTime: 0
+      loopTime: 1
       loopBlend: 0
       loopBlendOrientation: 0
       loopBlendPositionY: 0
@@ -188,9 +162,38 @@ ModelImporter:
     - serializedVersion: 16
       name: taikuu
       takeName: Take 001
-      internalID: -7727135423134997463
-      firstFrame: 72
-      lastFrame: 79
+      internalID: -5059006814000262888
+      firstFrame: 52
+      lastFrame: 57
+      wrapMode: 0
+      orientationOffsetY: 0
+      level: 0
+      cycleOffset: 0
+      loop: 0
+      hasAdditiveReferencePose: 0
+      loopTime: 1
+      loopBlend: 0
+      loopBlendOrientation: 0
+      loopBlendPositionY: 0
+      loopBlendPositionXZ: 0
+      keepOriginalOrientation: 0
+      keepOriginalPositionY: 1
+      keepOriginalPositionXZ: 0
+      heightFromFeet: 0
+      mirror: 0
+      bodyMask: 01000000010000000100000001000000010000000100000001000000010000000100000001000000010000000100000001000000
+      curves: []
+      events: []
+      transformMask: []
+      maskType: 3
+      maskSource: {instanceID: 0}
+      additiveReferencePoseFrame: 0
+    - serializedVersion: 16
+      name: attack1
+      takeName: Take 001
+      internalID: 6234510843852800090
+      firstFrame: 142
+      lastFrame: 161
       wrapMode: 0
       orientationOffsetY: 0
       level: 0
@@ -199,7 +202,36 @@ ModelImporter:
       hasAdditiveReferencePose: 0
       loopTime: 0
       loopBlend: 0
-      loopBlendOrientation: 0
+      loopBlendOrientation: 1
+      loopBlendPositionY: 0
+      loopBlendPositionXZ: 0
+      keepOriginalOrientation: 0
+      keepOriginalPositionY: 1
+      keepOriginalPositionXZ: 0
+      heightFromFeet: 0
+      mirror: 0
+      bodyMask: 01000000010000000100000001000000010000000100000001000000010000000100000001000000010000000100000001000000
+      curves: []
+      events: []
+      transformMask: []
+      maskType: 3
+      maskSource: {instanceID: 0}
+      additiveReferencePoseFrame: 0
+    - serializedVersion: 16
+      name: attack2
+      takeName: Take 001
+      internalID: 2937323276152918717
+      firstFrame: 161
+      lastFrame: 198
+      wrapMode: 0
+      orientationOffsetY: 0
+      level: 0
+      cycleOffset: 0
+      loop: 0
+      hasAdditiveReferencePose: 0
+      loopTime: 1
+      loopBlend: 0
+      loopBlendOrientation: 1
       loopBlendPositionY: 0
       loopBlendPositionXZ: 0
       keepOriginalOrientation: 0
@@ -425,131 +457,131 @@ ModelImporter:
         length: 0
         modified: 0
     skeleton:
-    - name: kisi(1)(Clone)
+    - name: kisi Re 3(Clone)
       parentName: 
       position: {x: 0, y: 0, z: 0}
       rotation: {x: 0, y: 0, z: 0, w: 1}
       scale: {x: 1, y: 1, z: 1}
     - name: polySurface47
-      parentName: kisi(1)(Clone)
-      position: {x: -0, y: -87.3416, z: -3.4091184}
+      parentName: kisi Re 3(Clone)
+      position: {x: -0, y: 0, z: 0}
       rotation: {x: 0, y: -0, z: -0, w: 1}
-      scale: {x: 0.01, y: 0.01, z: 0.01}
+      scale: {x: 1, y: 1, z: 1}
     - name: joint1
-      parentName: kisi(1)(Clone)
-      position: {x: 1.1564337e-18, y: 1.1008849, z: 0.052077454}
-      rotation: {x: -0, y: -0, z: -0.7071068, w: 0.7071068}
-      scale: {x: 0.009999999, y: 0.01, z: 0.009999999}
+      parentName: kisi Re 3(Clone)
+      position: {x: 1.4802351e-18, y: 1.1008852, z: 0.052077454}
+      rotation: {x: -0.000000008231808, y: 0.000000008231808, z: -0.7071068, w: 0.7071068}
+      scale: {x: 1, y: 1.0000001, z: 1}
     - name: joint2
       parentName: joint1
-      position: {x: -20, y: 0, z: 1.5763279}
-      rotation: {x: -0, y: -0, z: -0, w: 1}
-      scale: {x: 1.0000004, y: 1.0000001, z: 1}
+      position: {x: -0.19999999, y: 0, z: 0.015763279}
+      rotation: {x: 0.000000011641534, y: 0.000000011641532, z: 6.776265e-17, w: 1}
+      scale: {x: 1.0000002, y: 1.0000002, z: 1.0000001}
     - name: joint3
       parentName: joint2
-      position: {x: -25.049671, y: 0, z: -3.945056}
-      rotation: {x: -0, y: -0, z: -0, w: 1}
-      scale: {x: 1.0000001, y: 1.0000001, z: 1}
+      position: {x: -0.25049672, y: 0, z: -0.03945056}
+      rotation: {x: -0, y: -0.000000011641532, z: 6.776265e-17, w: 1}
+      scale: {x: 1, y: 1, z: 1.0000001}
     - name: joint4
       parentName: joint3
-      position: {x: -9.641149, y: 0, z: 0.94681346}
-      rotation: {x: -0, y: -0, z: -0, w: 1}
-      scale: {x: 1.0000002, y: 1, z: 1}
+      position: {x: -0.09641148, y: 0, z: 0.0094681345}
+      rotation: {x: -4.93038e-32, y: -0, z: -0, w: 1}
+      scale: {x: 1.0000001, y: 1.0000002, z: 1.0000001}
     - name: joint5
       parentName: joint2
-      position: {x: -10, y: 10, z: -1.6571958}
+      position: {x: -0.099999994, y: 0.099999994, z: -0.016571958}
       rotation: {x: -0.5, y: 0.5, z: 0.5, w: -0.5}
-      scale: {x: 1.0000002, y: 1, z: 1.0000001}
+      scale: {x: 1.0000001, y: 1.0000001, z: 1}
     - name: joint6
       parentName: joint5
-      position: {x: -10, y: 0, z: 5.5171004e-16}
-      rotation: {x: -0.00000016391276, y: -0.06430752, z: -0.000000029802319, w: 0.99793017}
-      scale: {x: 0.9999999, y: 0.9999999, z: 0.9999998}
+      position: {x: -0.099999994, y: 0, z: 5.5171003e-18}
+      rotation: {x: -0, y: -0.064307444, z: -0.000000059604638, w: 0.99793017}
+      scale: {x: 0.99999994, y: 1, z: 0.99999994}
     - name: joint7
       parentName: joint6
-      position: {x: -19.405457, y: 1.8692177e-15, z: 1.4945232}
-      rotation: {x: 0.7070506, y: 0.008917806, z: -0.008917876, w: 0.7070505}
-      scale: {x: 1.0000002, y: 1.0000002, z: 1.0000007}
+      position: {x: -0.19405456, y: 1.8692176e-17, z: 0.014945231}
+      rotation: {x: 0.7070505, y: 0.0089179445, z: -0.008917973, w: 0.70705056}
+      scale: {x: 1.0000004, y: 1.0000002, z: 1.0000005}
     - name: joint8
       parentName: joint7
-      position: {x: -27.114645, y: 0.5848134, z: 2.546453e-16}
+      position: {x: -0.27114645, y: 0.005848134, z: 2.5464528e-18}
       rotation: {x: -0, y: -0, z: -0, w: 1}
-      scale: {x: 1.0000001, y: 1.0000002, z: 1.0000006}
+      scale: {x: 1.0000004, y: 1.0000002, z: 1.0000006}
     - name: joint9
       parentName: joint8
-      position: {x: -4.808466, y: -0.51983416, z: -5.888672e-16}
+      position: {x: -0.048084658, y: -0.0051983413, z: -5.888672e-18}
       rotation: {x: -0, y: -0, z: -0, w: 1}
-      scale: {x: 1.0000004, y: 1.0000001, z: 1.0000006}
+      scale: {x: 1.0000005, y: 1, z: 1.0000007}
     - name: joint10
       parentName: joint2
-      position: {x: -10, y: -10, z: -1.6571958}
+      position: {x: -0.099999994, y: -0.099999994, z: -0.016571958}
       rotation: {x: 0.5, y: -0.5, z: 0.5, w: -0.5}
-      scale: {x: 1.0000002, y: 1, z: 1.0000001}
+      scale: {x: 1.0000001, y: 1.0000001, z: 1}
     - name: joint11
       parentName: joint10
-      position: {x: 10, y: 0, z: 2.842171e-14}
-      rotation: {x: 0.000000029802322, y: -0.064306006, z: 0.000000014901161, w: 0.9979303}
-      scale: {x: 1.0000002, y: 1, z: 1.0000001}
+      position: {x: 0.099999994, y: 0, z: 2.842171e-16}
+      rotation: {x: -0.00000008940694, y: 0.06430582, z: -0.00000004470347, w: -0.9979302}
+      scale: {x: 1, y: 1, z: 1.0000001}
     - name: joint12
       parentName: joint11
-      position: {x: 19.405485, y: -1.86922e-15, z: -1.4944702}
-      rotation: {x: 0.70705056, y: 0.0089125475, z: -0.008912497, w: 0.70705074}
-      scale: {x: 0.9999998, y: 1.0000002, z: 1.0000005}
+      position: {x: 0.19405484, y: -1.86922e-17, z: -0.014944702}
+      rotation: {x: -0.7070505, y: -0.00891203, z: 0.008912146, w: -0.70705074}
+      scale: {x: 1.0000001, y: 1.0000006, z: 1.0000004}
     - name: joint13
       parentName: joint12
-      position: {x: 27.114363, y: -0.5851309, z: -2.5465e-16}
-      rotation: {x: -0, y: 8.881783e-16, z: -0, w: 1}
-      scale: {x: 1.0000001, y: 1, z: 1.0000001}
+      position: {x: 0.27114362, y: -0.0058513083, z: -2.5465e-18}
+      rotation: {x: -0, y: -0, z: 3.5527133e-15, w: 1}
+      scale: {x: 1, y: 1, z: 1.0000001}
     - name: joint14
       parentName: joint13
-      position: {x: 4.8086796, y: 0.52007705, z: 5.8887e-16}
+      position: {x: 0.048086796, y: 0.00520077, z: 5.8887e-18}
       rotation: {x: -0, y: -0, z: -0, w: 1}
-      scale: {x: 0.99999994, y: 1, z: 1.0000001}
+      scale: {x: 1, y: 1, z: 1.0000001}
     - name: joint19
       parentName: joint1
-      position: {x: 10, y: -1.0314519e-17, z: -0.69927096}
-      rotation: {x: -0, y: -0, z: 0.7071068, w: 0.7071068}
-      scale: {x: 0.99999994, y: 1, z: 1}
+      position: {x: 0.099999994, y: -1.0314518e-19, z: -0.0069927094}
+      rotation: {x: 0.000000016463616, y: -0.000000016463616, z: 0.7071068, w: 0.7071068}
+      scale: {x: 0.9999999, y: 0.9999999, z: 1}
     - name: joint15
       parentName: joint19
-      position: {x: 9.265215, y: -8.888741, z: 0.267571}
-      rotation: {x: 0.6838172, y: 0.6936607, z: 0.15837775, w: -0.16169576}
-      scale: {x: 0.9999998, y: 1, z: 1.0000001}
+      position: {x: 0.09265215, y: -0.0888874, z: 0.00267571}
+      rotation: {x: 0.6838172, y: 0.6936607, z: 0.15837759, w: -0.1616956}
+      scale: {x: 1.0000004, y: 1.0000004, z: 1.0000005}
     - name: joint16
       parentName: joint15
-      position: {x: -29.613317, y: 0.005323234, z: -14.02513}
-      rotation: {x: -0.000000014901158, y: -0.43278423, z: 0.00000011920926, w: 0.9014976}
-      scale: {x: 1, y: 1.0000004, z: 1.0000006}
+      position: {x: -0.29613316, y: 0.00005323234, z: -0.1402513}
+      rotation: {x: 0.000000014901158, y: -0.43278405, z: 0.00000011920926, w: 0.9014976}
+      scale: {x: 1.0000006, y: 1.0000005, z: 1.0000011}
     - name: joint17
       parentName: joint16
-      position: {x: -48.060314, y: -0.040159497, z: 26.067816}
-      rotation: {x: 0.00008477451, y: -0.5820503, z: -0.000060716382, w: 0.81315273}
-      scale: {x: 1.0000002, y: 1.0000004, z: 1.0000004}
+      position: {x: -0.48060313, y: -0.00040159497, z: 0.26067814}
+      rotation: {x: 0.00008468174, y: -0.58205044, z: -0.000060784823, w: 0.81315273}
+      scale: {x: 1.0000002, y: 1, z: 1.0000001}
     - name: joint18
       parentName: joint17
-      position: {x: -12.5757265, y: -0.038116522, z: 2.6066287}
-      rotation: {x: -0, y: 0.000000029802312, z: -3.6379775e-12, w: 1}
-      scale: {x: 1.0000002, y: 1.0000002, z: 1.0000001}
+      position: {x: -0.12575726, y: -0.0003811652, z: 0.026066286}
+      rotation: {x: -0, y: 0.000000029802315, z: -0, w: 1}
+      scale: {x: 1.0000001, y: 1.0000001, z: 1.0000002}
     - name: joint20
       parentName: joint19
-      position: {x: -9.26521, y: -8.8887, z: 0.26756978}
-      rotation: {x: 0.1616958, y: 0.15837772, z: -0.6936607, w: 0.6838172}
-      scale: {x: 1, y: 0.99999994, z: 1}
+      position: {x: -0.0926521, y: -0.08888699, z: 0.0026756977}
+      rotation: {x: 0.16169564, y: 0.1583776, z: -0.6936607, w: 0.6838172}
+      scale: {x: 1.0000001, y: 1.0000001, z: 0.9999999}
     - name: joint21
       parentName: joint20
-      position: {x: 29.613396, y: -0.005329801, z: 14.025169}
-      rotation: {x: -0.000000044703473, y: -0.4327842, z: 0.00000005029141, w: 0.90149754}
-      scale: {x: 1.0000004, y: 1.0000001, z: 1.0000001}
+      position: {x: 0.29613394, y: -0.000053298005, z: 0.1402517}
+      rotation: {x: -0.000000014901159, y: -0.43278414, z: 0.000000039115545, w: 0.90149766}
+      scale: {x: 1.0000002, y: 1, z: 1}
     - name: joint22
       parentName: joint21
-      position: {x: 48.06028, y: 0.04011777, z: -26.067797}
-      rotation: {x: -0.000084852225, y: 0.58205044, z: 0.000060685976, w: -0.8131528}
-      scale: {x: 1.0000004, y: 1.0000004, z: 1}
+      position: {x: 0.4806028, y: 0.0004011777, z: -0.26067796}
+      rotation: {x: -0.00008464941, y: 0.58205044, z: 0.00006075763, w: -0.81315273}
+      scale: {x: 1.0000002, y: 1.0000002, z: 1.0000001}
     - name: joint23
       parentName: joint22
-      position: {x: 12.575729, y: 0.038116533, z: -2.6066294}
-      rotation: {x: -0, y: -0, z: -3.637977e-12, w: 1}
-      scale: {x: 1.0000001, y: 1.0000001, z: 1.0000001}
+      position: {x: 0.12575729, y: 0.00038116533, z: -0.026066294}
+      rotation: {x: 7.275956e-12, y: -0, z: -3.637978e-12, w: 1}
+      scale: {x: 1.0000001, y: 1, z: 1.0000001}
     armTwist: 0.5
     foreArmTwist: 0.5
     upperLegTwist: 0.5
