@@ -15,12 +15,14 @@ MonoBehaviour:
   id: 3
   name: "\u30ED\u30F3\u30B0\u30BD\u30FC\u30C9"
   info: 
-  addDamage: 30
+  addDamage: 35
   weaponGenre: 1
   maxEndurance: 20
-  heal: 5
-  percent: 3
+  heal: 2
+  percent: 50
   gearObj: {fileID: 0}
   inveObj: {fileID: 0}
+  lightSkilObj: {fileID: 4921856381526696466, guid: e2533ee9c62472c45a0901ce0f5a253b, type: 3}
+  heavySkilObj: {fileID: 4055076665410529580, guid: a0d9a52e55c39df4fa9351efe68e493e, type: 3}
   color: {r: 0.20537615, g: 1, b: 0, a: 1}
   image: {fileID: 0}

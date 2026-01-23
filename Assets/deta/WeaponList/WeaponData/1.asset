@@ -18,11 +18,11 @@ MonoBehaviour:
   addDamage: 50
   weaponGenre: 0
   maxEndurance: 30
-  heal: 1
+  heal: 2
   percent: 25
   gearObj: {fileID: 1925006326344344554, guid: d271c9eae724d9740a40fa3876f46097, type: 3}
   inveObj: {fileID: 689585853831491875, guid: 8bd5ba7974f4bab4db899dcf4ecdd8e9, type: 3}
-  lightSkilObj: {fileID: 4921856381526696466, guid: b9530e190e5b68545b108810072b0ce6, type: 3}
-  heavySkilObj: {fileID: 4055076665410529580, guid: a239a48d3a981f14a835cb09dc3ece37, type: 3}
+  lightSkilObj: {fileID: 4921856381526696466, guid: e2533ee9c62472c45a0901ce0f5a253b, type: 3}
+  heavySkilObj: {fileID: 4055076665410529580, guid: a0d9a52e55c39df4fa9351efe68e493e, type: 3}
   color: {r: 0, g: 0, b: 0, a: 1}
   image: {fileID: 21300000, guid: 13646f0e4582a144d991ccc18ee5bf89, type: 3}
