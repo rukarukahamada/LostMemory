@@ -48,7 +48,7 @@ public class SkilAttact : MonoBehaviour
         if (playerInput == null) return;
         if (!can) return;
         if (weaponLife.b[weaponLife.weapon]) return;
-        if (playerData.condition != 1)
+        if (playerData.condition != 1 || playerControler.hp <= 0) 
         {
             if (effectObj.activeInHierarchy)
                 effectObj.SetActive(false);

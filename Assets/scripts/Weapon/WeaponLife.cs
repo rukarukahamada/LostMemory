@@ -32,6 +32,8 @@ public class WeaponLife : MonoBehaviour
     public bool[] b = new bool[2];
     float[] raisePercent = new float[2];
 
+    restArea restArea;
+
     private void Start()
     {
         if (playerstatus == null) playerstatus = GetComponent<PlayerStatus>();
@@ -42,6 +44,7 @@ public class WeaponLife : MonoBehaviour
         playerInput = GetComponent<PlayerInput>();
         weapon = 0;
         if (wlvSub == null) wlvSub = transform.Find("PlayerCanvas/UIsub").gameObject.GetComponent<WeaponLifeViewSub>();
+        restArea =GetComponent<restArea>();
     }
 
     public void GetWeapon(int i)
@@ -62,6 +65,13 @@ public class WeaponLife : MonoBehaviour
 
     private void Update()
     {
+        if(restArea.RestCheack)
+        {
+            nowLife[0] = weaponLife[0];
+            nowLife[1] = weaponLife[1];
+            return;
+        }
+
         SetScript(genre[weapon], (int)weapon);
         if (playerInput.actions["Interact"].WasPressedThisFrame() && !c)  
         {
