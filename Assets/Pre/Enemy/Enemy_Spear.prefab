@@ -13,6 +13,7 @@ GameObject:
   - component: {fileID: 7113844984234251803}
   - component: {fileID: 4043073294675331323}
   - component: {fileID: 2364150604627785406}
+  - component: {fileID: 5632602409957744029}
   m_Layer: 7
   m_Name: Enemy_Spear
   m_TagString: Enemy
@@ -152,6 +153,20 @@ MonoBehaviour:
   bossHPBar: {fileID: 0}
   BossHPbar: {fileID: 0}
   hpBarAnchor: {fileID: 6656913634933420815}
+--- !u!114 &5632602409957744029
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 320204645291408850}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 88ebf2e17c4593f4cbd8d2504c35a876, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  targetEnemyName: boss
+  damageAmount: 50
 --- !u!1 &717091021024033355
 GameObject:
   m_ObjectHideFlags: 0
