@@ -471,6 +471,7 @@ GameObject:
   - component: {fileID: 3996724724516294919}
   - component: {fileID: 7482891070228822167}
   - component: {fileID: 5451677010389227392}
+  - component: {fileID: -423965717180748608}
   m_Layer: 7
   m_Name: Enemy_Sli
   m_TagString: Enemy
@@ -658,6 +659,20 @@ Rigidbody:
   m_Interpolate: 0
   m_Constraints: 112
   m_CollisionDetection: 0
+--- !u!114 &-423965717180748608
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8076743413016076241}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 88ebf2e17c4593f4cbd8d2504c35a876, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  targetEnemyName: boss
+  damageAmount: 50
 --- !u!1 &8150489293404552864
 GameObject:
   m_ObjectHideFlags: 0
