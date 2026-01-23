@@ -114,4 +114,9 @@ public class Player_HP_Manager : MonoBehaviour
         Main_Player_HP.Main_P_HP_transform.sizeDelta = size_Main;
     }
     //public void 
+
+    void OnDestroy()//集団ボス戦用　敵死亡時処理
+    {
+        FindObjectOfType<WaveController>()?.NotifyEnemyDead(gameObject);
+    }
 }
