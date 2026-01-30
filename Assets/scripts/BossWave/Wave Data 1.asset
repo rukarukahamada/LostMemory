@@ -39,7 +39,3 @@ MonoBehaviour:
       spawnPoint: {fileID: 2401098828731213951, guid: 895d5ff6cd4fdc048bca0565b71c5dce, type: 3}
     - enemyPrefab: {fileID: 2998631368552947229, guid: 83b918e6ee32dee4b961e59af89058d7, type: 3}
       spawnPoint: {fileID: 6306402741356581845, guid: e3ea46e11d690b045ae3e70d95b8bedf, type: 3}
-  - waveName: wave 4
-    spawnInfos:
-    - enemyPrefab: {fileID: 4179830449862996645, guid: da4a4368f5857b6499f099f24476fb1b, type: 3}
-      spawnPoint: {fileID: 7352991955992820243, guid: e482e582bdff64c4284fb7e38a1a26ca, type: 3}
