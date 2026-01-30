@@ -68,7 +68,13 @@ public class PlayerControler : MonoBehaviour
     [Header("Door_Managerを入れる"), SerializeField]
     private Door_Manager door_Manager;
 
-
+    private void Awake()
+    {
+        animator = GetComponent<Animator>();
+        rb = GetComponent<Rigidbody>();
+        normalLayer = LayerMask.NameToLayer("Player");
+        invincibleLayer = LayerMask.NameToLayer("Invincible");
+    }
 
 
     private void Start()
@@ -77,7 +83,7 @@ public class PlayerControler : MonoBehaviour
 
         audioSource = GetComponent<AudioSource>();
 
-        animator = GetComponent<Animator>();
+        //animator = GetComponent<Animator>();
 
         spData = GetComponent<PlayerStatus>();
 
@@ -88,15 +94,14 @@ public class PlayerControler : MonoBehaviour
     {
         await UniTask.Yield(PlayerLoopTiming.Update);
         await UniTask.Yield(PlayerLoopTiming.Update);
-        rb = GetComponent<Rigidbody>();
-        normalLayer = LayerMask.NameToLayer("Player");
-        invincibleLayer = LayerMask.NameToLayer("Invincible");
+        
+        
     }
 
 
     private void Update()
     {
-        
+        if (rb == null || animator == null || hp <= 0) return;
         bool isMoving = rb.linearVelocity.magnitude > movementThreshold;//
 
         if (hp > 0)
