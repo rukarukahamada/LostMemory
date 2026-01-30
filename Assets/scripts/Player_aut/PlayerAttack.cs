@@ -12,6 +12,8 @@ public class PlayerAttack : MonoBehaviour
     [SerializeField, Header("ダッシュ攻撃の移動する時間(1/10される)")] public float dashtime;
     [SerializeField, Header("一回目の攻撃時の前進")] public float takkuru;
 
+    [SerializeField] Animator animator; // アニメーション
+
     [SerializeField] Rigidbody rb;
     [SerializeField] PlayerInput pinp;
     [SerializeField] PlayerControler playerControler;
@@ -190,16 +192,29 @@ public class PlayerAttack : MonoBehaviour
 
                 //通常状態
                 case 1:
+
                     playerData.condition = 0;
+
+
+                    animator.ResetTrigger("Attack_2");
+                    animator.SetTrigger("Attack_1");
+
+
                     effect[0].SetActive(true);
                     rb.AddForce(Vector3.right * transform.localScale.x * takkuru, ForceMode.Impulse);
                     StartCoroutine(FirstAttack());
                     playerData.Prosess(sp[0].DownSp);
                     break;
 
+
                 //二回目攻撃
                 case 2:
                     playerData.condition = 0;
+
+                    animator.ResetTrigger("Attack_2");
+                    animator.SetTrigger("Attack_1");
+
+                    
                     effect[1].SetActive(true);
                     StartCoroutine(SecondAttack());
                     playerData.Prosess(sp[1].DownSp);
