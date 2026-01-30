@@ -14,6 +14,8 @@ public class PlayerAttackSS : MonoBehaviour
     [SerializeField, Header("空中の受付拒否時間(1/10される)")] public float airtime;
     [SerializeField, Header("一回目の攻撃時の前進")] float takkuru;
 
+    [SerializeField] Animator animator; // アニメーション
+
     [SerializeField] Rigidbody rb;
     [SerializeField] PlayerInput pinp;
     [SerializeField] PlayerControler playerControler;
@@ -115,10 +117,14 @@ public class PlayerAttackSS : MonoBehaviour
                     break;
 
                 case 1://一回目 + 二回目 + 三回目 
+                    animator.ResetTrigger("Attack_2");
+                    animator.SetTrigger("Attack_1");
                     StartCoroutine(NormalAttack());
                     break;
 
                 case 2://finish 
+                    animator.ResetTrigger("Attack_2");
+                    animator.SetTrigger("Attack_1");
                     StartCoroutine(FinishAttack());
                     break;
 
