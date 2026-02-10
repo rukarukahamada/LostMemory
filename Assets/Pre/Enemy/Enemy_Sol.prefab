@@ -88,9 +88,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   isBoss: 0
-  MAXHP: 10
+  MAXHP: 700
   HPspeed: 0.05
-  HP: 1
+  HP: 700
   Main_Enemy_HP: {fileID: 0}
   enemy_HP: {fileID: 0}
   Main_enemy_HP: {fileID: 0}

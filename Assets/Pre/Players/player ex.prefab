@@ -70614,8 +70614,8 @@ MonoBehaviour:
   stopRollSpeed: 5
   walkRollSpeed: 7
   dashRollSpeed: 10
-  wallJumpX: 0.5
-  wallJumpY: 6
+  wallJumpX: 1
+  wallJumpY: 4
   wallJumpCooltime: 0.25
   extraInvincibleTime: 0.3
   isGround: 1
@@ -70719,6 +70719,7 @@ MonoBehaviour:
   dashmove: 20
   dashtime: 1
   takkuru: 3
+  animator: {fileID: -5257045785528065629}
   rb: {fileID: 7287643079307900655}
   pinp: {fileID: 1195971824065897147}
   playerControler: {fileID: 524153630199825453}
@@ -70750,6 +70751,7 @@ MonoBehaviour:
   dashtime: 1
   airtime: 5
   takkuru: 3
+  animator: {fileID: -5257045785528065629}
   rb: {fileID: 7287643079307900655}
   pinp: {fileID: 1195971824065897147}
   playerControler: {fileID: 524153630199825453}

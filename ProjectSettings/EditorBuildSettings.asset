@@ -11,5 +11,8 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/UI_Scenes/MineEX.unity
     guid: 6593a18753986864287fa4230c5a9e75
+  - enabled: 1
+    path: Assets/Scenes/UI_Scenes/Tutoral.unity
+    guid: 3554bf062d421f240abb7dc3d4a36881
   m_configObjects: {}
   m_UseUCBPForAssetBundles: 0
