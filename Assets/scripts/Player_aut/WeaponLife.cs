@@ -1,13 +1,13 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
 using System.Collections;
-using System.ComponentModel;
-using System;
-using Unity.VisualScripting;
 
+/// <summary>
+/// 武器の使用状態や破損状態を管理するクラス
+/// </summary>
 public class WeaponLife : MonoBehaviour
 {
-    [SerializeField] PlayerStatus playerstatus;
+    [SerializeField] PlayerStatus playerStatus;
     [SerializeField] PlayerAttack paGS;
     [SerializeField] PlayerAttackSS paSS;
     [SerializeField] WeaponLifeView wlv;
@@ -36,7 +36,7 @@ public class WeaponLife : MonoBehaviour
 
     private void Start()
     {
-        if (playerstatus == null) playerstatus = GetComponent<PlayerStatus>();
+        if (playerStatus == null) playerStatus = GetComponent<PlayerStatus>();
         if (paSS == null) paSS = GetComponent<PlayerAttackSS>();
         c = false;
         b[0] = false;
@@ -47,6 +47,10 @@ public class WeaponLife : MonoBehaviour
         restArea =GetComponent<restArea>();
     }
 
+    /// <summary>
+    /// 武器の耐久値をHUDに適応
+    /// </summary>
+    /// <param name="i">装備番号</param>
     public void GetWeapon(int i)
     {
         nowLife[i] = weaponLife[i];
@@ -56,7 +60,7 @@ public class WeaponLife : MonoBehaviour
         if (i == 0)
         {
             wlv.WeaponLife(nowLife[0], weaponLife[0], weaponImage[0], b[0]);
-            ///////////////
+
             SetScript(genre[0], 0);
         }
         else
@@ -65,13 +69,15 @@ public class WeaponLife : MonoBehaviour
 
     private void Update()
     {
-        if(restArea.RestCheack)
+        //休憩場所にいるなら、耐久値を即時回復する
+        if (restArea.RestCheack)
         {
             nowLife[0] = weaponLife[0];
             nowLife[1] = weaponLife[1];
             return;
         }
 
+        //武器を入れ替える
         SetScript(genre[weapon], (int)weapon);
         if (playerInput.actions["Interact"].WasPressedThisFrame() && !c)  
         {
@@ -92,6 +98,7 @@ public class WeaponLife : MonoBehaviour
             StartCoroutine(ChangText());
         }
 
+        //武器の装備状態によって処理を変える
         switch (weapon)
         {
             case 0:
@@ -106,12 +113,18 @@ public class WeaponLife : MonoBehaviour
         }
     }
 
+    /// <summary>
+    /// 使用している武器に対する処理
+    /// </summary>
+    /// <param name="set">装備番号</param>
     void Using(uint set)
     {
-        if (weaponLife[set] != nowLife[set]) //武器の現在耐久値と最大耐久値が異なるなら実行
+        //武器の現在耐久値と最大耐久値が異なるなら実行
+        if (weaponLife[set] != nowLife[set])
         {
             time[set] += Time.deltaTime;
-            if (time[set] > timer[0]) //設定時間ごとに   
+            //設定時間ごとに  
+            if (time[set] > timer[0])  
             {
                 nowLife[set] += heal[set]; //設定値分を回復
                 time[set] = 0;
@@ -119,15 +132,15 @@ public class WeaponLife : MonoBehaviour
                     nowLife[set] = weaponLife[set];
             }
         }
-
-        if (nowLife[set] <= 0 && !b[set])  //武器が壊れた
+        //武器が壊れた
+        if (nowLife[set] <= 0 && !b[set])  
         {
             nowLife[set] = 0;
             b[set] = true;
             WeaponOnOff(genre[set], false);
         }
-
-        if (b[set] && nowLife[set] >= raisePercent[set])  //武器が修復された
+        //武器が修復された
+        if (b[set] && nowLife[set] >= raisePercent[set])  
         {
             WeaponOnOff(genre[set], true);
             b[set] = false;
@@ -138,34 +151,49 @@ public class WeaponLife : MonoBehaviour
         wlv.WeaponLife(nowLife[set], weaponLife[set], weaponImage[set], b[set]);
     }
 
+    /// <summary>
+    /// 使用していない武器に対する処理
+    /// </summary>
+    /// <param name="set">装備番号</param>
     void Hikagemno(int set)
     {
-        if (weaponLife[set] != nowLife[set]) //武器の現在耐久値と最大耐久値が異なるなら実行
+        //武器の現在耐久値と最大耐久値が異なるなら実行
+        if (weaponLife[set] != nowLife[set]) 
         {
             time[set] += Time.deltaTime;
-            if (time[set] >= timer[1])  //設定時間ごとに   
+            //設定時間ごとに
+            if (time[set] >= timer[1])     
             {
-                nowLife[set] += heal[set]; //設定値分を回復
+                //設定値分を回復
+                nowLife[set] += heal[set]; 
                 time[set] = 0;
                 if (nowLife[set] >= weaponLife[set])
                     nowLife[set] = weaponLife[set];
                 wlvSub.WeaponLife(nowLife[set], weaponLife[set], weaponImage[set], b[set]);
             }
         }
-        if (b[set] && nowLife[set] >= raisePercent[set]) //武器が修復された
+        //武器が修復された
+        if (b[set] && nowLife[set] >= raisePercent[set]) 
         {
             b[set] = false;
             wlvSub.WeaponLife(nowLife[set], weaponLife[set], weaponImage[set], b[set]);
         }
     }
 
-    public void UseWeapon(int damage) //攻撃が当たるタイミングで実行
+    /// <summary>
+    /// 武器の耐久値を減らす
+    /// </summary>
+    /// <param name="damage">減らす耐久値</param>
+    public void UseWeapon(int damage)
     {
         nowLife[weapon] -= damage;
         time[weapon] = 0;
         wlv.WeaponLife(nowLife[weapon], weaponLife[weapon], weaponImage[weapon], b[weapon]);
     }
 
+    /// <summary>
+    /// 入れ替えたときに文字を数秒間表示する 切り替えのクールタイムも補っている
+    /// </summary>
     IEnumerator ChangText()
     {
         yield return new WaitForSeconds(0.5f);
@@ -173,21 +201,26 @@ public class WeaponLife : MonoBehaviour
         yield return new WaitForSeconds(0.5f);
         c = false;
     }
-   
+
+    /// <summary>
+    /// 使用している武器に応じて、スクリプトに情報を渡す
+    /// </summary>
+    /// <param name="genre">武器種</param>
+    /// <param name="ms">装備番号</param>
     public void SetScript(int genre, int ms)
     {
-        paGS.enabled = (genre == (int)W_StatusData.WeaponGenre.大剣);
-        paSS.enabled = (genre == (int)W_StatusData.WeaponGenre.直剣);
+        paGS.enabled = genre == (int)WeaponGenre.GreatSword;
+        paSS.enabled = genre == (int)WeaponGenre.StraightSword;
 
         switch (genre) //武器種ごとに実行するコードを変える
         {
             case 0:
-                paGS.atc_damage = playerstatus.damage + damage[ms];
+                paGS.atc_damage = playerStatus.damage + damage[ms];
                 paGS.SetColor(color[ms]);
                 break;
 
             case 1:
-                paSS.atc_damage = playerstatus.damage + damage[ms];
+                paSS.atc_damage = playerStatus.damage + damage[ms];
                 paSS.SetColor(color[ms]);
                 break;
         }
@@ -195,12 +228,17 @@ public class WeaponLife : MonoBehaviour
             Debug.LogError("このテキストが出るのはおかしいよ");
     }
 
-    void WeaponOnOff(int genre,bool onoff)
+    /// <summary>
+    /// 装備している武器の破損状態で、スクリプトを有効無効を切り替える
+    /// </summary>
+    /// <param name="genre">武器種</param>
+    /// <param name="onOff">使用状況</param>
+    void WeaponOnOff(int genre,bool onOff)
     {
         switch (genre)
         {
-            case 0: paGS.enabled = onoff; break;
-            case 1: paSS.enabled = onoff; break;
+            case 0: paGS.enabled = onOff; break;
+            case 1: paSS.enabled = onOff; break;
         }
     }
 }

@@ -1,8 +1,10 @@
 using System.Collections;
-using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
+/// <summary>
+/// 武器種「直剣」の時の挙動のクラス
+/// </summary>
 public class PlayerAttackSS : MonoBehaviour
 {
     [SerializeField, Header("+武器火力")] public int atc_damage;
@@ -18,7 +20,7 @@ public class PlayerAttackSS : MonoBehaviour
 
     [SerializeField] Rigidbody rb;
     [SerializeField] PlayerInput pinp;
-    [SerializeField] PlayerControler playerControler;
+    [SerializeField] PlayerController playerControler;
     [SerializeField] GameObject[] effect;
     ParticleSystem[] par = new ParticleSystem[8];
 
@@ -52,13 +54,17 @@ public class PlayerAttackSS : MonoBehaviour
     {
         if (rb == null) rb = GetComponent<Rigidbody>();
         if (pinp == null) pinp = GetComponent<PlayerInput>();
-        if (playerControler == null) playerControler = GetComponent<PlayerControler>();
+        if (playerControler == null) playerControler = GetComponent<PlayerController>();
         invincibleLayer = LayerMask.NameToLayer("Invincible");
         playerData = GetComponent<PlayerStatus>();
         playerData.condition = 1;
         attackCount = 0;
     }
 
+    /// <summary>
+    /// 使用している武器に応じて、エフェクトの色を変える
+    /// </summary>
+    /// <param name="color">変更後の色</param>
     public void SetColor(Color color)
     {
         int no = 0;
@@ -108,7 +114,7 @@ public class PlayerAttackSS : MonoBehaviour
             else playerData.condition = 5;
         }
 
-        if (isAttack && playerData.sp > 0 && !isAir && !eva) 
+        if (isAttack && playerData.sp > 0 && !isAir && !eva)
         {
             playerControler.enabled = false;
             switch (playerData.condition)
@@ -160,12 +166,12 @@ public class PlayerAttackSS : MonoBehaviour
         if (attackCount == 2)
         {
             effect[1].SetActive(true);
-            playerData.Prosess(sp[1].DownSp);
+            playerData.Process(sp[1].DownSp);
         }
         else
         {
             effect[0].SetActive(true);
-            playerData.Prosess(sp[0].DownSp);
+            playerData.Process(sp[0].DownSp);
         }
         yield return new WaitForSeconds(act_freeze);
         changCon = false;
@@ -179,7 +185,7 @@ public class PlayerAttackSS : MonoBehaviour
     /// </summary>
     IEnumerator FinishAttack()
     {
-        playerData.Prosess(sp[2].DownSp);
+        playerData.Process(sp[2].DownSp);
         playerData.condition = 0;
         changCon = true;
         countReset = 0;
@@ -204,12 +210,11 @@ public class PlayerAttackSS : MonoBehaviour
     }
 
     /// <summary>
-    /// ダッシュ攻撃
+    /// ダッシュ攻撃  一定時間その場にとどまる
     /// </summary>
-    /// <returns></returns>
     IEnumerator DashAttack()
     {
-        playerData.Prosess(sp[4].DownSp);
+        playerData.Process(sp[4].DownSp);
         playerData.condition = 0;
         countReset = 0;
         attackCount++;
@@ -235,7 +240,7 @@ public class PlayerAttackSS : MonoBehaviour
     /// </summary>
     IEnumerator AirAttack()
     {
-        playerData.Prosess(sp[5].DownSp);
+        playerData.Process(sp[5].DownSp);
         playerData.condition = 0;
         countReset = 0;
         attackCount++;
@@ -248,6 +253,7 @@ public class PlayerAttackSS : MonoBehaviour
     void Air()
     {
         wait += Time.deltaTime;
+        //空中攻撃が終了
         if (wait >= airtime * 0.1f) 
         {
             playerControler.enabled = true;
@@ -256,6 +262,7 @@ public class PlayerAttackSS : MonoBehaviour
             wait = 0;
             isAir = false;
         }
+        //着地して終了
         if (playerControler.isGround)
         {
             air = false;
@@ -271,7 +278,7 @@ public class PlayerAttackSS : MonoBehaviour
     /// </summary>
     IEnumerator Evasion()
     {
-        playerData.Prosess(sp[6].DownSp);
+        playerData.Process(sp[6].DownSp);
         playerData.condition = 0;
         rot_time = 0;
         rot = false;
@@ -283,6 +290,9 @@ public class PlayerAttackSS : MonoBehaviour
         playerControler.enabled = false;
         yield return null;
     }
+    /// <summary>
+    /// 回避切りのクールタイム
+    /// </summary>
     void EvaAttack()
     {
         wait += Time.deltaTime;

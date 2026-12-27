@@ -31,27 +31,6 @@ public class restAreacheck : MonoBehaviour
         initialized = true;
     }
 
-
-    //void Update()
-    //{
-    //    float distance = Vector3.Distance(transform.position, target.position);
-    //    if (distance <= range)
-    //    {
-    //        check.enabled = true;
-    //        if(firstrest==true)
-    //        {
-    //            //Debug.Log(fastTravel.limitCt);
-    //            fastTravel.limitCt++;
-    //            fastTravel.nameSarch(restName);
-    //            firstrest = false;
-    //        }
-    //    }
-    //    else if (distance > range)
-    //    {
-    //        check.enabled = false;
-    //    }
-    //}
-
     void Update()
     {
         if (!initialized || FastTravelManager.Instance == null) return;

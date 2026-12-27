@@ -3477,12 +3477,14 @@ MonoBehaviour:
   - {fileID: 4143783310821128475}
   - {fileID: 5902158635028167915}
   - {fileID: 2982950636838487074}
+  list: {fileID: 0}
   state: {fileID: 1473410940771981573}
   content: {fileID: 5392600070101890090}
   scrollRect: {fileID: 6323813855011873068}
   verticalLayoutGroup: {fileID: 6861968870310226365}
   viewRect: {fileID: 2245526345072333016}
   nodeRect: {fileID: 2852855045952201322}
+  restArea: {fileID: 0}
 --- !u!1 &4813805966701878923
 GameObject:
   m_ObjectHideFlags: 0
@@ -6919,6 +6921,14 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1602202800965743344}
     m_Modifications:
+    - target: {fileID: 655846388939251586, guid: 65c75bc8ad2addf4fb33ab65b21aec2b, type: 3}
+      propertyPath: m_Value
+      value: 750
+      objectReference: {fileID: 0}
+    - target: {fileID: 655846388939251586, guid: 65c75bc8ad2addf4fb33ab65b21aec2b, type: 3}
+      propertyPath: m_MaxValue
+      value: 750
+      objectReference: {fileID: 0}
     - target: {fileID: 2173247574928832444, guid: 65c75bc8ad2addf4fb33ab65b21aec2b, type: 3}
       propertyPath: m_Name
       value: Player_SP
@@ -7010,6 +7020,14 @@ PrefabInstance:
     - target: {fileID: 7574986537595705984, guid: 65c75bc8ad2addf4fb33ab65b21aec2b, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7951818221503308714, guid: 65c75bc8ad2addf4fb33ab65b21aec2b, type: 3}
+      propertyPath: m_Value
+      value: 750
+      objectReference: {fileID: 0}
+    - target: {fileID: 7951818221503308714, guid: 65c75bc8ad2addf4fb33ab65b21aec2b, type: 3}
+      propertyPath: m_MaxValue
+      value: 750
       objectReference: {fileID: 0}
     - target: {fileID: 9169470652212328068, guid: 65c75bc8ad2addf4fb33ab65b21aec2b, type: 3}
       propertyPath: m_AnchorMax.x

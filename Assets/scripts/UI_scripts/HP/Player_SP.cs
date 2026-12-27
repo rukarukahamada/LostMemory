@@ -13,8 +13,6 @@ public class Player_SP : MonoBehaviour
     void Start()
     {
         GameObject player = GameObject.Find("player ex");
-        if (player == null)
-            Debug.Log("プレイヤー名が変わった 用修正");
         psd = player.GetComponent<PlayerStatus>();
     }
 

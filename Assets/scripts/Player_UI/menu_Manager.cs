@@ -1,9 +1,5 @@
-using System.Threading.Tasks;
-using Cysharp.Threading.Tasks;
 using UnityEngine;
 using UnityEngine.InputSystem;
-using UnityEngine.UI;
-using UnityEngine.Windows;
 using UnityEngine.SceneManagement;
 using System.Collections;
 
@@ -78,7 +74,6 @@ public class menu_Manager : MonoBehaviour
         InputActionMap UIMap = playerInput.actions.FindActionMap("UI");
         menuScreen.SetActive(false);
 
-
         audioSource = GetComponent<AudioSource>();
 
         menuAction = UIMap.FindAction("Menu");
@@ -92,9 +87,6 @@ public class menu_Manager : MonoBehaviour
         optionMenu.SetActive(false);
 
         menuCount = 0;
-        /*
-        playerInput.SwitchCurrentActionMap("RestArea");
-        Debug.Log("アクションマップを 'RestArea' に切り替えました。");*/
     }
 
     // Update is called once per frame
@@ -109,31 +101,10 @@ public class menu_Manager : MonoBehaviour
         }
         canvas.sortingOrder = 10;
 
-        /*if (audioSource == null) { Debug.Log("オーディションなし"); }
-
-        if (select == null) { Debug.Log("SEなし"); }*/
-
-
-
-
-
         StartCoroutine(Wait());
-        //if (restArea.RestCheack == false)
-        //{
 
-        //}
         if (menuAction.WasPressedThisFrame()&&isMenuActive==true) 
         {
-            /*isMenuActive = !isMenuActive;
-            menuScreen.SetActive(isMenuActive);
-            gearMenu.SetActive(false);
-            inventoryMenu.SetActive(false);
-            returnMenu.SetActive(false);
-            optionMenu.SetActive(false);*/
-
-            //Playerのアクションマップを無効　
-            //playerInput.actions.FindActionMap("Player").Disable(); //*失敗。ネームをUIに変えると無効化できる。
-
             cancelSE();
 
             gearMenu.SetActive(false);
@@ -144,16 +115,12 @@ public class menu_Manager : MonoBehaviour
             isMenuActive = false;
             if (!restArea_.RestCheack) 
             {
-            playerInput.SwitchCurrentActionMap("Player");
-            Debug.Log("アクションマップを 'Player' に切り替えました。");
+                playerInput.SwitchCurrentActionMap("Player");
             }
             else
             {
                 playerInput.SwitchCurrentActionMap("RestArea");
-                Debug.Log("アクションマップを 'RestArea' に切り替えました。");
             }
-
-                Debug.Log("MENU:false");
             menuCount = 0;
         }
 
@@ -186,12 +153,10 @@ public class menu_Manager : MonoBehaviour
                 if (!restArea_.RestCheack)
                 {
                     playerInput.SwitchCurrentActionMap("Player");
-                    Debug.Log("アクションマップを 'Player' に切り替えました。");
                 }
                 else
                 {
                     playerInput.SwitchCurrentActionMap("RestArea");
-                    Debug.Log("アクションマップを 'RestArea' に切り替えました。");
                 }
 
             }
@@ -268,13 +233,7 @@ public class menu_Manager : MonoBehaviour
                     inventoryMenu.SetActive(false);
                     optionMenu.SetActive(false);
                     isSelectActive = true;
-                }/*
-                if (backAction.WasPressedThisFrame())
-                {
-                    cancelSE();
-                    returnMenu .SetActive(false);
-                    isSelectActive = false;
-                }*/
+                }
                 break;
             case 3:
                 menuSelect.transform.localPosition = option.transform.localPosition;
@@ -288,13 +247,7 @@ public class menu_Manager : MonoBehaviour
                     isSelectActive = true;
 
                 
-                }/*
-                if (backAction.WasPressedThisFrame())
-                {
-                    cancelSE();
-                    optionMenu.SetActive(false);
-                    isSelectActive = false;
-                }*/
+                }
                 break;
             default:
 
@@ -305,11 +258,8 @@ public class menu_Manager : MonoBehaviour
     private IEnumerator Wait()
     {
 
-        
-
         menuScreen.SetActive(true);
         
-
         yield return new WaitForSeconds(1f);
 
         isMenuActive = true;
@@ -338,8 +288,6 @@ public class menu_Manager : MonoBehaviour
 
     public void titleBack(string title)
     {
-        //SEManager seManager = SEManager.Instance;
-        //seManager.SettingSelectSE();
         SceneManager.LoadScene(title);
     }
 }

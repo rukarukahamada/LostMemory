@@ -4,8 +4,8 @@ using UnityEngine.UI;
 public class AddWeapon : MonoBehaviour
 {
     [Header("‰ğ•ú‚µ‚½‚¢•Ší‚Ì"),SerializeField] int no;
-    W_StatusDataStore data;
-    W_StatusData weaponData;
+    WeaponDataStore data;
+    WeaponData weaponData;
     Transform setWeaponList;
     Transform setItemList;
     GameObject weaponOption;
@@ -17,7 +17,7 @@ public class AddWeapon : MonoBehaviour
 
     private void Start()
     {
-        data = GameObject.Find("player ex").GetComponent<W_StatusDataStore>();
+        data = GameObject.Find("player ex").GetComponent<WeaponDataStore>();
 
         GameObject parent = GameObject.Find("Canvas");
         setWeaponList = parent.transform.Find("menuCanvas/menuScreen/menu_Gear/WeaponList/Scroll View/Viewport/Content-Weapon");
@@ -25,7 +25,7 @@ public class AddWeapon : MonoBehaviour
         if (setItemList == null) Debug.Log(" Canvas ‚ª“ñ‚ÂˆÈã‘¶İ‚µ‚Ä‚¢‚é‰Â”\«‚ª‚ ‚è‚Ü‚·");
 
         weaponData = data.FindWithID(no);
-        if (weaponData == null) Debug.Log("‚»‚ñ‚È•Ší‚Í‘¶İ‚µ‚È‚¢‚í");
+
         weaponOption = weaponData.GearList;
         name = weaponData.Name;
         inventoryOption = weaponData.MenuList;
@@ -38,12 +38,6 @@ public class AddWeapon : MonoBehaviour
 
     private void OnTriggerEnter(Collider other)
     {
-        Debug.Log($"weaponOption: {weaponOption}");
-        Debug.Log($"setWeaponList: {setWeaponList}");
-        Debug.Log($"inventoryOption: {inventoryOption}");
-        Debug.Log($"setItemList: {setItemList}");
-        Debug.Log($"Image: {Image}");
-        Debug.Log($"weaponName: {weaponName}");
         if (other.gameObject.CompareTag("Player"))
         {
             Instantiate(weaponOption, Vector3.zero, Quaternion.identity, setWeaponList);

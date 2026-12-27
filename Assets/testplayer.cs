@@ -74,7 +74,6 @@ public class testplayer : MonoBehaviour
                 menuCount = 0; // メニュー選択をリセット
                 isSelectActive = false; // サブメニューのアクティブ状態をリセット
             }
-            Debug.Log("MENU Active: " + isMenuActive);
         }
 
         // メインメニューがアクティブでない場合、それ以降のメニュー入力を処理しない
@@ -88,7 +87,7 @@ public class testplayer : MonoBehaviour
             playerInput.actions.FindActionMap("Player").Enable(); // プレイヤーマップを再度有効化
             playerInput.actions.FindActionMap("UI").Disable(); // UIマップを無効化
             menuCount = 0; // メニュー選択をリセット
-            Debug.Log("Backボタンでメニューを閉じました。");
+
             return; // 処理を終了
         }
 

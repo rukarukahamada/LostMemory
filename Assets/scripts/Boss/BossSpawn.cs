@@ -11,7 +11,6 @@ public class BossSpawn : MonoBehaviour
 
     private bool spawned = false;
 
-
     private void Awake()
     {
         StartPos = bossObject.transform.position;
@@ -44,13 +43,10 @@ public class BossSpawn : MonoBehaviour
         if (ai != null)
         {
             ai.enabled = true;
-            Debug.Log("ボスAI 有効化！");
         }
 
         // BossHP UI を表示
         bossHP_UI.SetActive(true);
-
-        Debug.Log("ボス出現 & HPバー連動準備完了");
 
         hpManager.OnBossDead += () =>
         {
@@ -81,8 +77,6 @@ public class BossSpawn : MonoBehaviour
 
         if (invisibleWall != null)
             invisibleWall.SetActive(false);
-
-        Debug.Log("ボススポーン & HP 状態を完全リセット");
     }
 }
 

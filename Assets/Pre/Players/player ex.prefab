@@ -70605,10 +70605,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   hp: -4600
-  maxhp: 500
-  Pspeed: 3.5
-  Dspeed: 1.5
-  Pjump: 8
+  maxHp: 500
+  speed: 3.5
+  dashSpeed: 1.5
+  jumpPower: 8
   airSpeed: 0.7
   _rolling: 2
   stopRollSpeed: 5
@@ -70623,15 +70623,15 @@ MonoBehaviour:
   isOneWayWall: 0
   canWallJump: 1
   rb: {fileID: 7287643079307900655}
-  playerinput: {fileID: 1195971824065897147}
-  playersp: {fileID: 0}
+  playerInput: {fileID: 1195971824065897147}
+  playerSp: {fileID: 0}
   restArea: {fileID: 3984324097427557295}
   movementThreshold: 0.01
   select: {fileID: 8300000, guid: 411c92d5f98f83d4b83f7b00a8c82d70, type: 3}
   animator: {fileID: -5257045785528065629}
   healEffect: {fileID: 446799847467115080}
-  healDuration: 2
-  maxHealCount: 3
+  healDuration: 0.5
+  maxHealCount: 5
   healCountText: {fileID: 0}
   healCoolTime: 1
   door_Manager: {fileID: 2761836496711817085}
@@ -70647,7 +70647,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 740789db690c3874f8bc30fd2de09d8d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  dataBase: {fileID: 11400000, guid: c29de4b471bae624e81090e60ff44134, type: 2}
+  dataBase: {fileID: 11400000, guid: 94493a4c66b4c6e40b716399d9d0d543, type: 2}
 --- !u!114 &8607551651120571376
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -70676,7 +70676,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8d414b3f07c35804d806d00fada96e19, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  playerstatus: {fileID: 8874631868851675820}
+  playerStatus: {fileID: 8874631868851675820}
   paGS: {fileID: 6229757188801344501}
   paSS: {fileID: 6500749142880457396}
   wlv: {fileID: 1526985442044786007}

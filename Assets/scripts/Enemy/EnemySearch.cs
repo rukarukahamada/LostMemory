@@ -1,21 +1,23 @@
 using UnityEngine;
-using UnityEngine.UIElements;
 
-public class EnemySerch : MonoBehaviour
+/// <summary>
+/// Player‚ª‹ß‚­‚É‚¢‚½‚ç’T‚·
+/// </summary>
+public class EnemySearch : MonoBehaviour
 {
-    Enemy emsc;
+    Enemy enemy;
 
     private void Start()
     {
         GameObject par = transform.parent.gameObject;
-        emsc = par.GetComponent<Enemy>();
+        enemy = par.GetComponent<Enemy>();
     }
     private void OnTriggerStay(Collider other)
     {
         if (other.gameObject.tag == "Player")
         {
-            emsc.targetObj = other.gameObject;
-            emsc.Serch();
+            enemy.targetObj = other.gameObject;
+            enemy.Search();
         }
     }
 }

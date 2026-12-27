@@ -1,1 +1,0 @@
-public class W_StatusDataStore : W_BaseDataStore<W_StatusDataBase,W_StatusData> { }

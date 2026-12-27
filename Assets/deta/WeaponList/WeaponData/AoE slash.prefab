@@ -4938,7 +4938,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   nockBuck: 25
-  mag: 2
+  mag: 8
 --- !u!199 &5932162705006733499
 ParticleSystemRenderer:
   serializedVersion: 6

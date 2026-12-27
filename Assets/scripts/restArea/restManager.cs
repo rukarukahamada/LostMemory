@@ -6,7 +6,7 @@ public class restManager : MonoBehaviour
     GameObject[] restList;
 
     restArea RestArea;
-    PlayerControler playerControler;
+    PlayerController playerControler;
 
     private void Start()
     {

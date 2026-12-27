@@ -14,20 +14,20 @@ public class Player_HP_Manager : MonoBehaviour
 
     [SerializeField]
     GameObject Player;
-    private PlayerControler PlayerControler;
+    private PlayerController PlayerControler;
 
-    PlayerControler plsc;
+    PlayerController plsc;
     //private 敵のスクリプト
 
     private void Awake()
     {
-        PlayerControler = GetComponent<PlayerControler>();
+        PlayerControler = GetComponent<PlayerController>();
 
 
         HP = MAXHP;
         MAXHPchange = MAXHP;
 
-        plsc = Player.GetComponent<PlayerControler>();
+        plsc = Player.GetComponent<PlayerController>();
         plsc.hp = MAXHP;
     }
 

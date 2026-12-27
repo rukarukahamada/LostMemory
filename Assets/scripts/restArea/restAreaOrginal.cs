@@ -10,7 +10,7 @@ public class restAreaOrginal : MonoBehaviour
 {
     //7/18時点のコードです
 
-    public PlayerControler PlayerControler;
+    public PlayerController PlayerControler;
     public Player_HP_Manager PlayerHPManager;
     public CameraManager CameraManager;
     public LastRestArea lastRestArea;
@@ -193,11 +193,9 @@ public class restAreaOrginal : MonoBehaviour
     }
     public void Onbutton()
     {
-        Debug.Log("oseteru");
         check.enabled = true;
         {
             //操作をプレイヤーに変更したい
-            Debug.Log("Q");
             CameraManager.target = nearestArea.transform;
             RestCheack = true;
             if (nearestArea != null)

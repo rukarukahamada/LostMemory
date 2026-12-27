@@ -8,7 +8,7 @@ public class Gameover_Manager : MonoBehaviour
     [Header("Gameover_sentence‚ð“ü‚ê‚é")]
     public Gameover_sentence gameover_Sentence;
     [Header("PlayerControler‚ð“ü‚ê‚é")]
-    public PlayerControler playercontroler;
+    public PlayerController playercontroler;
     [Header("restArea‚ð“ü‚ê‚é")]
     public restArea restArea;
     [Header("CameraManager‚ð“ü‚ê‚é")]

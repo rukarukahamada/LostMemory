@@ -265,8 +265,6 @@ public class Enemy_HP_Manager : MonoBehaviour
         {
             bossHPBar.SetHP(HP, MAXHP);
         }
-
-        Debug.Log("Enemy HP Reset");
     }
 
     IEnumerator MutekiTime()

@@ -1,40 +1,44 @@
 using UnityEngine;
 
+/// <summary>
+/// “G‚ÌUŒ‚”»’èŠÇ—ƒNƒ‰ƒX
+/// </summary>
 public class EnemyAttack : MonoBehaviour
 {
-    Enemy emsc;
-    PlayerControler plsc;
+    Enemy enemy;
+    PlayerController player;
     float timer = 0;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
         GameObject par = transform.parent.gameObject;
-        emsc = par.GetComponent<Enemy>();
+        enemy = par.GetComponent<Enemy>();
     }
 
     // Update is called once per frame
     void Update()
     {
         timer += Time.deltaTime;
-        if (timer > emsc.areaTimer) 
+        //ŠÔŒo‰ß‚ÅÁ‚·
+        if (timer > enemy.areaTimer) 
         {
             timer = 0;
             gameObject.SetActive(false);
-            emsc.attack = false;
+            enemy.attack = false;
         }
     }
 
     private void OnTriggerEnter(Collider collision)
     {
+        //UŒ‚‚ª“–‚½‚Á‚½‚çÁ‚·
         if (collision.gameObject.tag == "Player")
         {
-            emsc.attack = false;
-            plsc = collision.GetComponent<PlayerControler>();
-            plsc.hp -= emsc.damage;
-            plsc.CancelHeal();
+            enemy.attack = false;
+            player = collision.GetComponent<PlayerController>();
+            player.hp -= enemy.damage;
+            player.CancelHeal();
             timer = 0;
             gameObject.SetActive(false);
-            Debug.Log("hit");
         }
     }
 }

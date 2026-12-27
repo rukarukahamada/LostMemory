@@ -1,5 +1,8 @@
 ﻿using UnityEngine;
 
+/// <summary>
+/// 敵の挙動制御クラス
+/// </summary>
 public class Enemy : MonoBehaviour
 {
     [SerializeField,Header("視野")] float angle = 45f;
@@ -22,8 +25,8 @@ public class Enemy : MonoBehaviour
     [SerializeField] private Animator n_Animator;
 
     //索敵系
-    bool serch, hunt;
-    float loseSerchTime = 0;
+    bool search, hunt;
+    float loseSearchTime = 0;
 
     //攻撃系
     [HideInInspector] public bool attack = false;
@@ -45,20 +48,12 @@ public class Enemy : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        //スポーンポイントを出現させる処理
-        //GameObject spown = (GameObject)Resources.Load("SpownPosition");
-        //GameObject instance = Instantiate(spown, transform.position, Quaternion.identity);
-        //SpownPos sp = instance.GetComponent<SpownPos>();
-        //sp.spownTarget = gameObject;
-        //sp.enemyName = gameObject.name;
-
         //攻撃系
         ct = attackCT;
         attackArea = transform.Find("AttackArea").gameObject;
         attackArea.SetActive(false);
         mark = transform.Find("Attention").gameObject;
-        if (mark == null)
-            Debug.Log("aaaaa");
+
         mark.SetActive(false);
         atk_timer = atk_delay;
         
@@ -70,15 +65,14 @@ public class Enemy : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        Debug.Log(hunt);
         if (hp > 0) //HPの残量
         {
-            if (hunt && !serch) //プレイヤーを見失った時
+            if (hunt && !search) //プレイヤーを見失った時
             {
-                loseSerchTime += Time.deltaTime; //見失った時間を計測
-                if (loseSerchTime > lockOn) //一定時間経過
+                loseSearchTime += Time.deltaTime; //見失った時間を計測
+                if (loseSearchTime > lockOn) //一定時間経過
                 {
-                    loseSerchTime = 0; //追跡をやめる
+                    loseSearchTime = 0; //追跡をやめる
                     targetObj = null;
                     hunt = false;
                 }
@@ -183,12 +177,15 @@ public class Enemy : MonoBehaviour
         {
             hp = 0;
             n_Animator.SetBool("Death",true);
-            Debug.Log("death");
         }
     }
 
-    public void Serch() //プレイヤーの位置を出力
+    /// <summary>
+    /// プレイヤーの位置を出力
+    /// </summary>
+    public void Search() 
     {
+        //前方方向のみ
         if (!therdEye)
         {
             var selfPos = transform.position;
@@ -204,13 +201,14 @@ public class Enemy : MonoBehaviour
 
             if (innerProduct > cosHalf && targetDis < maxDi)
             {
-                loseSerchTime = 0;
-                serch = true;
+                loseSearchTime = 0;
+                search = true;
                 hunt = true;
             }
             else
-                serch = false;
+                search = false;
         }
+        //前方・後方
         else
         {
             var selfPos = transform.position;
@@ -228,19 +226,19 @@ public class Enemy : MonoBehaviour
 
             if (innerProduct > cosHalf && targetDis < maxDi)
             {
-                loseSerchTime = 0;
-                serch = true;
+                loseSearchTime = 0;
+                search = true;
                 hunt = true;
             }
             else if(MinnerProduct > cosHalf && targetDis < maxDi)
             {
-                loseSerchTime = 0;
-                serch = true;
+                loseSearchTime = 0;
+                search = true;
                 hunt = true;
             }
             else
             {
-                serch = false;
+                search = false;
             }
         }
     }

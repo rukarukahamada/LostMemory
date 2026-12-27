@@ -1,6 +1,9 @@
 using System.Collections;
 using UnityEngine;
 
+/// <summary>
+/// ‘•”õ•Ší‚ª’¼Œ•‚Ì‚Ég—p‚·‚éUŒ‚”»’è
+/// </summary>
 public class PlayerEffect_SS : MonoBehaviour
 {
     [SerializeField, Header("UŒ‚‚Ìí—Ş"), Tooltip("0:’Êí‚È‚Ç 1:‹ó’†UŒ‚ 2:‰ñ”ğUŒ‚ 3:ƒ^ƒbƒNƒ‹")] bool[] attackType = new bool[4];
@@ -11,7 +14,7 @@ public class PlayerEffect_SS : MonoBehaviour
     [SerializeField, Header("SP‚ğŒ¸‚ç‚·”’l")] float downSP;
     public float DownSp => downSP;
 
-    PlayerAttackSS playeratt;
+    PlayerAttackSS playerAttack;
     WeaponLife wl;
     int attack;
 
@@ -25,112 +28,133 @@ public class PlayerEffect_SS : MonoBehaviour
             Debug.LogError("‘I‚×‚é“¹‚Íˆê‚ÂA" + gameObject.name + " ‚ÌˆÓv‚ğ¦‚¹");
 
         GameObject player = transform.root.gameObject;
-        playeratt = player.GetComponent<PlayerAttackSS>();
+        playerAttack = player.GetComponent<PlayerAttackSS>();
         wl = player.GetComponent<WeaponLife>();
+
+        //ƒ^ƒbƒNƒ‹‚Í•Ší‚ğg—p‚µ‚Ä‚¢‚È‚¢‚Ì‚ÅA‘Ï‹v’l‚ğŒ¸‚ç‚³‚È‚¢
         if (attackType[3])
         {
             damage = 0;
-            downSP = 0f;
         }
     }
 
     private void OnTriggerEnter(Collider other)
     {
-        if (other.gameObject.CompareTag("Enemy"))
+        if (other.gameObject.CompareTag("Enemy"))   //“G‚ÉUŒ‚‚ª“–‚½‚Á‚½
         {
             Enemy_HP_Manager enemyHP = other.gameObject.GetComponent<Enemy_HP_Manager>();
-            attack = Mathf.FloorToInt(playeratt.atc_damage * magni);
+            attack = Mathf.FloorToInt(playerAttack.atc_damage * magni);
 
+            //ƒ^ƒbƒNƒ‹‚È‚ç
             if (attackType[3])
             {
                 HitEnemy(enemyHP);
                 return;
             }
 
-            var targetDistance = enemyHP.transform.position - playeratt.transform.position;
+            var targetDistance = enemyHP.transform.position - playerAttack.transform.position;
             if (targetDistance.magnitude > distance) return;
 
             var targetAngle = Mathf.Cos(angle * Mathf.Deg2Rad);
 
-            if (attackType[0])
+            if (attackType[0])  //’ÊíUŒ‚
                 NormalAttack(targetDistance, targetAngle, enemyHP);
-            if (attackType[1])
+            if (attackType[1])  //‹ó’†UŒ‚
                 StartCoroutine(AirAttack(targetDistance, targetAngle, enemyHP));
-            if (attackType[2])
+            if (attackType[2])  //‰ñ”ğUŒ‚
                 StartCoroutine(RotAttack(targetDistance, targetAngle, enemyHP));
-
         }
     }
 
-    //’ÊíUŒ‚ 1-2-3’i–Ú
+    /// <summary>
+    /// ’ÊíUŒ‚
+    /// </summary>
+    /// <param name="dis">“G‚Æ‚Ì•ûŒü</param>
+    /// <param name="angle">“G‚Æ‚ÌŠp“x</param>
+    /// <param name="enemy">‘ÎÛ</param>
     void NormalAttack(Vector3 dis, float angle, Enemy_HP_Manager enemy)
     {
-        var dot = Vector2.Dot(playeratt.transform.right, dis.normalized) * playeratt.transform.localScale.x;
+        var dot = Vector2.Dot(playerAttack.transform.right, dis.normalized) * playerAttack.transform.localScale.x;
 
         if (dot > angle)
             HitEnemy(enemy);
     }
 
-    //‹ó’†UŒ‚
+    /// <summary>
+    /// ‹ó’†UŒ‚    ‰ñ“]UŒ‚@‡”Ô‚É@‰E@‰º@¶@ã@‰E@‚É”»’è‚ğ‡”Ôo‚·
+    /// </summary>
+    /// <param name="dis">“G‚Æ‚Ì•ûŒü</param>
+    /// <param name="angle">“G‚Æ‚ÌŠp“x</param>
+    /// <param name="enemy">‘ÎÛ</param>
     IEnumerator AirAttack(Vector3 dis, float angle, Enemy_HP_Manager enemy)
     {
-        var dot = Vector2.Dot(playeratt.transform.right, dis.normalized) * playeratt.transform.localScale.x;
-        if (dot > angle) 
+        //‰E
+        var dot = Vector2.Dot(playerAttack.transform.right, dis.normalized) * playerAttack.transform.localScale.x;
+        if (dot > angle)
         {
             HitEnemy(enemy);
             yield break;
         }
         yield return new WaitForSeconds(0.1f);
-
-        dot = Vector2.Dot(playeratt.transform.up * -1, dis.normalized) * playeratt.transform.localScale.x;
-        if (dot > angle) 
+        //‰º
+        dot = Vector2.Dot(-playerAttack.transform.up, dis.normalized) * playerAttack.transform.localScale.x;
+        if (dot > angle)
         {
             HitEnemy(enemy);
             yield break;
         }
         yield return new WaitForSeconds(0.1f);
-
-        dot = Vector2.Dot(playeratt.transform.right * -1, dis.normalized) * playeratt.transform.localScale.x;
-        if (dot > angle) 
+        //¶
+        dot = Vector2.Dot(-playerAttack.transform.right, dis.normalized) * playerAttack.transform.localScale.x;
+        if (dot > angle)
         {
             HitEnemy(enemy);
             yield break;
         }
         yield return new WaitForSeconds(0.1f);
-
-        dot = Vector2.Dot(playeratt.transform.up, dis.normalized) * playeratt.transform.localScale.x;
-        if (dot > angle) 
+        //ã
+        dot = Vector2.Dot(playerAttack.transform.up, dis.normalized) * playerAttack.transform.localScale.x;
+        if (dot > angle)
         {
             HitEnemy(enemy);
             yield break;
         }
         yield return new WaitForSeconds(0.1f);
-
-        dot = Vector2.Dot(playeratt.transform.right, dis.normalized) * playeratt.transform.localScale.x;
-        if (dot > angle) 
+        //‰E
+        dot = Vector2.Dot(playerAttack.transform.right, dis.normalized) * playerAttack.transform.localScale.x;
+        if (dot > angle)
         {
             HitEnemy(enemy);
             yield break;
         }
     }
 
-    //‰ñ”ğUŒ‚
+    /// <summary>
+    /// ‰ñ”ğUŒ‚    ‘O•ûE‚µ‚Î‚ç‚­‚µ‚ÄŒã•û‚ÉaŒ‚‚ğo‚·
+    /// </summary>
+    /// <param name="dis">“G‚Æ‚Ì•ûŒü</param>
+    /// <param name="angle">“G‚Æ‚ÌŠp“x</param>
+    /// <param name="enemy">‘ÎÛ</param>
     IEnumerator RotAttack(Vector3 dis, float angle, Enemy_HP_Manager enemy)
     {
-        var dot = Vector2.Dot(playeratt.transform.right, dis.normalized) * playeratt.transform.localScale.x;
+        //‘O•û‚Ì”»’è
+        var dot = Vector2.Dot(playerAttack.transform.right, dis.normalized) * playerAttack.transform.localScale.x;
         if (dot > angle)
         {
             HitEnemy(enemy);
             yield break;
         }
         yield return new WaitForSeconds(0.1f);
-
-
-        dot = Vector2.Dot(playeratt.transform.right * -1, dis.normalized) * playeratt.transform.localScale.x;
+        //Œã•û‚Ì”»’è
+        dot = Vector2.Dot(playerAttack.transform.right * -1, dis.normalized) * playerAttack.transform.localScale.x;
         if (dot > angle)
             HitEnemy(enemy);
     }
 
+    /// <summary>
+    /// “G‚ÉUŒ‚‚ª“–‚½‚Á‚½
+    /// </summary>
+    /// <param name="enemy">‘ÎÛ‚Ì“G</param>
     void HitEnemy(Enemy_HP_Manager enemy)
     {
         enemy.HP -= attack;

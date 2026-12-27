@@ -23,7 +23,7 @@ public class Inventory : MonoBehaviour
     [SerializeField] RectTransform nodeRect;
     float scroll;
     [SerializeField] int mieteru = 10;
-    W_StatusDataStore dataStore;
+    WeaponDataStore dataStore;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -36,7 +36,7 @@ public class Inventory : MonoBehaviour
         up = UIMap.FindAction("Up");
         dw = UIMap.FindAction("Down");
 
-        dataStore = GameObject.Find("player ex").GetComponent<W_StatusDataStore>();
+        dataStore = GameObject.Find("player ex").GetComponent<WeaponDataStore>();
         if (dataStore == null) Debug.Log("player ex Ç™ïœçXÇ≥ÇÍÇƒÇ¢ÇÈ");
 
     }

@@ -11,9 +11,9 @@ public class ItemDetail : MonoBehaviour
     private void Start()
     {
         Text nameText = transform.GetChild(0).GetComponent<Text>();
-        Debug.Log(nameText);
-        W_StatusDataStore store = GameObject.Find("player ex").GetComponent<W_StatusDataStore>();
-        W_StatusData data = store.FindWithID(Id);
+
+        WeaponDataStore store = GameObject.Find("player ex").GetComponent<WeaponDataStore>();
+        WeaponData data = store.FindWithID(Id);
         nameText.text = data.Name;
     }
 }

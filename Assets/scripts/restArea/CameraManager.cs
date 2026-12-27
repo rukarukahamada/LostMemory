@@ -73,7 +73,7 @@ public class CameraManager : MonoBehaviour
     {
         yield return StartCoroutine(FadeOut());
         CameraMove(closeCameraPoint.transform.position);
-        Debug.Log("cameramotonimodootta");
+
         Camera.main.orthographicSize = maxSize;
     }
     private IEnumerator WaitOut()
@@ -86,23 +86,12 @@ public class CameraManager : MonoBehaviour
 
     private void CameraMove(Vector3 targetCameraPos)
     {
-
-        //yield return StartCoroutine(FadeOut());
-
         Vector3 newPosition = this.gameObject.transform.position;
         newPosition.x = targetCameraPos.x;
         newPosition.y = targetCameraPos.y;
         this.gameObject.transform.position = newPosition;
 
-        Debug.Log(closeCameraPoint.name + "Ç…ÉèÅ[ÉvÇµÇ‹ÇµÇΩÅB");
-        Debug.Log(transform.position);
-        Debug.Log(closeCameraPoint.transform.position+"close");
-        Debug.Log(newPosition+"new");
-        Debug.Log(targetCameraPos+"target");
-
         bossSpawn.ResetBoss();
-
-        //yield return StartCoroutine(FadeIn());
     }
     public IEnumerator FadeOut()
     {
@@ -117,9 +106,6 @@ public class CameraManager : MonoBehaviour
         }
         color.a = 1f;
         FadeImage.color = color;
-
-
-
     }
     public IEnumerator FadeIn()
     {

@@ -1,8 +1,11 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.UI;
-using static W_StatusData;
 
+/// <summary>
+/// MENUのGear管理クラス
+/// 武器データをもとに、装備の入れ替えや変更ができる
+/// </summary>
 public class Gear : MonoBehaviour
 {
     PlayerInput input;
@@ -29,8 +32,7 @@ public class Gear : MonoBehaviour
     bool openList;
     int listNumber;
 
-    W_GetStatusData statusData;
-    bool stop;
+    GetWeaponData statusData;
 
     [SerializeField] ScrollRect scrollRect;
     [SerializeField] VerticalLayoutGroup verticalLayoutGroup;
@@ -39,18 +41,16 @@ public class Gear : MonoBehaviour
 
     Image useImage;
 
-    W_StatusDataStore dataStore;
+    WeaponDataStore dataStore;
     [SerializeField] restArea restArea;
 
     private void Start()
     {
         var player = GameObject.Find("player ex").gameObject;
-        if (player == null)
-            Debug.LogError("Playerの名前が変更されています");
         input = player.GetComponent<PlayerInput>();
         if (restArea == null) restArea = player.GetComponent<restArea>();
         UIMap = input.actions.FindActionMap("UI");
-        statusData = input.GetComponent<W_GetStatusData>();
+        statusData = input.GetComponent<GetWeaponData>();
 
         up = UIMap.FindAction("Up");
         dw = UIMap.FindAction("Down");
@@ -60,83 +60,70 @@ public class Gear : MonoBehaviour
         qeuiImage[1] = subQeui.transform.GetChild(0).GetComponent<Image>();
         mainWeaponName = mainQeui.transform.GetChild(1).GetComponent<Text>();
         subWeaponName = subQeui.transform.GetChild(1).GetComponent<Text>();
-        dataStore = player.GetComponent<W_StatusDataStore>();
+        dataStore = player.GetComponent<WeaponDataStore>();
 
         state.SetActive(false);
         openList = false;
 
+        //表示データの初期化
+
         useMain = 0;
         useSub = 1;
-        W_StatusData data = dataStore.FindWithID(useMain + 1);
+        WeaponData data = dataStore.FindWithID(useMain + 1);
         mainWeaponName.text = data.Name;
-
-        qeuiStatus[0].text = "攻撃力:" + data.AddDamage.ToString();
-        qeuiStatus[1].text = "耐久値:" + data.MaxEndurance.ToString();
-        qeuiStatus[2].text = "回復量:" + data.Heal.ToString();
-        qeuiStatus[3].text = "活割合:" + data.Percent.ToString();
-
-        qeuiType[0].text = "武器種:" + System.Enum.GetName(typeof(WeaponGenre), data.Genre).ToString();
+        SetStatus(data);
+        WeaponTypeText(qeuiType[0], data.Genre);
 
         data = dataStore.FindWithID(useSub + 1);
         subWeaponName.text = data.Name;
+        WeaponTypeText(qeuiType[1], data.Genre);
 
-        qeuiType[1].text = "武器種:" + System.Enum.GetName(typeof(WeaponGenre), data.Genre).ToString();
         if (list == null) list = transform.Find("WeaponList").gameObject;
-        list.SetActive(false);
-    }
 
-    private void OnEnable()
-    {
-        stop = true;
-        int cont = content.transform.childCount;
-        weaponList = new GameObject[cont];
-        for (int i = 0; i < cont; i++)
-            weaponList[i] = content.transform.GetChild(i).gameObject;
         mainORsub = true;
+        list.SetActive(false);
+
+        int count = content.transform.childCount;
+        weaponList = new GameObject[count];
+        for (int i = 0; i < count; i++)
+            weaponList[i] = content.transform.GetChild(i).gameObject;
 
         listNumber = 0;
-
-        stop = false;
     }
 
     private void OnDisable()
     {
+        //所持している武器リストを非表示
         state.SetActive(false);
         openList = false;
     }
 
     private void Update()
     {
-        if (stop) return;
         list.SetActive(openList);
-        if (!openList) //左側
+        if (!openList) // 左側 (現在装備中の武器が並んでいる)を選択している
         {
-            if (up.WasPressedThisFrame()|| dw.WasPressedThisFrame())
+            // 上下入力を検知した
+            if (up.WasPressedThisFrame() || dw.WasPressedThisFrame())
             {
+                //表示している数値を変更する
                 mainORsub = !mainORsub;
                 if (mainORsub)
                 {
-                    W_StatusData data = dataStore.FindWithID((useMain + 1));
-
-                    qeuiStatus[0].text = "攻撃力:" + data.AddDamage.ToString();
-                    qeuiStatus[1].text = "耐久値:" + data.MaxEndurance.ToString();
-                    qeuiStatus[2].text = "回復量:" + data.Heal.ToString();
-                    qeuiStatus[3].text = "活割合:" + data.Percent.ToString();
+                    SetStatus(dataStore.FindWithID(useMain + 1));
                 }
                 else
                 {
-                    W_StatusData data = dataStore.FindWithID((useSub + 1));
-
-                    qeuiStatus[0].text = "攻撃力:" + data.AddDamage.ToString();
-                    qeuiStatus[1].text = "耐久値:" + data.MaxEndurance.ToString();
-                    qeuiStatus[2].text = "回復量:" + data.Heal.ToString();
-                    qeuiStatus[3].text = "活割合:" + data.Percent.ToString();
+                    SetStatus(dataStore.FindWithID(useSub + 1));
                 }
             }
+            // 決定入力を検知した
             if (ok.WasPressedThisFrame() && restArea.RestCheack)
             {
+                //所持している武器リストを表示　選択状態にする
                 state.SetActive(true);
                 openList = true;
+
                 ListColorChange(0.7f);
                 if (mainORsub)
                     useImage = weaponList[useSub].GetComponent<Image>();
@@ -148,14 +135,16 @@ public class Gear : MonoBehaviour
             }
             QeuiListColor();
         }
-        else           //右側
+        else           //右側 (装備できる武器が並んでいる)を選択している
         {
+            // 上入力を検知した
             if (up.WasPressedThisFrame())
             {
+                //今、選択している箇所の色をなくし　新しく選択する箇所に色を付ける
                 ListColorChange(0);
                 UseColor();
                 listNumber--;
-                if(listNumber < 0)
+                if (listNumber < 0)
                 {
                     listNumber = weaponList.Length - 1;
                     scrollRect.verticalNormalizedPosition = 0f;
@@ -164,12 +153,14 @@ public class Gear : MonoBehaviour
                 Scroll();
                 GetStatus();
             }
+            // 下入力を検知した
             if (dw.WasPressedThisFrame())
             {
+                //今、選択している箇所の色をなくし　新しく選択する箇所に色を付ける
                 ListColorChange(0);
                 UseColor();
                 listNumber++;
-                if (listNumber >=weaponList.Length)
+                if (listNumber >= weaponList.Length)
                 {
                     listNumber = 0;
                     scrollRect.verticalNormalizedPosition = 1f;
@@ -178,9 +169,11 @@ public class Gear : MonoBehaviour
                 Scroll();
                 GetStatus();
             }
-            
-            if (ok.WasPressedThisFrame()) 
+            // 決定入力を検知した
+            if (ok.WasPressedThisFrame())
             {
+                //今、選択している欄を判断し、交換する
+                //今、装備している武器を選択した場合、入れ替える
                 if (mainORsub) //main
                 {
                     Image image = weaponList[useSub].GetComponent<Image>();
@@ -190,14 +183,10 @@ public class Gear : MonoBehaviour
                     else
                         useMain = listNumber;
 
-                    W_StatusData setData = dataStore.FindWithID((useMain + 1));
+                    WeaponData setData = dataStore.FindWithID((useMain + 1));
                     mainWeaponName.text = setData.Name;
-
-                    qeuiStatus[0].text = "攻撃力:" + setData.AddDamage.ToString();
-                    qeuiStatus[1].text = "耐久値:" + setData.MaxEndurance.ToString();
-                    qeuiStatus[2].text = "回復量:" + setData.Heal.ToString();
-                    qeuiStatus[3].text = "活割合:" + setData.Percent.ToString();
-                    qeuiType[0].text = "武器種:" + System.Enum.GetName(typeof(WeaponGenre), setData.Genre).ToString();
+                    SetStatus(setData);
+                    WeaponTypeText(qeuiType[0], setData.Genre);
                 }
                 else           //sub
                 {
@@ -208,27 +197,24 @@ public class Gear : MonoBehaviour
                     else
                         useSub = listNumber;
 
-                    W_StatusData setData = dataStore.FindWithID((useSub + 1));
+                    WeaponData setData = dataStore.FindWithID((useSub + 1));
                     mainWeaponName.text = setData.Name;
 
-                    qeuiStatus[0].text = "攻撃力:" + setData.AddDamage.ToString();
-                    qeuiStatus[1].text = "耐久値:" + setData.MaxEndurance.ToString();
-                    qeuiStatus[2].text = "回復量:" + setData.Heal.ToString();
-                    qeuiStatus[3].text = "活割合:" + setData.Percent.ToString();
-                    qeuiType[1].text = "武器種:" + System.Enum.GetName(typeof(WeaponGenre), setData.Genre).ToString();
+                    SetStatus(setData);
+                    WeaponTypeText(qeuiType[1], setData.Genre);
                 }
 
-                var mainData = weaponList[useMain].GetComponent<WeapoData>();
-                var subData = weaponList[useSub].GetComponent<WeapoData>();
+                var mainData = weaponList[useMain].GetComponent<MenuWeaponData>();
+                var subData = weaponList[useSub].GetComponent<MenuWeaponData>();
                 statusData.main = mainData.ID;
                 statusData.sub = subData.ID;
                 statusData.SetData(0);
                 statusData.SetData(1);
 
-                qeuiType[0].text = "武器種:" + System.Enum.GetName(typeof(WeaponGenre), mainData.type).ToString();
-                qeuiType[1].text = "武器種:" + System.Enum.GetName(typeof(WeaponGenre), subData.type).ToString();
+                WeaponTypeText(qeuiType[0], mainData.type);
+                WeaponTypeText(qeuiType[1], subData.type);
 
-                W_StatusData data = dataStore.FindWithID(useMain + 1);
+                WeaponData data = dataStore.FindWithID(useMain + 1);
                 mainWeaponName.text = data.Name;
                 data = dataStore.FindWithID(useSub + 1);
                 subWeaponName.text = data.Name;
@@ -240,17 +226,44 @@ public class Gear : MonoBehaviour
     }
 
     /// <summary>
+    /// 現在装備している武器のステータスを表示する
+    /// </summary>
+    /// <param name="data">表示する武器</param>
+    void SetStatus(WeaponData data)
+    {
+        qeuiStatus[0].text = "攻撃力:" + data.AddDamage.ToString();
+        qeuiStatus[1].text = "耐久値:" + data.MaxEndurance.ToString();
+        qeuiStatus[2].text = "回復量:" + data.Heal.ToString();
+        qeuiStatus[3].text = "活割合:" + data.Percent.ToString();
+    }
+
+    /// <summary>
     /// 選択している武器の情報を入手
     /// </summary>
     void GetStatus()
     {
-        WeapoData data = weaponList[listNumber].GetComponent<WeapoData>();    
+        MenuWeaponData data = weaponList[listNumber].GetComponent<MenuWeaponData>();
 
         status[0].text = "→ 攻撃力:" + data.attack.ToString();
         status[1].text = "→ 耐久値:" + data.max.ToString();
         status[2].text = "→ 回復量:" + data.heal.ToString();
         status[3].text = "→ 活割合:" + data.healP.ToString();
-        status[4].text = "武器種:" + System.Enum.GetName(typeof(WeaponGenre), data.type).ToString();
+        WeaponTypeText(status[4], data.type);
+    }
+
+    /// <summary>
+    /// 武器種の表示
+    /// </summary>
+    /// <param name="t">表示箇所</param>
+    /// <param name="type">武器種番号</param>
+    void WeaponTypeText(Text t, int type)
+    {
+        t.text = "武器種:" + type switch
+        {
+            0 => "大剣",
+            1 => "直剣",
+            _ => "なにか"
+        };
     }
 
     /// <summary>
@@ -273,7 +286,7 @@ public class Gear : MonoBehaviour
     /// <summary>
     /// Listの装備欄
     /// </summary>
-    /// <param name="v"></param>
+    /// <param name="v">色の付け具合</param>
     void ListColorChange(float v)
     {
         Image selictImage = weaponList[listNumber].GetComponent<Image>();
@@ -308,7 +321,7 @@ public class Gear : MonoBehaviour
     }
 
     /// <summary>
-    /// Listのスクロール
+    /// Listの自動スクロール
     /// </summary>
     void Scroll()
     {
@@ -320,13 +333,13 @@ public class Gear : MonoBehaviour
         var centerPos = (nodeSize * weaponList.Length - viewportSize) * p + harlViewport;
         var topPos = centerPos - harlViewport;
         var bottomPos = centerPos + harlViewport;
-        var nodeConterPosition = nodeSize * listNumber + nodeSize / 2f;
-        if (topPos > nodeConterPosition)
+        var nodeCenterPosition = nodeSize * listNumber + nodeSize / 2f;
+        if (topPos > nodeCenterPosition)
         {
             var newP = (nodeSize * listNumber) / (nodeSize * weaponList.Length - viewportSize);
             scrollRect.verticalNormalizedPosition = 1f - newP;
         }
-        if (nodeConterPosition > bottomPos)
+        if (nodeCenterPosition > bottomPos)
         {
             var newP = (nodeSize * (listNumber + 1) + spacing - viewportSize) / (nodeSize * weaponList.Length - viewportSize);
             scrollRect.verticalNormalizedPosition = 1f - newP;
