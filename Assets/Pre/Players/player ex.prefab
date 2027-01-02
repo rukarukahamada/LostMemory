@@ -5155,114 +5155,6 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 0.4, y: 1.7, z: 1}
   m_Center: {x: 0.3, y: -0.12, z: 0}
---- !u!1 &600121927919260320
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1737521604826553454}
-  - component: {fileID: 3873475904067965957}
-  - component: {fileID: 1384753900825853938}
-  - component: {fileID: 3981059053462653763}
-  m_Layer: 3
-  m_Name: Cube
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 0
---- !u!4 &1737521604826553454
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 600121927919260320}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0.27, y: 0.2562, z: 0}
-  m_LocalScale: {x: 1, y: 0.4876179, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 1743625169121120013}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!33 &3873475904067965957
-MeshFilter:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 600121927919260320}
-  m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
---- !u!23 &1384753900825853938
-MeshRenderer:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 600121927919260320}
-  m_Enabled: 1
-  m_CastShadows: 1
-  m_ReceiveShadows: 1
-  m_DynamicOccludee: 1
-  m_StaticShadowCaster: 0
-  m_MotionVectors: 1
-  m_LightProbeUsage: 1
-  m_ReflectionProbeUsage: 1
-  m_RayTracingMode: 2
-  m_RayTraceProcedural: 0
-  m_RayTracingAccelStructBuildFlagsOverride: 0
-  m_RayTracingAccelStructBuildFlags: 1
-  m_SmallMeshCulling: 1
-  m_RenderingLayerMask: 1
-  m_RendererPriority: 0
-  m_Materials:
-  - {fileID: 2100000, guid: 31321ba15b8f8eb4c954353edc038b1d, type: 2}
-  m_StaticBatchInfo:
-    firstSubMesh: 0
-    subMeshCount: 0
-  m_StaticBatchRoot: {fileID: 0}
-  m_ProbeAnchor: {fileID: 0}
-  m_LightProbeVolumeOverride: {fileID: 0}
-  m_ScaleInLightmap: 1
-  m_ReceiveGI: 1
-  m_PreserveUVs: 0
-  m_IgnoreNormalsForChartDetection: 0
-  m_ImportantGI: 0
-  m_StitchLightmapSeams: 1
-  m_SelectedEditorRenderState: 3
-  m_MinimumChartSize: 4
-  m_AutoUVMaxDistance: 0.5
-  m_AutoUVMaxAngle: 89
-  m_LightmapParameters: {fileID: 0}
-  m_SortingLayerID: 0
-  m_SortingLayer: 0
-  m_SortingOrder: 0
-  m_AdditionalVertexStreams: {fileID: 0}
---- !u!65 &3981059053462653763
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 600121927919260320}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 0
-  serializedVersion: 3
-  m_Size: {x: 1, y: 1, z: 1}
-  m_Center: {x: 0, y: 0, z: 0}
 --- !u!1 &1010392202516253265
 GameObject:
   m_ObjectHideFlags: 0
@@ -70348,7 +70240,7 @@ GameObject:
   - component: {fileID: 1195971824065897147}
   - component: {fileID: 8874631868851675820}
   - component: {fileID: 524153630199825453}
-  - component: {fileID: 4653753776783720948}
+  - component: {fileID: 6215140861048386514}
   - component: {fileID: 8607551651120571376}
   - component: {fileID: 6702234755326441845}
   - component: {fileID: 6229757188801344501}
@@ -70380,7 +70272,6 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 2315066793818064086}
-  - {fileID: 1737521604826553454}
   - {fileID: 5153438351424163776}
   - {fileID: 4929903503700162070}
   - {fileID: 5630307864513693399}
@@ -70605,10 +70496,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   hp: -4600
-  maxhp: 500
-  Pspeed: 3.5
-  Dspeed: 1.5
-  Pjump: 8
+  maxHp: 350
+  speed: 3.5
+  dashSpeed: 1.5
+  jumpPower: 8
   airSpeed: 0.7
   _rolling: 2
   stopRollSpeed: 5
@@ -70623,19 +70514,19 @@ MonoBehaviour:
   isOneWayWall: 0
   canWallJump: 1
   rb: {fileID: 7287643079307900655}
-  playerinput: {fileID: 1195971824065897147}
-  playersp: {fileID: 0}
+  playerInput: {fileID: 1195971824065897147}
+  playerSp: {fileID: 0}
   restArea: {fileID: 3984324097427557295}
   movementThreshold: 0.01
   select: {fileID: 8300000, guid: 411c92d5f98f83d4b83f7b00a8c82d70, type: 3}
   animator: {fileID: -5257045785528065629}
   healEffect: {fileID: 446799847467115080}
-  healDuration: 2
-  maxHealCount: 3
+  healDuration: 0.5
+  maxHealCount: 5
   healCountText: {fileID: 0}
   healCoolTime: 1
   door_Manager: {fileID: 2761836496711817085}
---- !u!114 &4653753776783720948
+--- !u!114 &6215140861048386514
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -70644,10 +70535,10 @@ MonoBehaviour:
   m_GameObject: {fileID: 6838464490130012331}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 740789db690c3874f8bc30fd2de09d8d, type: 3}
+  m_Script: {fileID: 11500000, guid: 52734c68c59905243ae3fcee7c3eba7f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  dataBase: {fileID: 11400000, guid: c29de4b471bae624e81090e60ff44134, type: 2}
+  dataBase: {fileID: 11400000, guid: 94493a4c66b4c6e40b716399d9d0d543, type: 2}
 --- !u!114 &8607551651120571376
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -70662,7 +70553,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   main: 1
   sub: 2
-  data: {fileID: 4653753776783720948}
+  data: {fileID: 6215140861048386514}
   weaponLife: {fileID: 6702234755326441845}
 --- !u!114 &6702234755326441845
 MonoBehaviour:
@@ -70676,7 +70567,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8d414b3f07c35804d806d00fada96e19, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  playerstatus: {fileID: 8874631868851675820}
+  playerStatus: {fileID: 8874631868851675820}
   paGS: {fileID: 6229757188801344501}
   paSS: {fileID: 6500749142880457396}
   wlv: {fileID: 1526985442044786007}

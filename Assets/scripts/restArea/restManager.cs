@@ -6,16 +6,12 @@ public class restManager : MonoBehaviour
     GameObject[] restList;
 
     restArea RestArea;
-    PlayerControler playerControler;
+    PlayerController playerController;
 
-    private void Start()
-    {
-        
-    }
     private void Update()
     {
         var rPos =RestArea.nearestArea.transform.position;
-        var pPos=playerControler.transform.position;
+        var pPos=playerController.transform.position;
     }
 }
 

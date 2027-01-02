@@ -10,19 +10,12 @@ public class Player_HP_Manager1: MonoBehaviour
     public Main_Player_HP Main_Player_HP;
     public Player_HP player_HP;
     [SerializeField]
-    private GameObject Player;
-    private PlayerControler PlayerControler;
-    //private 敵のスクリプト
 
     private void Awake()
     {
-        PlayerControler = GetComponent<PlayerControler>();
-        
-        Player = GameObject.Find("Main_Player_HP");
         HP = MAXHP;
         MAXHPchange = MAXHP;
     }
-
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -39,11 +32,6 @@ public class Player_HP_Manager1: MonoBehaviour
     void Update()
     {
         Main_Player_HP.main_player_HP_slider.value = HP;
-
-
-
-
-
 
         if(player_HP.player_HP_slider.value>HP)
         {
@@ -62,18 +50,11 @@ public class Player_HP_Manager1: MonoBehaviour
         {
             HP = MAXHP;
         }
-
-        if (Input.GetKeyDown(KeyCode.F))
-        {
-            HPwidth();
-        }
     }
 
 
     IEnumerator WaitAndExecute()
     {
-
-
         yield return new WaitForSeconds(1f); // 1秒待つ
         
         // ここに1秒後に実行したい処理を書く
@@ -83,17 +64,4 @@ public class Player_HP_Manager1: MonoBehaviour
             player_HP.player_HP_slider.value -= 0.05f;
         }
     }
-    public void HPwidth() //HPバーを伸ばす
-    {
-        //灰色のゲージの方
-        Vector2 size = player_HP.Player_HP_transform.sizeDelta;
-        size.x = MAXHP;
-        player_HP.Player_HP_transform.sizeDelta = size;
-
-        //赤色のゲージの方
-        Vector2 size_Main = Main_Player_HP.Main_P_HP_transform.sizeDelta;
-        size_Main.x = MAXHP;
-        Main_Player_HP.Main_P_HP_transform.sizeDelta = size_Main;
-    }
-    //public void 
 }

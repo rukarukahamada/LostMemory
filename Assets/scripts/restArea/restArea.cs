@@ -15,7 +15,7 @@ public class restArea : MonoBehaviour
     public List<Transform> spawnpos = new List<Transform>();    
     public Enemy_HP_Manager Enemy_hp_Manager;
     public EnemyRespawn EnemyRespawn;
-    public PlayerControler PlayerControler;
+    public PlayerController PlayerControler;
     public Player_HP_Manager PlayerHPManager;
     public FastTravelMenu FastTravelMenu;
     public FastTravelWindow fastTravelWindow;
@@ -83,7 +83,6 @@ public class restArea : MonoBehaviour
         ft_select = input.actions["FastTravel_select"];
         re_menu = input.actions["restArea_Menu"];
         PlayerInput.SwitchCurrentActionMap("Player");
-        Debug.Log("アクションマップ'Player' に切り替わりました");
     }
     public IEnumerator FadeOut() //�t�F�[�h�A�E�g����
     {
@@ -169,7 +168,6 @@ public class restArea : MonoBehaviour
                     case 0:
                         if (decision.WasPressedThisFrame())
                         {
-                            Debug.Log("tOk");
                             FastTravelWindowImage.SetActive(true);
                             FastTravelImage.SetActive(false);
                             Invoke("MenuWindowChecktrue", 0.1f);
@@ -307,10 +305,10 @@ public class restArea : MonoBehaviour
                     WindowCheck = false;
                     RestCheack = false;
                     target.position = offset + lastRestArea.transform.position;
-                    //cameraManager.target = lastRestArea.transform;
+
                     cameraManager.RestAreaZoomOut();
                     WindowImage.SetActive(false);
-                    Debug.Log("�A�N�V�����}�b�v�� 'Player' �ɐ؂�ւ��܂����B");
+
                     PlayerInput.SwitchCurrentActionMap("Player");
                     select.Disable();
                     decision.Disable();
@@ -319,7 +317,6 @@ public class restArea : MonoBehaviour
                 }
                 else
                 {
-                    Debug.LogWarning("�Ō�ɐG�ꂽ�x�e��������܂���");
                     menuManager.returnMenu.SetActive(false);
                     PlayerInput.SwitchCurrentActionMap("Player");
                     WindowCheck = false;
@@ -331,10 +328,8 @@ public class restArea : MonoBehaviour
     }
     public void Warp()
     {
-
         if (fastTravelWindow == null || fastTravelWindow.availableIndices.Count == 0 || fastTravelWindow.ct < 0)
         {
-            Debug.LogWarning("ワープポイントが選択されていません、または利用可能なポイントがありません。");
             return;
         }
         int selectedWarpIndex = fastTravelWindow.availableIndices[fastTravelWindow.ct];
@@ -344,7 +339,7 @@ public class restArea : MonoBehaviour
         Menu_window = false;
         var offset = new Vector3(-3f, -0.2f, 0f);
         target.position = offset + selectedWarpPoint.transform.position;
-        //target.position = offset + fastTravelWindow.chack[fastTravelWindow.ct].transform.position;
+
         rest.Enable();
 
         StartCoroutine(cameraW());
@@ -354,7 +349,7 @@ public class restArea : MonoBehaviour
         cameraManager.target = selectedWarpPoint.transform;
         cameraManager.RestAreaZoomOut();
         WindowImage.SetActive(false);
-        Debug.Log("アクションマップを 'Player' に切り替えます");
+
         PlayerInput.SwitchCurrentActionMap("Player");
         select.Disable();
         decision.Disable();
@@ -393,7 +388,7 @@ public class restArea : MonoBehaviour
                 Destroy(obj);
             }
 
-            PlayerInput.SwitchCurrentActionMap("RestArea");Debug.Log("resutooseteru");
+            PlayerInput.SwitchCurrentActionMap("RestArea");
             cameraManager.target = nearestArea.transform;
             if (nearestArea != null)
             {

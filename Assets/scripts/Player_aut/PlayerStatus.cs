@@ -1,6 +1,9 @@
 using UnityEngine;
 using static Player_SP_Manager;
 
+/// <summary>
+/// Playerの状態を管理するクラス
+/// </summary>
 public class PlayerStatus : MonoBehaviour
 {
     private ExampleModel model;
@@ -19,7 +22,11 @@ public class PlayerStatus : MonoBehaviour
         sp = model.Num;
     }
 
-    public void Prosess(float useSP)
+    /// <summary>
+    /// スタミナを消費する
+    /// </summary>
+    /// <param name="useSP">消費するスタミナ数</param>
+    public void Process(float useSP)
     {
         model.Decrement(useSP);
     }

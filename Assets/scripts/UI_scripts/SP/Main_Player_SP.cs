@@ -8,16 +8,10 @@ public class Main_Player_SP : MonoBehaviour
 
     public Slider main_player_SP_slider;
 
-    
-
-    
-
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
         GameObject player = GameObject.Find("player ex");
-        if (player == null)
-            Debug.Log("プレイヤー名が変わった 用修正");
         psd = player.GetComponent<PlayerStatus>();
     }
 

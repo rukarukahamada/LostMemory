@@ -16,7 +16,7 @@ public class EnemySerch_Spear : MonoBehaviour
         if (other.gameObject.tag == "Player")
         {
             emsc.targetObj = other.gameObject;
-            emsc.Serch();
+            emsc.Search();
         }
     }
 }

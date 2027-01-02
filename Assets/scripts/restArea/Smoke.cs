@@ -8,10 +8,4 @@ public class Smoke : MonoBehaviour
         ParticleSystem par=GetComponent<ParticleSystem>();
         par.Play();
     }
-
-    // Update is called once per frame
-    void Update()
-    {
-        
-    }
 }

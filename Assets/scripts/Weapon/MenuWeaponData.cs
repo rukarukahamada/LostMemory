@@ -1,9 +1,10 @@
 using UnityEngine;
-using UnityEngine.InputSystem;
 using UnityEngine.UI;
-using UnityEngine.Windows;
 
-public class WeapoData : MonoBehaviour
+/// <summary>
+/// 武器データを保管するクラス　装備できる武器一覧に使用
+/// </summary>
+public class MenuWeaponData : MonoBehaviour
 {
     [Header("ID")] public int ID;
     Text nameText;
@@ -16,8 +17,8 @@ public class WeapoData : MonoBehaviour
     private void Start()
     {
         nameText = transform.GetChild(0).GetComponent<Text>();
-        W_StatusDataStore store = GameObject.Find("player ex").GetComponent<W_StatusDataStore>();
-        W_StatusData data = store.FindWithID(ID);
+        WeaponDataStore store = GameObject.Find("player ex").GetComponent<WeaponDataStore>();
+        WeaponData data = store.FindWithID(ID);
         nameText.text = data.Name;
         attack = data.AddDamage;
         max = data.MaxEndurance;

@@ -9,7 +9,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 6fed89571e31d4848af2fe30f42c7098, type: 3}
+  m_Script: {fileID: 11500000, guid: b38c004ecdad8e04cab36b3fb4217f77, type: 3}
   m_Name: 3
   m_EditorClassIdentifier: 
   id: 3
@@ -22,7 +22,7 @@ MonoBehaviour:
   percent: 50
   gearObj: {fileID: 0}
   inveObj: {fileID: 0}
-  lightSkilObj: {fileID: 4921856381526696466, guid: e2533ee9c62472c45a0901ce0f5a253b, type: 3}
-  heavySkilObj: {fileID: 4055076665410529580, guid: a0d9a52e55c39df4fa9351efe68e493e, type: 3}
-  color: {r: 0.20537615, g: 1, b: 0, a: 1}
-  image: {fileID: 0}
+  lightSkillObj: {fileID: 4921856381526696466, guid: e2533ee9c62472c45a0901ce0f5a253b, type: 3}
+  heavySkillObj: {fileID: 4055076665410529580, guid: a0d9a52e55c39df4fa9351efe68e493e, type: 3}
+  color: {r: 0, g: 1, b: 0, a: 1}
+  image: {fileID: 21300000, guid: 32fc13846f9df854c9c3b9c8dbccd01a, type: 3}

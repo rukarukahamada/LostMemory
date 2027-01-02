@@ -1,5 +1,4 @@
 using System.Collections;
-using System.Net;
 using UnityEngine;
 
 public class Enemy_Spear : MonoBehaviour
@@ -94,7 +93,6 @@ public class Enemy_Spear : MonoBehaviour
             }
             if (hunt) //プレイヤーを追跡
             {
-                Debug.Log("targetlookon");
                 var tarPos = targetObj.transform.position; //プレイヤーの位置を記憶、更新
                 tarPos.y = transform.position.y; //自身の高さを固定 
                 wanTime = 0;
@@ -114,17 +112,13 @@ public class Enemy_Spear : MonoBehaviour
 
                 else if (Vector3.Distance(tarPos, transform.position) < distance / 2 && ct > attackCT)  //プレイヤーが攻撃範囲に侵入て前回の攻撃からしばらく経過
                 {
-                    Debug.Log("attack");
-                    Debug.Log(attack);
                     mark.SetActive(true); //マーク「！」を出す
                     effect.SetActive(true);
                     attack = true;
-                    Debug.Log(attack);
                     StartCoroutine(effectSet());
                 }
                 else  // クールタイム中
-                {
-                    
+                {                    
                     // 1. ターゲット（プレイヤー）への方向ベクトルを計算（水平面のみ）
                     Vector3 directionToPlayer = (tarPos - transform.position);
                     directionToPlayer.y = 0; // 高低差を無視
@@ -151,23 +145,16 @@ public class Enemy_Spear : MonoBehaviour
                         targetSelfPos,
                         battleSpeed * Time.deltaTime
                     );
-
                 }
-                //else //プレイヤーの位置に移動
-                //{
-                //    transform.position = Vector3.MoveTowards(transform.position, tarPos, battleSpeed * Time.deltaTime);
-                //}
             }
             else //プレイヤーを追跡していない時
             {
                 var wanPos = setPos;
                 if (wandering) //徘徊モードがON
                 {
-                    Debug.Log("haikaion");
                     wanTime += Time.deltaTime;
                     if (wanTime > 2) //目的地に到着から動くまで
                     {
-                        Debug.Log("haikaisiteru");
                         switch (wanMode) //徘徊手順 1 2 1 0 1 ...
                         {
                             case 0: //初期地より左側
@@ -218,11 +205,9 @@ public class Enemy_Spear : MonoBehaviour
             }
             if (attack) //攻撃モード移行
             {
-                Debug.Log("attackok");
                 atk_timer -= Time.deltaTime;
                 if (atk_timer <= 0) //攻撃実行
                 {
-                    Debug.Log("attacksitayo");
                     //n_Animator.SetTrigger("Attack");
                     ct = 0;
                     mark.SetActive(false);
@@ -237,7 +222,6 @@ public class Enemy_Spear : MonoBehaviour
         {
             hp = 0;
             n_Animator.SetBool("Death", true);
-            Debug.Log("death");
         }
     }
     IEnumerator effectSet()
@@ -246,65 +230,62 @@ public class Enemy_Spear : MonoBehaviour
         effect.SetActive(false);
     }
 
-    public void Serch() //プレイヤーの位置を出力
+    public void Search() //プレイヤーの位置を出力
     {
+        if (!therdEye)
         {
-            if (!therdEye)
+            var selfPos = transform.position;
+            var target = targetObj.transform.position;
+            var selfDir = transform.forward;
+
+            var targetDir = target - selfPos;
+            var targetDis = targetDir.magnitude;
+
+            var cosHalf = Mathf.Cos(angle * Mathf.Deg2Rad);
+
+            var innerProduct = Vector2.Dot(selfDir, targetDir.normalized);
+
+            if (innerProduct > cosHalf && targetDis < maxDi)
             {
-                var selfPos = transform.position;
-                var target = targetObj.transform.position;
-                var selfDir = transform.forward;
+                loseSerchTime = 0;
+                serch = true;
+                hunt = true;
+            }
+            else
+                serch = false;
+        }
+        else
+            {
+            var selfPos = transform.position;
+            var target = targetObj.transform.position;
+            var selfDir = transform.forward;
+            var MselfDir = -transform.forward;
 
-                var targetDir = target - selfPos;
-                var targetDis = targetDir.magnitude;
+            var targetDir = target - selfPos;
+            var targetDis = targetDir.magnitude;
 
-                var cosHalf = Mathf.Cos(angle * Mathf.Deg2Rad);
+            var cosHalf = Mathf.Cos(angle * Mathf.Deg2Rad);
 
-                var innerProduct = Vector2.Dot(selfDir, targetDir.normalized);
+            var innerProduct = Vector2.Dot(selfDir, targetDir.normalized);
+            var MinnerProduct = Vector2.Dot(MselfDir, targetDir.normalized);
 
-                if (innerProduct > cosHalf && targetDis < maxDi)
-                {
-                    loseSerchTime = 0;
-                    serch = true;
-                    hunt = true;
-                }
-                else
-                    serch = false;
+            if (innerProduct > cosHalf && targetDis < maxDi)
+            {
+                loseSerchTime = 0;
+                serch = true;
+                hunt = true;
+            }
+            else if (MinnerProduct > cosHalf && targetDis < maxDi)
+            {
+                loseSerchTime = 0;
+                serch = true;
+                hunt = true;
             }
             else
             {
-                var selfPos = transform.position;
-                var target = targetObj.transform.position;
-                var selfDir = transform.forward;
-                var MselfDir = -transform.forward;
-
-                var targetDir = target - selfPos;
-                var targetDis = targetDir.magnitude;
-
-                var cosHalf = Mathf.Cos(angle * Mathf.Deg2Rad);
-
-                var innerProduct = Vector2.Dot(selfDir, targetDir.normalized);
-                var MinnerProduct = Vector2.Dot(MselfDir, targetDir.normalized);
-
-                if (innerProduct > cosHalf && targetDis < maxDi)
-                {
-                    loseSerchTime = 0;
-                    serch = true;
-                    hunt = true;
-                }
-                else if (MinnerProduct > cosHalf && targetDis < maxDi)
-                {
-                    loseSerchTime = 0;
-                    serch = true;
-                    hunt = true;
-                }
-                else
-                {
-                    serch = false;
-                }
+                serch = false;
             }
         }
-
     }
 }
 

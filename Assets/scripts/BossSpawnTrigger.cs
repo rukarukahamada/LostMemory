@@ -30,12 +30,9 @@ public class BossSpawnTrigger : MonoBehaviour
         if (ai != null)
         {
             ai.enabled = true;
-            Debug.Log("ボスAI 有効化！");
         }
 
         // BossHP UI を表示
         bossHP_UI.SetActive(true);
-
-        Debug.Log("ボス出現 & HPバー連動準備完了");
     }
 }

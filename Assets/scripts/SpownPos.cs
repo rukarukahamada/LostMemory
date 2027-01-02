@@ -5,7 +5,6 @@ public class SpownPos : MonoBehaviour
     public GameObject spownTarget;
     public string enemyName;
 
-
     public void Death()
     {
         if (spownTarget != null)

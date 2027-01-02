@@ -3,7 +3,7 @@ using UnityEngine;
 public class AttackArea_Spear : MonoBehaviour
 {
     Enemy_Spear emsc;
-    PlayerControler plsc;
+    PlayerController plsc;
     float timer = 0;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -29,11 +29,10 @@ public class AttackArea_Spear : MonoBehaviour
         if (collision.gameObject.tag == "Player")
         {
             emsc.attack = false;
-            plsc = collision.GetComponent<PlayerControler>();
+            plsc = collision.GetComponent<PlayerController>();
             plsc.hp -= emsc.damage;
             timer = 0;
             gameObject.SetActive(false);
-            Debug.Log("hit");
         }
     }
 }

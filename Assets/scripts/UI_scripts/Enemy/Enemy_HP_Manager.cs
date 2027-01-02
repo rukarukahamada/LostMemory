@@ -1,6 +1,5 @@
 using UnityEngine;
 using System.Collections;
-using UnityEngine.UI;
 using System;
 
 public class Enemy_HP_Manager : MonoBehaviour
@@ -48,7 +47,6 @@ public class Enemy_HP_Manager : MonoBehaviour
         MAXHPchange = MAXHP;
     }
 
-    // 
     public void EnemyHPSet()
     {
         HP = Mathf.Clamp(HP, 0, MAXHP);
@@ -89,12 +87,28 @@ public class Enemy_HP_Manager : MonoBehaviour
         // HPバーの削除
         if (Main_enemy_HP != null)
         {
-            Destroy(Main_enemy_HP); // 赤バー削除
+            Destroy(Main_enemy_HP);
         }
+
         if (Enemy_HP != null)
         {
-            Destroy(Enemy_HP); // 灰バー削除
+            Destroy(Enemy_HP);
         }
+
+        // ボスHPバーは再戦時に再利用するため、破棄せず非表示にする
+        if (BossHPbar != null)
+        {
+            BossHPbar.SetActive(false);
+        }
+        else if (bossHPBar != null)
+        {
+            bossHPBar.gameObject.SetActive(false);
+        }
+    }
+
+    private void OnDisable()
+    {
+        HPdestroy();
     }
 
     // 毎フレーム実行される更新処理
@@ -156,14 +170,7 @@ public class Enemy_HP_Manager : MonoBehaviour
             if (Enemy_HP != null)
                 Enemy_HP.transform.position = hpBarAnchor.position + new Vector3(0, 0, -1f);
         }
-        
-        //------------------------------------------------------------
 
-        // Fキーを押すとHPバーのサイズを最大HPに合わせて拡大（デバッグ用）
-        if (Input.GetKeyDown(KeyCode.F))
-        {
-            HPwidth();
-        }
         //----------------------------------------------------------
         // HPが0以下になったら敵本体とHPバーを破壊
         if (HP <= 0)
@@ -196,20 +203,6 @@ public class Enemy_HP_Manager : MonoBehaviour
         {
             enemy_HP.enemy_HP_slider.value -= 0.05f;
         }
-    }
-
-    // HPバーの横幅（サイズ）を最大HPに合わせて変更
-    public void HPwidth()
-    {
-        // 灰色バーの幅変更
-        Vector2 size = enemy_HP.Enemy_HP_transform.sizeDelta;
-        size.x = MAXHP;
-        enemy_HP.Enemy_HP_transform.sizeDelta = size;
-
-        // 赤色バーの幅変更
-        Vector2 size_Main = Main_Enemy_HP.Main_E_HP_transform.sizeDelta;
-        size_Main.x = MAXHP;
-        Main_Enemy_HP.Main_E_HP_transform.sizeDelta = size_Main;
     }
 
     // HPバーの数値を更新
@@ -265,8 +258,6 @@ public class Enemy_HP_Manager : MonoBehaviour
         {
             bossHPBar.SetHP(HP, MAXHP);
         }
-
-        Debug.Log("Enemy HP Reset");
     }
 
     IEnumerator MutekiTime()
@@ -280,4 +271,16 @@ public class Enemy_HP_Manager : MonoBehaviour
         FindObjectOfType<WaveController>()?.NotifyEnemyDead(gameObject);
     }
 
+    public void ApplyDamage(float damage)
+    {
+        HP = Mathf.Clamp(HP - damage, 0, MAXHP);
+        previousHP = HP;
+
+        UpdateHPBar();
+
+        if (bossHPBar != null)
+        {
+            bossHPBar.SetHP(HP, MAXHP);
+        }
+    }
 }

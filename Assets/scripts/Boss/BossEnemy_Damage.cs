@@ -26,8 +26,6 @@ public class BossEnemy_Damage : MonoBehaviour
         Enemy_HP_Manager targetHP = targetObj.GetComponent<Enemy_HP_Manager>();
         if (targetHP == null) return;
 
-        // š muteki ‚ğ–³‹‚µ‚ÄˆÀ‘S‚ÉŒ¸‚ç‚·
-        targetHP.HP -= damageAmount;
-        targetHP.HP = Mathf.Clamp(targetHP.HP, 0, targetHP.MAXHP);
+        targetHP.ApplyDamage(damageAmount);
     }
 }

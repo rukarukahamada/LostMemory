@@ -30,7 +30,6 @@ public class BossHP : MonoBehaviour
     {
         if (hpManager == null)
         {
-            Debug.LogError("BossHP Ç… Enemy_HP_Manager Ç™ê›íËÇ≥ÇÍÇƒÇ¢Ç‹ÇπÇÒ");
             return;
         }
 
@@ -114,7 +113,6 @@ public class BossHP : MonoBehaviour
     {
         fadeUI.PlayFade("Boss Defeated!");
         bossSpawn.invisibleWall.SetActive(false);
-        Debug.Log("É{ÉXåÇîj");
         this.enabled = false;
         Destroy(gameObject);
     }
