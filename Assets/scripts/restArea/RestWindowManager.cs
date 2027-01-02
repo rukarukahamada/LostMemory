@@ -1,6 +1,4 @@
-using NUnit.Framework.Internal;
 using UnityEngine;
-using UnityEngine.InputSystem;
 using UnityEngine.UI;
 
 public class RestWindowManager : MonoBehaviour
@@ -20,7 +18,6 @@ public class RestWindowManager : MonoBehaviour
     {
         WindowImage.SetActive(false);
         RestWindowInstance = this;
-        
     }
 
     // Update is called once per frame

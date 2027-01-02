@@ -1,7 +1,4 @@
-using System;
-using System.Collections.Generic;
 using TMPro;
-using Unity.VisualScripting;
 using UnityEngine;
 
 public class restAreacheck : MonoBehaviour
@@ -15,12 +12,6 @@ public class restAreacheck : MonoBehaviour
     [Header("チェックマーク")]
     public TextMeshProUGUI check;
 
-    //bool firstrest = true;
-
-    //[SerializeField]
-    //FastTravelWindow fastTravel;
-
-    
     private string restName;
 
     private bool initialized = false; // 初期化フラグ（念のため）
@@ -42,13 +33,11 @@ public class restAreacheck : MonoBehaviour
             // プレイヤーが範囲内にいる間、チェックマークを有効化
             check.enabled = true;
 
-            // ★ マネージャーにチェックを依頼
+            // マネージャーにチェックを依頼
             if (!FastTravelManager.Instance.IsDiscovered(restName))
             {
-                // ★ 初めて発見した場合のみ、マネージャー経由で発見処理を実行
+                // 初めて発見した場合のみ、マネージャー経由で発見処理を実行
                 FastTravelManager.Instance.DiscoverNewArea(restName);
-
-                // DiscoverNewArea 内で fastTravel.limitCt++ などが実行されます。
             }
         }
         else // 範囲外に出たとき

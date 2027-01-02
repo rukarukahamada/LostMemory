@@ -70348,7 +70348,7 @@ GameObject:
   - component: {fileID: 1195971824065897147}
   - component: {fileID: 8874631868851675820}
   - component: {fileID: 524153630199825453}
-  - component: {fileID: 4653753776783720948}
+  - component: {fileID: 6215140861048386514}
   - component: {fileID: 8607551651120571376}
   - component: {fileID: 6702234755326441845}
   - component: {fileID: 6229757188801344501}
@@ -70605,7 +70605,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   hp: -4600
-  maxHp: 500
+  maxHp: 350
   speed: 3.5
   dashSpeed: 1.5
   jumpPower: 8
@@ -70635,7 +70635,7 @@ MonoBehaviour:
   healCountText: {fileID: 0}
   healCoolTime: 1
   door_Manager: {fileID: 2761836496711817085}
---- !u!114 &4653753776783720948
+--- !u!114 &6215140861048386514
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -70644,7 +70644,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 6838464490130012331}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 740789db690c3874f8bc30fd2de09d8d, type: 3}
+  m_Script: {fileID: 11500000, guid: 52734c68c59905243ae3fcee7c3eba7f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
   dataBase: {fileID: 11400000, guid: 94493a4c66b4c6e40b716399d9d0d543, type: 2}
@@ -70662,7 +70662,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   main: 1
   sub: 2
-  data: {fileID: 4653753776783720948}
+  data: {fileID: 6215140861048386514}
   weaponLife: {fileID: 6702234755326441845}
 --- !u!114 &6702234755326441845
 MonoBehaviour:

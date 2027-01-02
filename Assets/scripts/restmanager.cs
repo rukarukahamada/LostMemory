@@ -21,15 +21,16 @@ public class FastTravelManager : MonoBehaviour
         if (Instance == null)
         {
             Instance = this;
-            // シーン切り替え時に破棄されないようにする（必要に応じて）
-            // DontDestroyOnLoad(gameObject); 
         }
         else
         {
             Destroy(gameObject);
         }
+    }
 
-        // TODO: ここでセーブデータから discoveredRestAreas をロードする処理
+    private void OnDestroy()
+    {
+        Instance = null;
     }
 
     // エリアが発見済みかどうかをチェックする関数
@@ -47,7 +48,6 @@ public class FastTravelManager : MonoBehaviour
             discoveredRestAreas.Add(restName);
 
             // limitCt のインクリメント処理はマネージャーに集約
-            //fastTravelWindow.limitCt++;
             fastTravelWindow.nameSarch(restName);
         }
     }

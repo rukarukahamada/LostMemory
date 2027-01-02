@@ -12,11 +12,9 @@ public class Billboard : MonoBehaviour  //HPÉoÅ[îΩì]ëŒçÙ
     // Update is called once per frame
     void LateUpdate()
     {
-       
         if (cam != null)
         {
             transform.forward = cam.transform.forward;
         }
-            
     }
 }

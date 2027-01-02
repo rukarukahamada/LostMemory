@@ -198,7 +198,9 @@ public class PlayerAttackSS : MonoBehaviour
         effect[2].SetActive(false);
     }
 
-    //攻撃回数のリセッター
+    /// <summary>
+    /// 攻撃回数のリセッター
+    /// </summary>
     void AttackCountReSetter()
     {
         countReset += Time.deltaTime;
@@ -250,6 +252,9 @@ public class PlayerAttackSS : MonoBehaviour
         isAir = true; 
         yield return null;
     }
+    /// <summary>
+    /// 空中攻撃時のクールタイム
+    /// </summary>
     void Air()
     {
         wait += Time.deltaTime;
