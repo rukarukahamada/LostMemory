@@ -5,16 +5,12 @@ public class Enemy_HP : MonoBehaviour
 {
     public Slider enemy_HP_slider;
     public RectTransform Enemy_HP_transform;
-    //public Transform anchor;
 
-    
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     private void Awake()
     {
         if (enemy_HP_slider == null)
             enemy_HP_slider = GetComponentInChildren<Slider>();
-
-        
     }
 
     private void LateUpdate()

@@ -1,14 +1,13 @@
 using System.Collections;
 using UnityEngine;
 using UnityEngine.UI;
-using static UnityEngine.GraphicsBuffer;
 
 public class Gameover_Manager : MonoBehaviour
 {
     [Header("Gameover_sentenceを入れる")]
     public Gameover_sentence gameover_Sentence;
     [Header("PlayerControlerを入れる")]
-    public PlayerController playercontroler;
+    public PlayerController playerController;
     [Header("restAreaを入れる")]
     public restArea restArea;
     [Header("CameraManagerを入れる")]
@@ -24,9 +23,6 @@ public class Gameover_Manager : MonoBehaviour
 
     public BossSpawn bossSpawn;
     
-
-
-
     public Vector3 offset;
 
     private bool gameover = false; //繰り返しを止める
@@ -45,7 +41,7 @@ public class Gameover_Manager : MonoBehaviour
 
     private void Update()
     {
-        if (playercontroler.hp <= 0&&gameover==false)
+        if (playerController.hp <= 0&&gameover==false)
         {
             StartCoroutine(FadeinImage());
             gameover_Sentence.StartCoroutine(gameover_Sentence.FadeinSentence());
@@ -71,25 +67,25 @@ public class Gameover_Manager : MonoBehaviour
         }
         color.a = Transparency;
         image.color = color;
-        Invoke("GameoverBack", 5f);
+        Invoke("GameoverBack", 1.5f);
     }
     private void GameoverBack()
     {
+        restArea.target.transform.position = offset + cameraManager.target.transform.position;
+        playerController.hp = player_HP_Manager.MAXHP;
+        playerController.ResetHealCount();
+        bossSpawn.ResetBoss();
+        player_HP_Manager.player_HP.player_HP_slider.value = player_HP_Manager.MAXHP;
+
+        // プレイヤーの移動先に合わせて、同じタイミングでカメラを切り替える
+        cameraManager.CameraWarp();
+
+        gameover_Sentence.GameoverSet();
+
         Color color = image.color;
         color.a = 0;
         image.color = color;
+
         gameover = false;
-        gameover_Sentence.GameoverSet();
-        restArea.target.transform.position = offset + cameraManager.target.transform.position;
-        playercontroler.hp = player_HP_Manager.MAXHP;
-        playercontroler.ResetHealCount();
-        bossSpawn.ResetBoss();
-        player_HP_Manager.player_HP.player_HP_slider.value = player_HP_Manager.MAXHP;
-        StartCoroutine(cameraW());
-    }
-    private IEnumerator cameraW()
-    {
-        yield return new WaitForSeconds(1f);
-        cameraManager.CameraWarp();
     }
 }

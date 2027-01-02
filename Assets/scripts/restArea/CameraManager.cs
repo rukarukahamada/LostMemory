@@ -64,7 +64,12 @@ public class CameraManager : MonoBehaviour
 
     public void CameraWarp()
     {
-        CameraMove(closeCameraPoint.transform.position);
+        closeCameraPoint = FindCameraPoint();
+
+        if (closeCameraPoint != null)
+        {
+            CameraMove(closeCameraPoint.transform.position);
+        }
     }
     
 
@@ -86,10 +91,10 @@ public class CameraManager : MonoBehaviour
 
     private void CameraMove(Vector3 targetCameraPos)
     {
-        Vector3 newPosition = this.gameObject.transform.position;
+        Vector3 newPosition = transform.position;
         newPosition.x = targetCameraPos.x;
         newPosition.y = targetCameraPos.y;
-        this.gameObject.transform.position = newPosition;
+        transform.position = newPosition;
 
         bossSpawn.ResetBoss();
     }

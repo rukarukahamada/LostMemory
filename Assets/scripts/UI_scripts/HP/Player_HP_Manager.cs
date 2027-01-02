@@ -15,7 +15,6 @@ public class Player_HP_Manager : MonoBehaviour
     GameObject Player;
 
     PlayerController plsc;
-    //private 敵のスクリプト
 
     private void Awake()
     {
@@ -41,7 +40,7 @@ public class Player_HP_Manager : MonoBehaviour
 
         if (player_HP.player_HP_slider.value > plsc.hp)
         {
-            Exe();///
+            Exe();
         }
 
         if (MAXHP != MAXHPchange)

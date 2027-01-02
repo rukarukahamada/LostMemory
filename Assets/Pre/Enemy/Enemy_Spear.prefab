@@ -422,7 +422,7 @@ MonoBehaviour:
   atk_delay: 1
   attackCT: 4
   areaTimer: 0.1
-  wandering: 1
+  wandering: 0
   wanArea: 1
   targetDistance: {fileID: 7242581742642837093}
   n_Animator: {fileID: 6484866576195752620}

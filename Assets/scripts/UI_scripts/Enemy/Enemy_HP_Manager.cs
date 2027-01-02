@@ -271,4 +271,16 @@ public class Enemy_HP_Manager : MonoBehaviour
         FindObjectOfType<WaveController>()?.NotifyEnemyDead(gameObject);
     }
 
+    public void ApplyDamage(float damage)
+    {
+        HP = Mathf.Clamp(HP - damage, 0, MAXHP);
+        previousHP = HP;
+
+        UpdateHPBar();
+
+        if (bossHPBar != null)
+        {
+            bossHPBar.SetHP(HP, MAXHP);
+        }
+    }
 }

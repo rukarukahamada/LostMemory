@@ -1,9 +1,5 @@
 using System.Collections;
-using System.Threading.Tasks;
-using Unity.VisualScripting;
 using UnityEngine;
-using UnityEngine.InputSystem;
-using UnityEngine.Rendering.Universal;
 using UnityEngine.UI;
 
 public class W_Point_L : MonoBehaviour
@@ -34,10 +30,6 @@ public class W_Point_L : MonoBehaviour
     
     public float fadespeed = 0.5f;
 
-    //[SerializeField]
-   // private PlayerInput playerInput;
-
-
     private void Awake()
     {
         player = GameObject.FindWithTag("Player");
@@ -48,7 +40,6 @@ public class W_Point_L : MonoBehaviour
         FadeImage = imageObject.GetComponent<Image>();
     }
 
-
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -56,31 +47,12 @@ public class W_Point_L : MonoBehaviour
 
         closeAnchorL = FindLAnchor();
         closeCameraPoint = FindCameraPoint();
-
     }
 
-    
     private void OnTriggerEnter(Collider other)
     {
         if (other.CompareTag("Player"))
         {
-            //player.transform.position = closeL.transform.position;
-            //StartCoroutine(FadeOut());
-            //Vector3 newPosition = mCamera.transform.position;
-            //newPosition.x = closeCameraPoint.transform.position.x;
-            //newPosition.y = closeCameraPoint.transform.position.y;
-            //mCamera.transform.position = newPosition;
-            //StartCoroutine(FadeIn());
-
-
-            //if (playerInput != null)
-            //{
-           //     playerInput.DeactivateInput();
-           // }
-
-            // プレイヤーとカメラの瞬間移動処理をFadeOutの完了を待つように変更（推奨）
-            // または、FadeOutのコルーチン内の一番暗い部分に移動させる
-
             // 修正されたFadeInOutのコルーチンを順番に実行
             StartCoroutine(TeleportAndFade(closeR.transform.position, closeCameraPoint.transform.position));
         }
@@ -119,12 +91,6 @@ public class W_Point_L : MonoBehaviour
 
         // 3. フェードイン
         yield return StartCoroutine(FadeIn());
-
-        // 4. フェードインが完了した後でプレイヤーの入力を有効化
-        //if (playerInput != null)
-        //{
-       //     playerInput.ActivateInput();
-       // }
     }
     public IEnumerator FadeOut()
     {
@@ -139,8 +105,6 @@ public class W_Point_L : MonoBehaviour
         }
         color.a = 1f;
         FadeImage.color = color;
-
-
     }
     public IEnumerator FadeIn()
     {
@@ -155,8 +119,6 @@ public class W_Point_L : MonoBehaviour
         }
         color.a = 0f;
         FadeImage.color = color;
-        
-        
     }
 
     private GameObject FindLAnchor()
